@@ -55,6 +55,9 @@
 		var/datum/roguestock/D = locate(href_list["import"]) in SStreasury.stockpile_datums
 		if(!D)
 			return
+		if(SStreasury.embargoed)
+			say("NO! EMBARGO!")
+			return
 		if(SStreasury.treasury_value < D.get_import_price())
 			say("Insufficient mammon.")
 			return
@@ -67,6 +70,9 @@
 	if(href_list["export"])
 		var/datum/roguestock/D = locate(href_list["export"]) in SStreasury.stockpile_datums
 		if(!D)
+			return
+		if(SStreasury.embargoed)
+			say("NO! EMBARGO!")
 			return
 		if(D.held_items < D.importexport_amt)
 			say("Insufficient stock.")
@@ -142,6 +148,9 @@
 		var/X = locate(href_list["fineaccount"])
 		if(!X)
 			return
+		if(SStreasury.embargoed)
+			say("NO! EMBARGO!")
+			return
 		for(var/mob/living/A in SStreasury.bank_accounts)
 			if(A == X)
 				var/newtax = input(usr, "How much to fine [X]", src) as null|num
@@ -214,6 +223,10 @@
 	playsound(loc, 'sound/misc/keyboard_enter.ogg', 100, FALSE, -1)
 	var/canread = user.can_read(src, TRUE)
 	var/contents
+	var/balance = 0 //total owed to accounts to compare to treasury balance
+	for(var/A in SStreasury.bank_accounts)
+		if(SStreasury.bank_accounts[A] > 0)
+			balance += SStreasury.bank_accounts[A]
 	switch(current_tab)
 		if(TAB_MAIN)
 			contents += "<center>MASTER OF NERVES<BR>"
@@ -228,7 +241,8 @@
 			contents += "<a href='?src=\ref[src];switchtab=[TAB_MAIN]'>\[Return\]</a><BR>"
 			contents += "<center>Bank<BR>"
 			contents += "--------------<BR>"
-			contents += "Treasury: [SStreasury.treasury_value]m</center><BR>"
+			contents += "Treasury: [SStreasury.treasury_value]m<BR>"
+			contents += "Owed to Accounts: [balance]m</center><BR>"
 			contents += "<a href='?src=\ref[src];payroll=1'>\[Pay by Class\]</a><BR><BR>"
 			for(var/mob/living/A in SStreasury.bank_accounts)
 				contents += "[A.real_name] - [SStreasury.bank_accounts[A]]m<BR>"
