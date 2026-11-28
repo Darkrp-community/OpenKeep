@@ -2271,7 +2271,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 				I.take_damage(1, BRUTE, I.damage_type)
 		if(!nodmg)
 			var/datum/wound/caused_wound = affecting.bodypart_attacked_by(user.used_intent.blade_class, (Iforce * weakness) * ((100-(armor_block+armor))/100), user, selzone, crit_message = TRUE)
-			if(affecting && should_embed_weapon(H, affecting, caused_wound, I) && \
+			if(affecting && should_embed_weapon(H, affecting, I, caused_wound) && \
 				user.Adjacent(H) && affecting.add_embedded_object(I, silent = FALSE, crit_message = TRUE))
 				embed_grab = TRUE
 				H.emote("embed")
