@@ -2,46 +2,49 @@
 	name = "slash"
 	whp = 30
 	sewn_whp = 10
-	bleed_rate = 0.8
-	sewn_bleed_rate = 0.02
+	bleed_rate = 0.4
+	sewn_bleed_rate = 0.04
 	clotting_rate = 0.02
 	sewn_clotting_rate = 0.02
 	clotting_threshold = 0.2
-	sewn_clotting_threshold = 0.1
+	sewn_clotting_threshold = 0.02
 	woundpain = 8
 	sewn_woundpain = 2
 	sew_threshold = 50
 	mob_overlay = "cut"
 	can_sew = TRUE
 	can_cauterize = TRUE
+	embed_chance = 50 // less embed chance than punctures, but will still happen sometimes
 
 /datum/wound/slash/small
 	name = "small slash"
 	whp = 15
 	sewn_whp = 5
-	bleed_rate = 0.4
-	sewn_bleed_rate = 0.01
+	bleed_rate = 0.2
+	sewn_bleed_rate = 0.02
 	clotting_rate = 0.02
 	sewn_clotting_rate = 0.02
 	clotting_threshold = 0.1
-	sewn_clotting_threshold = 0.05
+	sewn_clotting_threshold = 0.01
 	woundpain = 4
 	sewn_woundpain = 1
 	sew_threshold = 25
+	embed_chance = 25
 
 /datum/wound/slash/large
 	name = "gruesome slash"
 	whp = 40
 	sewn_whp = 12
-	bleed_rate = 2
+	bleed_rate = 1
 	sewn_bleed_rate = 0.05
 	clotting_rate = 0.02
 	sewn_clotting_rate = 0.02
 	clotting_threshold = 0.4
-	sewn_clotting_threshold = 0.1
+	sewn_clotting_threshold = 0.01
 	woundpain = 15
 	sewn_woundpain = 5
 	sew_threshold = 75
+	embed_chance = 75 // embed chance bonus as a treat
 
 /datum/wound/slash/disembowel
 	name = "disembowelment"
@@ -52,65 +55,22 @@
 	whp = 100
 	sewn_whp = 35
 	bleed_rate = 30
-	sewn_bleed_rate = 0.8
+	sewn_bleed_rate = 0.6
 	clotting_rate = 0.02
 	sewn_clotting_rate = 0.02
 	clotting_threshold = 10
-	sewn_clotting_threshold = 0.5
+	sewn_clotting_threshold = 0.4
 	woundpain = 25
 	sewn_woundpain = 10
 	sew_threshold = 150 //absolutely awful to sew up
 	critical = TRUE
+	embed_chance = 200
 	/// Organs we can disembowel associated with chance to disembowel
 	var/static/list/affected_organs = list(
 		ORGAN_SLOT_STOMACH = 100,
 		ORGAN_SLOT_LIVER = 50,
 		ORGAN_SLOT_STOMACH_AID = 100 // It's called GUTTED for a reason.
 	)
-
-/datum/wound/lashing
-	name = "lashing"
-	whp = 40
-	sewn_whp = 12
-	bleed_rate = 1.6
-	sewn_bleed_rate = 0.05
-	clotting_rate = 0.02
-	sewn_clotting_rate = 0.02
-	clotting_threshold = 0.4
-	sewn_clotting_threshold = 0.1
-	woundpain = 12
-	sewn_woundpain = 8
-	sew_threshold = 50
-	can_sew = TRUE
-	can_cauterize = TRUE
-
-/datum/wound/lashing/small
-	name = "superficial lashing"
-	whp = 30
-	sewn_whp = 8
-	bleed_rate = 0.6
-	sewn_bleed_rate = 0.05
-	clotting_rate = 0.02
-	sewn_clotting_rate = 0.02
-	clotting_threshold = 0.4
-	sewn_clotting_threshold = 0.1
-	woundpain = 8
-	sewn_woundpain = 4
-	sew_threshold = 30	
-	
-/datum/wound/lashing/large
-	name = "excruciating lashing"
-	whp = 80
-	sewn_whp = 20
-	bleed_rate = 4 //Intended for combat, might kill if used for punishment. Force can be controlled by not charging the whip lash fully.
-	sewn_bleed_rate = 0.05
-	clotting_rate = 0.02
-	sewn_clotting_rate = 0.02
-	clotting_threshold = 0.4
-	sewn_clotting_threshold = 0.1
-	woundpain = 25
-	sewn_woundpain = 15
-	sew_threshold = 75
 
 /datum/wound/slash/disembowel/can_stack_with(datum/wound/other)
 	if(istype(other, /datum/wound/slash/disembowel) && (type == other.type))
@@ -134,11 +94,8 @@
 			continue
 		if(!(organ.slot in affected_organs))
 			continue
-		/*
-		var/spill_prob = affected_organs[organ.slot]
-		if(prob(spill_prob))
-		*/
-		spilled_organs += organ
+		if(prob(affected_organs[organ.slot]))
+			spilled_organs += organ
 	for(var/obj/item/organ/spilled as anything in spilled_organs)
 		spilled.Remove(owner)
 		spilled.forceMove(drop_location)
@@ -163,6 +120,7 @@
 	sew_threshold = 75
 	passive_healing = 0
 	sleep_healing = 0
+	embed_chance = 0 //surgical wound, do not embed
 
 /datum/wound/slash/incision/sew_wound()
 	qdel(src)

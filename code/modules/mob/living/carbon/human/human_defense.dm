@@ -214,12 +214,12 @@
 		blocked = TRUE
 	else if(I)
 		if(((throwingdatum ? throwingdatum.speed : I.throw_speed) >= EMBED_THROWSPEED_THRESHOLD) || I.embedding.embedded_ignore_throwspeed_threshold)
-			if(can_embed(I) && prob(I.embedding.embed_chance) && !HAS_TRAIT(src, TRAIT_PIERCEIMMUNE))
+			var/obj/item/bodypart/embedding_limb = pick(bodyparts)
+			if(I.can_embed(src, embedding_limb) && prob(I.embedding.embed_chance * 2))
 				//throw_alert("embeddedobject", /atom/movable/screen/alert/embeddedobject)
-				var/obj/item/bodypart/L = pick(bodyparts)
-				L.add_embedded_object(I, silent = FALSE, crit_message = TRUE)
 				emote("embed")
-				L.receive_damage(I.w_class*I.embedding.embedded_impact_pain_multiplier)
+				embedding_limb.add_embedded_object(I, silent = FALSE, crit_message = TRUE)
+				embedding_limb.receive_damage(I.w_class*I.embedding.embedded_impact_pain_multiplier)
 //					visible_message("<span class='danger'>[I] embeds itself in [src]'s [L.name]!</span>","<span class='danger'>[I] embeds itself in my [L.name]!</span>")
 				SEND_SIGNAL(src, COMSIG_ADD_MOOD_EVENT, "embedded", /datum/mood_event/embedded)
 				hitpush = FALSE
