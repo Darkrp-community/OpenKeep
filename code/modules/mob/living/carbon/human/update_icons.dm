@@ -84,6 +84,7 @@ There are several things that need to be remembered:
 /mob/living/carbon/human/update_damage_overlays()
 	START_PROCESSING(SSdamoverlays,src)
 
+// FACT: THIS PROC WAS CODED BY SATAN HIMSELF WTF IS THIS SHIT!
 /mob/living/carbon/human/proc/update_damage_overlays_real()
 	if(dna?.species)
 		if(dna.species.update_damage_overlays(src))
