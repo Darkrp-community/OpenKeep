@@ -363,9 +363,11 @@ GLOBAL_LIST_INIT(primordial_wounds, init_primordial_wounds())
 	return wolfy
 
 /// Returns whether or not this wound should embed a weapon
-/proc/should_embed_weapon(datum/wound/embedded_wound, obj/item/weapon)
-	if(!can_embed(weapon))
+/proc/should_embed_weapon(mob/living/pierced, obj/item/bodypart/affecting, obj/item/weapon, datum/wound/embedded_wound)
+	if(!weapon?.can_embed(pierced))
 		return FALSE
 	if(!istype(embedded_wound))
-		return prob(weapon.embedding.embed_chance)
+		return prob(weapon.embedding?.embed_chance)
+	if(!weapon.embedding)
+		return prob(embedded_wound.embed_chance)
 	return prob(embedded_wound.embed_chance * (weapon.embedding.embed_chance/100))

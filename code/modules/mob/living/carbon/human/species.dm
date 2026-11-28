@@ -2271,12 +2271,12 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 				I.take_damage(1, BRUTE, I.damage_type)
 		if(!nodmg)
 			var/datum/wound/caused_wound = affecting.bodypart_attacked_by(user.used_intent.blade_class, (Iforce * weakness) * ((100-(armor_block+armor))/100), user, selzone, crit_message = TRUE)
-			if(should_embed_weapon(caused_wound, I))
-				if(affecting && user.Adjacent(H) && affecting.add_embedded_object(I, silent = FALSE, crit_message = TRUE))
-					embed_grab = TRUE
-					H.emote("embed")
-					affecting.receive_damage(I.embedding.embedded_unsafe_removal_pain_multiplier*I.w_class)//It hurts to rip it out, get surgery you dingus.
-					playsound(H.loc, 'sound/foley/flesh_rem.ogg', 100, TRUE, -2)
+			if(affecting && should_embed_weapon(H, affecting, caused_wound, I) && \
+				user.Adjacent(H) && affecting.add_embedded_object(I, silent = FALSE, crit_message = TRUE))
+				embed_grab = TRUE
+				H.emote("embed")
+				affecting.receive_damage(I.embedding.embedded_unsafe_removal_pain_multiplier*I.w_class)//It hurts to rip it out, get surgery you dingus.
+				playsound(H.loc, 'sound/foley/flesh_rem.ogg', 100, TRUE, -2)
 //		if(H.used_intent.blade_class == BCLASS_BLUNT && I.force >= 15 && affecting.body_zone == "chest")
 //			var/turf/target_shove_turf = get_step(H.loc, get_dir(user.loc,H.loc))
 //			H.throw_at(target_shove_turf, 1, 1, H, spin = FALSE)

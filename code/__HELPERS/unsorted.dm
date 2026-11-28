@@ -637,14 +637,6 @@ will handle it, but:
 		loc = loc.loc
 	return null
 
-// why the fuck is this a global proc? this should be moved down to /obj/item WTF
-/proc/can_embed(obj/item/weapon)
-	if(HAS_TRAIT(weapon, TRAIT_NODROP) || HAS_TRAIT(weapon, TRAIT_NOEMBED))
-		return FALSE
-	if(!weapon.embedding?.embed_chance)
-		return FALSE
-	return TRUE
-
 /proc/wash_atom(atom/A, clean = CLEAN_WEAK)
 	SEND_SIGNAL(A, COMSIG_COMPONENT_CLEAN_ACT, clean)
 	if(isobj(A))

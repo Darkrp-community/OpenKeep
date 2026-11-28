@@ -941,6 +941,22 @@ GLOBAL_LIST_INIT(IconStates_cache, list())
 			max_sharp = max(max_sharp, IS_SHARP)
 	return max_sharp
 
+// why the fuck is this a global proc? this should be moved down to /obj/item WTF
+/obj/item/proc/can_embed(mob/living/pierced, obj/item/bodypart/affecting)
+	if(HAS_TRAIT(src, TRAIT_NODROP) || HAS_TRAIT(src, TRAIT_NOEMBED))
+		return FALSE
+	if(!embedding?.embed_chance)
+		return FALSE
+	if(pierced)
+		if(HAS_TRAIT(pierced, TRAIT_PIERCEIMMUNE))
+			return FALSE
+		if(!ishuman(pierced) && !HAS_TRAIT(pierced, TRAIT_SIMPLE_WOUNDS))
+			return FALSE
+	if(affecting)
+		if(HAS_TRAIT(affecting, TRAIT_PIERCEIMMUNE))
+			return FALSE
+	return TRUE
+
 /obj/item/proc/get_dismemberment_chance(obj/item/bodypart/affecting, mob/user)
 	if(!affecting.can_dismember(src))
 		return 0
