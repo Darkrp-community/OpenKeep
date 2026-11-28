@@ -15,11 +15,14 @@
 /datum/wound/bruise/small
 	name = "bruise"
 	whp = 15
+	bleed_rate = 0.1
 	woundpain = 5
 	sew_threshold = 25
 
 /datum/wound/bruise/large
 	name = "massive hematoma"
 	whp = 40
+	bleed_rate = 0.2
+	clotting_threshold =
 	sew_threshold = 75
 	woundpain = 25

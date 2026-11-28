@@ -3,11 +3,11 @@
 	whp = 30
 	sewn_whp = 10
 	bleed_rate = 0.4
-	sewn_bleed_rate = 0.02
+	sewn_bleed_rate = 0.04
 	clotting_rate = 0.02
 	sewn_clotting_rate = 0.02
 	clotting_threshold = 0.2
-	sewn_clotting_threshold = 0.1
+	sewn_clotting_threshold = 0.02
 	woundpain = 8
 	sewn_woundpain = 2
 	sew_threshold = 50
@@ -21,11 +21,11 @@
 	whp = 15
 	sewn_whp = 5
 	bleed_rate = 0.2
-	sewn_bleed_rate = 0.01
+	sewn_bleed_rate = 0.02
 	clotting_rate = 0.02
 	sewn_clotting_rate = 0.02
 	clotting_threshold = 0.1
-	sewn_clotting_threshold = 0.05
+	sewn_clotting_threshold = 0.01
 	woundpain = 4
 	sewn_woundpain = 1
 	sew_threshold = 25
@@ -40,7 +40,7 @@
 	clotting_rate = 0.02
 	sewn_clotting_rate = 0.02
 	clotting_threshold = 0.4
-	sewn_clotting_threshold = 0.1
+	sewn_clotting_threshold = 0.01
 	woundpain = 15
 	sewn_woundpain = 5
 	sew_threshold = 75
@@ -55,22 +55,22 @@
 	whp = 100
 	sewn_whp = 35
 	bleed_rate = 30
-	sewn_bleed_rate = 0.8
+	sewn_bleed_rate = 0.6
 	clotting_rate = 0.02
 	sewn_clotting_rate = 0.02
 	clotting_threshold = 10
-	sewn_clotting_threshold = 0.5
+	sewn_clotting_threshold = 0.4
 	woundpain = 25
 	sewn_woundpain = 10
 	sew_threshold = 150 //absolutely awful to sew up
 	critical = TRUE
+	embed_chance = 200
 	/// Organs we can disembowel associated with chance to disembowel
 	var/static/list/affected_organs = list(
 		ORGAN_SLOT_STOMACH = 100,
 		ORGAN_SLOT_LIVER = 50,
 		ORGAN_SLOT_STOMACH_AID = 100 // It's called GUTTED for a reason.
 	)
-	embed_chance = 200
 
 /datum/wound/slash/disembowel/can_stack_with(datum/wound/other)
 	if(istype(other, /datum/wound/slash/disembowel) && (type == other.type))
@@ -94,11 +94,8 @@
 			continue
 		if(!(organ.slot in affected_organs))
 			continue
-		/*
-		var/spill_prob = affected_organs[organ.slot]
-		if(prob(spill_prob))
-		*/
-		spilled_organs += organ
+		if(prob(affected_organs[organ.slot]))
+			spilled_organs += organ
 	for(var/obj/item/organ/spilled as anything in spilled_organs)
 		spilled.Remove(owner)
 		spilled.forceMove(drop_location)

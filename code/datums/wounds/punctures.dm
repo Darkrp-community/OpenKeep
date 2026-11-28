@@ -7,7 +7,7 @@
 	clotting_rate = 0.01
 	sewn_clotting_rate = 0.01
 	clotting_threshold = 0.2
-	sewn_clotting_threshold = 0.1
+	sewn_clotting_threshold = 0.03
 	woundpain = 6
 	sewn_woundpain = 3
 	sew_threshold = 75
@@ -25,7 +25,7 @@
 	clotting_rate = 0.01
 	sewn_clotting_rate = 0.01
 	clotting_threshold = 0.1
-	sewn_clotting_threshold = 0.1
+	sewn_clotting_threshold = 0.01
 	woundpain = 3
 	sewn_woundpain = 1
 	sew_threshold = 35
@@ -40,7 +40,7 @@
 	clotting_rate = 0.01
 	sewn_clotting_rate = 0.01
 	clotting_threshold = 0.5
-	sewn_clotting_threshold = 0.25
+	sewn_clotting_threshold = 0.08
 	woundpain = 15
 	sewn_woundpain = 8
 	sew_threshold = 100
