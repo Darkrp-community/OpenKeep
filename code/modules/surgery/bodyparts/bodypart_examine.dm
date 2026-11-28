@@ -103,7 +103,7 @@
 				if(bandage.return_blood_DNA())
 					usedclass = "bloody"
 					bloody_text = " (bloodied)"
-				bodypart_status += "<a href='?src=[owner_ref];bandage=[REF(bandage)];bandaged_limb=[REF(src)]' class='[usedclass]'>Bandaged[bloody_text]</a>"
+				bodypart_status += "<a href='?src=[owner_ref];bandage=[REF(bandage)];bandaged_limb=[REF(src)]' class='[usedclass]'>Bandaged with [bandage][bloody_text]</a>"
 			if(!bandage || observer_privilege)
 				var/list/tracker = list()
 				for(var/datum/wound/wound as anything in wounds)
@@ -144,6 +144,13 @@
 
 /obj/item/bodypart/proc/get_injury_status(mob/user, advanced = FALSE)
 	var/list/status = list()
+	if(skeletonized)
+		status += "<span class='dead'>SKELETON</span>"
+	else if(rotted)
+		status += "<span class='necrosis'>NECROSIS</span>"
+
+	if(disabled)
+		status += "<span class='deadsay'>CRIPPLED</span>"
 
 	var/brute = brute_dam
 	var/burn = burn_dam
@@ -195,11 +202,6 @@
 		wound_strings |= wound.get_check_name(user)
 	status += wound_strings
 
-	if(skeletonized)
-		status += "<span class='dead'>SKELETON</span>"
-	else if(rotted)
-		status += "<span class='necrosis'>NECROSIS</span>"
-
 	var/owner_ref = owner ? REF(owner) : REF(src)
 	for(var/obj/item/embedded as anything in embedded_objects)
 		if(embedded.embedding?.embedded_bloodloss)
@@ -209,12 +211,9 @@
 
 	if(bandage)
 		if(HAS_BLOOD_DNA(bandage))
-			status += "<a href='?src=[owner_ref];bandaged_limb=[REF(src)];bandage=[REF(bandage)]' class='bloody'>[uppertext(bandage.name)]</a>"
+			status += "<a href='?src=[owner_ref];bandaged_limb=[REF(src)];bandage=[REF(bandage)]' class='bloody'>BLOODY [uppertext(bandage.name)]</a>"
 		else
 			status += "<a href='?src=[owner_ref];bandaged_limb=[REF(src)];bandage=[REF(bandage)]' class='info'>[uppertext(bandage.name)]</a>"
-
-	if(disabled)
-		status += "<span class='deadsay'>CRIPPLED</span>"
 
 	return status
 
