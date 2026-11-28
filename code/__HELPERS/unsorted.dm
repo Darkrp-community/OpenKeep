@@ -637,6 +637,7 @@ will handle it, but:
 		loc = loc.loc
 	return null
 
+// why the fuck is this a global proc? this should be moved down to /obj/item WTF
 /proc/can_embed(obj/item/weapon)
 	if(HAS_TRAIT(weapon, TRAIT_NODROP) || HAS_TRAIT(weapon, TRAIT_NOEMBED))
 		return FALSE

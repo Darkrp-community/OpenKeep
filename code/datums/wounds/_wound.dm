@@ -69,7 +69,7 @@ GLOBAL_LIST_INIT(primordial_wounds, init_primordial_wounds())
 	var/sleep_healing = 1
 	/// Amount we heal passively, always
 	var/passive_healing = 0
-	/// Embed chance if this wound allows embedding
+	/// Embed chance if this wound allows embedding, gets multiplied by the weapon's embed chance
 	var/embed_chance = 0
 
 	/// Some wounds make no sense on a dismembered limb and need to go
@@ -363,9 +363,9 @@ GLOBAL_LIST_INIT(primordial_wounds, init_primordial_wounds())
 	return wolfy
 
 /// Returns whether or not this wound should embed a weapon
-/proc/should_embed_weapon(datum/wound/wound_or_boolean, obj/item/weapon)
-	if(!istype(wound_or_boolean))
+/proc/should_embed_weapon(datum/wound/embedded_wound, obj/item/weapon)
+	if(!can_embed(weapon))
 		return FALSE
-	if(weapon && !can_embed(weapon))
-		return FALSE
-	return prob(wound_or_boolean.embed_chance)
+	if(!istype(embedded_wound))
+		return prob(weapon.embedding.embed_chance)
+	return prob(embedded_wound.embed_chance * (weapon.embedding.embed_chance/100))

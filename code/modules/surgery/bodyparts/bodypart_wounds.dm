@@ -14,6 +14,8 @@
 /obj/item/bodypart/proc/has_embedded_object(path, specific = FALSE)
 	if(!path)
 		return
+	if(isatom(path))
+		return is_object_embedded(path)
 	for(var/obj/item/embedder as anything in embedded_objects)
 		if((specific && embedder.type != path) || !istype(embedder, path))
 			continue
@@ -47,14 +49,14 @@
 /obj/item/bodypart/proc/heal_wounds(heal_amount)
 	if(!length(wounds))
 		return FALSE
-	var/healed_any = FALSE
+	var/total_healing = 0
 	for(var/datum/wound/wound as anything in wounds)
 		if(heal_amount <= 0)
-			continue
+			break
 		var/amount_healed = wound.heal_wound(heal_amount)
 		heal_amount -= amount_healed
-		healed_any = TRUE
-	return healed_any
+		total_healing += amount_healed
+	return total_healing
 
 /// Adds a wound to this bodypart, applying any necessary effects
 /obj/item/bodypart/proc/add_wound(datum/wound/wound, silent = FALSE, crit_message = FALSE)
@@ -100,15 +102,18 @@
 	var/bleed_rate = 0
 	if(bandage && !HAS_BLOOD_DNA(bandage))
 		return 0
+	var/bleed_modifier = 1
+	if(owner?.dna.species)
+		bleed_modifier *= owner.dna.species.bleed_mod
 	for(var/datum/wound/wound as anything in wounds)
-		bleed_rate += (wound.bleed_rate * owner.dna.species.bleed_mod)
+		bleed_rate += wound.bleed_rate
 	for(var/obj/item/embedded as anything in embedded_objects)
 		if(!embedded.embedding.embedded_bloodloss)
 			continue
 		bleed_rate += embedded.embedding.embedded_bloodloss
 	for(var/obj/item/grabbing/grab in grabbedby)
 		bleed_rate *= grab.bleed_suppressing
-	bleed_rate = max(round(bleed_rate, 0.1), 0)
+	bleed_rate = max(round(bleed_rate * bleed_modifier, 0.1), 0)
 	var/surgery_flags = get_surgery_flags()
 	if(surgery_flags & SURGERY_CLAMPED)
 		return min(bleed_rate, 0.5)
@@ -147,14 +152,14 @@
 					added_wound = /datum/wound/slash
 				if(1 to 10)
 					added_wound = /datum/wound/slash/small
-		if(BCLASS_LASHING)
+		if(BCLASS_LASH)
 			switch(dam)
 				if(20 to INFINITY)
-					added_wound = /datum/wound/lashing/large
+					added_wound = /datum/wound/lash/large
 				if(10 to 20)
-					added_wound = /datum/wound/lashing
+					added_wound = /datum/wound/lash
 				if(1 to 10)
-					added_wound = /datum/wound/lashing/small
+					added_wound = /datum/wound/lash/small
 		if(BCLASS_STAB, BCLASS_PICK, BCLASS_SHOT)
 			switch(dam)
 				if(20 to INFINITY)
@@ -179,10 +184,14 @@
 			return crit_attempt
 	return added_wound
 
-/// Behemoth of a proc used to apply a wound after a bodypart is damaged in an attack
+/// Behemoth of a proc used to apply a critical wound after a bodypart is damaged in an attack
 /obj/item/bodypart/proc/try_crit(bclass, dam, mob/living/user, zone_precise, silent = FALSE, crit_message = FALSE)
-	if(!bclass || !dam || (owner.status_flags & GODMODE))
+	if(!bclass || !dam || !owner || (owner.status_flags & GODMODE))
 		return FALSE
+	if(ishuman(owner))
+		var/mob/living/carbon/human/human_owner = owner
+		if(human_owner.checkcritarmor(zone_precise, bclass))
+			return FALSE
 	var/list/attempted_wounds = list()
 	var/used
 	var/total_dam = get_damage()
@@ -218,20 +227,29 @@
 				used += 10
 		if(prob(used))
 			attempted_wounds += /datum/wound/artery
-	if(bclass == BCLASS_LASHING)
+	if(bclass == BCLASS_LASH)
 		used = round(damage_dividend * 20 + (dam / 6), 1)
 		if(prob(used))
 			attempted_wounds += /datum/wound/scarring
 
+	// now featuring: MULTIPLE wounds at once
+	var/list/successful_wounds = list()
 	for(var/wound_type in shuffle(attempted_wounds))
 		var/datum/wound/applied = add_wound(wound_type, silent, crit_message)
 		if(applied)
-			return applied
+			successful_wounds += applied
+
+	if(length(successful_wounds))
+		return successful_wounds[length(successful_wounds)]
 	return FALSE
 
 /obj/item/bodypart/chest/try_crit(bclass, dam, mob/living/user, zone_precise, silent = FALSE, crit_message = FALSE)
-	if(!bclass || !dam || (owner.status_flags & GODMODE))
+	if(!bclass || !dam || !owner || (owner.status_flags & GODMODE))
 		return FALSE
+	if(ishuman(owner))
+		var/mob/living/carbon/human/human_owner = owner
+		if(human_owner.checkcritarmor(zone_precise, bclass))
+			return FALSE
 	var/list/attempted_wounds = list()
 	var/used
 	var/total_dam = get_damage()
@@ -271,18 +289,29 @@
 			if((zone_precise == BODY_ZONE_PRECISE_STOMACH) && !resistance)
 				attempted_wounds += /datum/wound/slash/disembowel
 			attempted_wounds += /datum/wound/artery/chest
-	if(bclass == BCLASS_LASHING)
+	if(bclass == BCLASS_LASH)
 		used = round(damage_dividend * 20 + (dam / 6), 1)
 		if(prob(used))
 			attempted_wounds += /datum/wound/scarring
 
+	// now featuring: MULTIPLE wounds at once
+	var/list/successful_wounds = list()
 	for(var/wound_type in shuffle(attempted_wounds))
 		var/datum/wound/applied = add_wound(wound_type, silent, crit_message)
 		if(applied)
-			return applied
+			successful_wounds += applied
+
+	if(length(successful_wounds))
+		return successful_wounds[length(successful_wounds)]
 	return FALSE
 
 /obj/item/bodypart/head/try_crit(bclass, dam, mob/living/user, zone_precise, silent = FALSE, crit_message = FALSE)
+	if(!bclass || !dam || !owner || (owner.status_flags & GODMODE))
+		return FALSE
+	if(ishuman(owner))
+		var/mob/living/carbon/human/human_owner = owner
+		if(human_owner.checkcritarmor(zone_precise, bclass))
+			return FALSE
 	var/static/list/eyestab_zones = list(BODY_ZONE_PRECISE_R_EYE, BODY_ZONE_PRECISE_L_EYE)
 	var/static/list/tonguestab_zones = list(BODY_ZONE_PRECISE_MOUTH)
 	var/static/list/nosestab_zones = list(BODY_ZONE_PRECISE_NOSE)
@@ -391,15 +420,20 @@
 						attempted_wounds += /datum/wound/facial/disfigurement/nose
 				else if(zone_precise in knockout_zones)
 					attempted_wounds += /datum/wound/fracture/head/brain
-	if(bclass == BCLASS_LASHING)
+	if(bclass == BCLASS_LASH)
 		used = round(damage_dividend * 20 + (dam / 6), 1)
 		if(prob(used))
 			attempted_wounds += /datum/wound/scarring
 
+	// now featuring: MULTIPLE wounds at once
+	var/list/successful_wounds = list()
 	for(var/wound_type in shuffle(attempted_wounds))
 		var/datum/wound/applied = add_wound(wound_type, silent, crit_message)
 		if(applied)
-			return applied
+			successful_wounds += applied
+
+	if(length(successful_wounds))
+		return successful_wounds[length(successful_wounds)]
 	return FALSE
 
 /// Embeds an object in this bodypart
@@ -417,7 +451,12 @@
 			owner.emote("embed")
 			playsound(owner, 'sound/combat/newstuck.ogg', 100, vary = TRUE)
 		if(crit_message)
-			owner.next_attack_msg += " <span class='userdanger'>[embedder] runs through [owner]'s [src]!</span>"
+			var/sweet_violent_message = pick(\
+				"[embedder] embeds onto [src]!",\
+				"[embedder] sticks to [src]!",\
+				"[embedder] impales [src]!",\
+			)
+			owner.next_attack_msg += " <span class='userdanger'>[sweet_violent_message]</span>"
 		update_disabled()
 	return TRUE
 

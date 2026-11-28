@@ -127,14 +127,14 @@
 					added_wound = /datum/wound/slash
 				if(1 to 10)
 					added_wound = /datum/wound/slash/small
-		if(BCLASS_LASHING)
+		if(BCLASS_LASH)
 			switch(dam)
 				if(20 to INFINITY)
-					added_wound = /datum/wound/lashing/large
+					added_wound = /datum/wound/lash/large
 				if(10 to 20)
-					added_wound = /datum/wound/lashing
+					added_wound = /datum/wound/lash
 				if(1 to 10)
-					added_wound = /datum/wound/lashing/small
+					added_wound = /datum/wound/lash/small
 		if(BCLASS_STAB, BCLASS_PICK)
 			switch(dam)
 				if(20 to INFINITY)

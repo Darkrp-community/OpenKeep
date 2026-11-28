@@ -2257,6 +2257,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	var/armor_block = H.run_armor_check(selzone, I.damage_type, "", "",pen, damage = Iforce, blade_dulling=user.used_intent.blade_class)
 
 	var/nodmg = FALSE
+	var/embed_grab = FALSE
 
 	if(Iforce)
 		H.retaliate(user)
@@ -2269,19 +2270,12 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 			if(I)
 				I.take_damage(1, BRUTE, I.damage_type)
 		if(!nodmg)
-			var/datum/wound/crit_wound = affecting.bodypart_attacked_by(user.used_intent.blade_class, (Iforce * weakness) * ((100-(armor_block+armor))/100), user, selzone, crit_message = TRUE)
-			if(should_embed_weapon(crit_wound, I))
-				var/can_impale = TRUE
-				if(!affecting)
-					can_impale = FALSE
-				else if(I.wlength > WLENGTH_SHORT && (affecting.body_zone != BODY_ZONE_CHEST))
-					can_impale = FALSE
-				if(can_impale && user.Adjacent(H))
-					affecting.add_embedded_object(I, silent = FALSE, crit_message = TRUE)
+			var/datum/wound/caused_wound = affecting.bodypart_attacked_by(user.used_intent.blade_class, (Iforce * weakness) * ((100-(armor_block+armor))/100), user, selzone, crit_message = TRUE)
+			if(should_embed_weapon(caused_wound, I))
+				if(affecting && user.Adjacent(H) && affecting.add_embedded_object(I, silent = FALSE, crit_message = TRUE))
+					embed_grab = TRUE
 					H.emote("embed")
 					affecting.receive_damage(I.embedding.embedded_unsafe_removal_pain_multiplier*I.w_class)//It hurts to rip it out, get surgery you dingus.
-					user.put_in_hands(I)
-					H.emote("pain", TRUE)
 					playsound(H.loc, 'sound/foley/flesh_rem.ogg', 100, TRUE, -2)
 //		if(H.used_intent.blade_class == BCLASS_BLUNT && I.force >= 15 && affecting.body_zone == "chest")
 //			var/turf/target_shove_turf = get_step(H.loc, get_dir(user.loc,H.loc))
@@ -2291,6 +2285,9 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	knockback(I, H, user, nodmg)
 
 	H.send_item_attack_message(I, user, parse_zone(selzone))
+	//ok now that we sent the message, it should be safe to force people to grab in case the weapon embedded
+	if(embed_grab)
+		H.grabbedby(user, suppress_message = TRUE, item_override = I)
 
 	if(nodmg)
 		return FALSE //dont play a sound

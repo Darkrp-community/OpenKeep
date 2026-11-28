@@ -537,16 +537,16 @@
 	var/_y = text2num(params2list(params)["icon-y"])
 
 	if(_y<=9)
-		usr.mmb_intent_change(QINTENT_STEAL)
+		usr.mmb_intent_change(INTENT_STEAL)
 
 	else if(_y>=9 && _y<=16)
-		usr.mmb_intent_change(QINTENT_KICK)
+		usr.mmb_intent_change(INTENT_KICK)
 
 	else if(_y>=17 && _y<=24)
-		usr.mmb_intent_change(QINTENT_JUMP)
+		usr.mmb_intent_change(INTENT_JUMP)
 
 	else if(_y>=24 && _y<=32)
-		usr.mmb_intent_change(QINTENT_BITE)
+		usr.mmb_intent_change(INTENT_BITE)
 
 
 /atom/movable/screen/give_intent
@@ -557,7 +557,7 @@
 	var/giving = 0
 
 /atom/movable/screen/give_intent/proc/switch_intent(ass)
-	if(ass == QINTENT_GIVE)
+	if(ass == INTENT_GIVE)
 		giving = 1
 	else
 		giving = 0
@@ -567,7 +567,7 @@
 	if(ismob(usr))
 		var/mob/M = usr
 		M.playsound_local(M, 'sound/misc/click.ogg', 100)
-	usr.mmb_intent_change(QINTENT_GIVE)
+	usr.mmb_intent_change(INTENT_GIVE)
 
 /atom/movable/screen/give_intent/update_icon()
 	..()
