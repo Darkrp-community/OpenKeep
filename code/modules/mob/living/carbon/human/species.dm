@@ -1770,7 +1770,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 		var/obj/item/bodypart/affecting = target.get_bodypart(def_zone)
 		if(length(affecting?.embedded_objects))
 			for(var/obj/item/embedded in affecting.embedded_objects)
-				target.grabbedby(user, 1, item_override = embedded)
+				target.grabbedby(user, supress_message = TRUE, item_override = embedded)
 				return TRUE
 		target.grabbedby(user)
 		return TRUE
@@ -2287,7 +2287,7 @@ GLOBAL_LIST_EMPTY(roundstart_races)
 	H.send_item_attack_message(I, user, parse_zone(selzone))
 	//ok now that we sent the message, it should be safe to force people to grab in case the weapon embedded
 	if(embed_grab)
-		H.grabbedby(user, suppress_message = TRUE, item_override = I)
+		H.grabbedby(user, supress_message = TRUE, item_override = I)
 
 	if(nodmg)
 		return FALSE //dont play a sound

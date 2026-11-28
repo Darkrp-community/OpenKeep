@@ -158,7 +158,7 @@
 		adjust_fire_stacks(1)
 	IgniteMob()
 
-/mob/living/proc/grabbedby(mob/living/carbon/user, supress_message = FALSE, item_override)
+/mob/living/proc/grabbedby(mob/living/carbon/user, supress_message = FALSE, obj/item/item_override)
 	if(!user || !src || anchored || !isturf(user.loc))
 		return FALSE
 

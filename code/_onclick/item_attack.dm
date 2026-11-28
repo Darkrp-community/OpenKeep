@@ -503,7 +503,7 @@
 				if(should_embed_weapon(src, null, I, crit_wound))
 					// throw_alert("embeddedobject", /atom/movable/screen/alert/embeddedobject)
 					simple_add_embedded_object(I, silent = FALSE, crit_message = TRUE)
-					src.grabbedby(user, suppress_message = TRUE, item_override = I)
+					src.grabbedby(user, supress_message = TRUE, item_override = I)
 			var/haha = user.used_intent.blade_class
 			if(newforce > 5)
 				if(haha != BCLASS_BLUNT)
