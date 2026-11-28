@@ -43,3 +43,7 @@ GLOBAL_LIST_INIT(stab_bclasses, list(
 GLOBAL_LIST_INIT(charring_bclasses, list(
 	BCLASS_BURN,
 ))
+
+GLOBAL_LIST_INIT(lashing_bclasses, list(
+	BCLASS_LASH,
+))
