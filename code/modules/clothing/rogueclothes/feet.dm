@@ -6,7 +6,7 @@
 	gender = PLURAL
 	slot_flags = ITEM_SLOT_SHOES
 	body_parts_covered = FEET
-	prevent_crits = list(BCLASS_LASHING, BCLASS_TWIST)
+	prevent_crits = list(BCLASS_LASH, BCLASS_TWIST)
 	sleeved = 'icons/roguetown/clothing/onmob/feet.dmi'
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'
 	pickup_sound = 'sound/foley/equip/cloak_take_off.ogg'

@@ -108,7 +108,6 @@
 	experimental_onhip = TRUE
 	experimental_onback = TRUE
 	embedding = list(
-		"embed_chance" = 0, //Leave this at 0 until embed code is given an overhaul. Ideally each weapon should have a different value. Doesn't affect ranged or things like mantraps.
 		"embedded_pain_multiplier" = 1,
 		"embedded_fall_chance" = 0,
 	)
@@ -162,10 +161,8 @@
 	var/hard_dismember = HAS_TRAIT(affecting, TRAIT_HARDDISMEMBER)
 	var/easy_dismember = affecting.rotted || affecting.skeletonized || HAS_TRAIT(affecting, TRAIT_EASYDISMEMBER)
 	if(affecting.owner)
-		if(!hard_dismember)
-			hard_dismember = HAS_TRAIT(affecting.owner, TRAIT_HARDDISMEMBER)
-		if(!easy_dismember)
-			easy_dismember = HAS_TRAIT(affecting.owner, TRAIT_EASYDISMEMBER)
+		hard_dismember ||= HAS_TRAIT(affecting.owner, TRAIT_HARDDISMEMBER)
+		easy_dismember ||= HAS_TRAIT(affecting.owner, TRAIT_EASYDISMEMBER)
 	if(hard_dismember)
 		return min(probability, 5)
 	else if(easy_dismember)

@@ -100,7 +100,7 @@
 	if (!iscarbon(user.mob))
 		return FALSE
 	var/mob/living/carbon/C = user.mob
-	C.mmb_intent_change(QINTENT_GIVE)
+	C.mmb_intent_change(INTENT_GIVE)
 	return TRUE*/
 
 /datum/keybinding/carbon/bite_intent
@@ -114,7 +114,7 @@
 	if (!iscarbon(user.mob))
 		return FALSE
 	var/mob/living/carbon/C = user.mob
-	C.mmb_intent_change(QINTENT_BITE)
+	C.mmb_intent_change(INTENT_BITE)
 	return TRUE
 
 /datum/keybinding/carbon/jump_intent
@@ -128,7 +128,7 @@
 	if (!iscarbon(user.mob))
 		return FALSE
 	var/mob/living/carbon/C = user.mob
-	C.mmb_intent_change(QINTENT_JUMP)
+	C.mmb_intent_change(INTENT_JUMP)
 	return TRUE
 
 /datum/keybinding/carbon/kick_intent
@@ -142,7 +142,7 @@
 	if (!iscarbon(user.mob))
 		return FALSE
 	var/mob/living/carbon/C = user.mob
-	C.mmb_intent_change(QINTENT_KICK)
+	C.mmb_intent_change(INTENT_KICK)
 	return TRUE
 
 /datum/keybinding/carbon/steal_intent
@@ -156,7 +156,7 @@
 	if (!iscarbon(user.mob))
 		return FALSE
 	var/mob/living/carbon/C = user.mob
-	C.mmb_intent_change(QINTENT_STEAL)
+	C.mmb_intent_change(INTENT_STEAL)
 	return TRUE
 
 //****** RMB Intents ******

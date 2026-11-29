@@ -93,7 +93,7 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 		user.click_intercept = src
 		user.update_mouse_pointer()
 	else
-		user.mmb_intent_change(QINTENT_SPELL)
+		user.mmb_intent_change(INTENT_SPELL)
 	if(msg)
 		to_chat(ranged_ability_user, msg)
 	update_icon()

@@ -1206,7 +1206,7 @@
 	sellprice = VALUE_LEATHER_HELMET+BONUS_VALUE_MODEST
 
 	armor = ARMOR_PADDED
-	prevent_crits = list(BCLASS_LASHING, BCLASS_BITE, BCLASS_TWIST, BCLASS_BLUNT)
+	prevent_crits = list(BCLASS_LASH, BCLASS_BITE, BCLASS_TWIST, BCLASS_BLUNT)
 
 	var/brightness_on = 4 //less than a torch; basically good for one person.
 	var/on = FALSE

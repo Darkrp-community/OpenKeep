@@ -18,18 +18,10 @@
 	associated_skill = /datum/skill/combat/knives
 	anvilrepair = /datum/skill/craft/blacksmithing
 	smeltresult = /obj/item/ingot/iron
-	embedding = list(
-		"embed_chance" = 20,
-		"embedded_pain_multiplier" = 1,
-		"embedded_fall_chance" = 0,
-	)
 
 	grid_width = 32
 	grid_height = 64
-
-/obj/item/rogueweapon/surgery/Initialize()
-	. = ..()
-	item_flags |= SURGICAL_TOOL //let's not stab patients for fun
+	item_flags = parent_type::item_flags | SURGICAL_TOOL
 
 /obj/item/rogueweapon/surgery/scalpel
 	name = "scalpel"
@@ -180,7 +172,6 @@
 	sharpness = IS_BLUNT
 	w_class = WEIGHT_CLASS_NORMAL
 	thrown_bclass = BCLASS_BLUNT
-
 
 /obj/item/rogueweapon/surgery/hammer/pre_attack(atom/A, mob/living/user, params)
 	if(!istype(user.a_intent, /datum/intent/use))

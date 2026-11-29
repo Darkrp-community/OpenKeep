@@ -12,31 +12,6 @@
 #define SOFTHIT "soft"
 #define SOFTUNDERHIT "softunder"
 
-/proc/get_armor_sound(blocksound, blade_dulling)
-	switch(blocksound)
-		if(PLATEHIT)
-			if(blade_dulling == BCLASS_CUT||blade_dulling == BCLASS_CHOP)
-				return pick('sound/combat/hits/armor/plate_slashed (1).ogg','sound/combat/hits/armor/plate_slashed (2).ogg','sound/combat/hits/armor/plate_slashed (3).ogg','sound/combat/hits/armor/plate_slashed (4).ogg')
-			if(blade_dulling == BCLASS_STAB||blade_dulling == BCLASS_PICK||blade_dulling == BCLASS_BITE)
-				return pick('sound/combat/hits/armor/plate_stabbed (1).ogg','sound/combat/hits/armor/plate_stabbed (2).ogg','sound/combat/hits/armor/plate_stabbed (3).ogg')
-			else
-				return pick('sound/combat/hits/armor/plate_blunt (1).ogg','sound/combat/hits/armor/plate_blunt (2).ogg','sound/combat/hits/armor/plate_blunt (3).ogg')
-		if(CHAINHIT)
-			if(blade_dulling == BCLASS_BITE||blade_dulling == BCLASS_STAB||blade_dulling == BCLASS_PICK||blade_dulling == BCLASS_CUT||blade_dulling == BCLASS_CHOP)
-				return pick('sound/combat/hits/armor/chain_slashed (1).ogg','sound/combat/hits/armor/chain_slashed (2).ogg','sound/combat/hits/armor/chain_slashed (3).ogg','sound/combat/hits/armor/chain_slashed (4).ogg')
-			else
-				return pick('sound/combat/hits/armor/chain_blunt (1).ogg','sound/combat/hits/armor/chain_blunt (2).ogg','sound/combat/hits/armor/chain_blunt (3).ogg')
-		if(SOFTHIT)
-			if(blade_dulling == BCLASS_BITE||blade_dulling == BCLASS_STAB||blade_dulling == BCLASS_PICK||blade_dulling == BCLASS_CUT||blade_dulling == BCLASS_CHOP)
-				return pick('sound/combat/hits/armor/light_stabbed (1).ogg','sound/combat/hits/armor/light_stabbed (2).ogg','sound/combat/hits/armor/light_stabbed (3).ogg')
-			else
-				return pick('sound/combat/hits/armor/light_blunt (1).ogg','sound/combat/hits/armor/light_blunt (2).ogg','sound/combat/hits/armor/light_blunt (3).ogg')
-		if(SOFTUNDERHIT)
-			if(blade_dulling == BCLASS_BITE||blade_dulling == BCLASS_STAB||blade_dulling == BCLASS_PICK||blade_dulling == BCLASS_CUT||blade_dulling == BCLASS_CHOP)
-				return pick('sound/combat/hits/armor/light_stabbed (1).ogg','sound/combat/hits/armor/light_stabbed (2).ogg','sound/combat/hits/armor/light_stabbed (3).ogg')
-			else
-				return pick('sound/combat/hits/armor/light_blunt (1).ogg','sound/combat/hits/armor/light_blunt (2).ogg','sound/combat/hits/armor/light_blunt (3).ogg')
-
 GLOBAL_LIST_INIT(lockhashes, list())
 GLOBAL_LIST_INIT(lockids, list())
 GLOBAL_LIST_EMPTY(credits_icons)
@@ -333,7 +308,7 @@ BCLASS_CUT, \
 BCLASS_CHOP, \
 BCLASS_BLUNT, \
 BCLASS_STAB, \
-BCLASS_LASHING, \
+BCLASS_LASH, \
 BCLASS_BITE, \
 BCLASS_TWIST)
 
@@ -350,7 +325,7 @@ BCLASS_TWIST)
 BCLASS_CUT, \
 BCLASS_CHOP, \
 BCLASS_BLUNT, \
-BCLASS_LASHING, \
+BCLASS_LASH, \
 BCLASS_BITE, \
 BCLASS_TWIST)
 
@@ -359,7 +334,7 @@ BCLASS_TWIST)
 BCLASS_CUT, \
 BCLASS_CHOP, \
 BCLASS_STAB, \
-BCLASS_LASHING, \
+BCLASS_LASH, \
 BCLASS_BITE, \
 BCLASS_TWIST)
 
@@ -371,31 +346,31 @@ BCLASS_BLUNT)
 #define ALL_EXCEPT_CHOP_AND_STAB list(\
 BCLASS_CUT, \
 BCLASS_BLUNT, \
-BCLASS_LASHING, \
+BCLASS_LASH, \
 BCLASS_BITE, \
 BCLASS_TWIST)
 
 #define ALL_EXCEPT_BLUNT_AND_STAB list(\
 BCLASS_CUT, \
 BCLASS_CHOP, \
-BCLASS_LASHING, \
+BCLASS_LASH, \
 BCLASS_BITE, \
 BCLASS_TWIST)
 
 #define CUT_AND_MINOR_CRITS list(\
 BCLASS_CUT, \
-BCLASS_LASHING, \
+BCLASS_LASH, \
 BCLASS_BITE, \
 BCLASS_TWIST)
 
 #define BLUNT_AND_MINOR_CRITS list(\
 BCLASS_BLUNT, \
-BCLASS_LASHING, \
+BCLASS_LASH, \
 BCLASS_BITE, \
 BCLASS_TWIST)
 
 #define MINOR_CRITICALS list(\
-BCLASS_LASHING, \
+BCLASS_LASH, \
 BCLASS_BITE, \
 BCLASS_TWIST)
 

@@ -21,7 +21,7 @@
 
 	outfit = /datum/outfit/job/roguetown/archivist
 	display_order = JDO_ARCHIVIST
-	give_bank_account = 100
+	give_bank_account = 70
 	min_pq = 0
 
 /datum/outfit/job/roguetown/archivist/pre_equip(mob/living/carbon/human/H)

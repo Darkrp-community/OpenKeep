@@ -39,7 +39,7 @@
 \------------*/
 /datum/intent/whip/lash
 	name = "lash"
-	blade_class = BCLASS_LASHING
+	blade_class = BCLASS_LASH
 	attack_verb = list("lashes", "whips")
 	hitsound = list('sound/combat/hits/blunt/flailhit.ogg')
 	chargetime = 5
