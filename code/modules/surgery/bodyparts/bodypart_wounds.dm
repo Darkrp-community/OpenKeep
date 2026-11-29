@@ -14,6 +14,8 @@
 /obj/item/bodypart/proc/has_embedded_object(path, specific = FALSE)
 	if(!path)
 		return
+	if(isatom(path))
+		return is_object_embedded(path)
 	for(var/obj/item/embedder as anything in embedded_objects)
 		if((specific && embedder.type != path) || !istype(embedder, path))
 			continue
@@ -47,14 +49,14 @@
 /obj/item/bodypart/proc/heal_wounds(heal_amount)
 	if(!length(wounds))
 		return FALSE
-	var/healed_any = FALSE
+	var/total_healing = 0
 	for(var/datum/wound/wound as anything in wounds)
 		if(heal_amount <= 0)
-			continue
+			break
 		var/amount_healed = wound.heal_wound(heal_amount)
 		heal_amount -= amount_healed
-		healed_any = TRUE
-	return healed_any
+		total_healing += amount_healed
+	return total_healing
 
 /// Adds a wound to this bodypart, applying any necessary effects
 /obj/item/bodypart/proc/add_wound(datum/wound/wound, silent = FALSE, crit_message = FALSE)
@@ -100,15 +102,18 @@
 	var/bleed_rate = 0
 	if(bandage && !HAS_BLOOD_DNA(bandage))
 		return 0
+	var/bleed_modifier = 1
+	if(owner?.dna.species)
+		bleed_modifier *= owner.dna.species.bleed_mod
 	for(var/datum/wound/wound as anything in wounds)
-		bleed_rate += (wound.bleed_rate * owner.dna.species.bleed_mod)
+		bleed_rate += wound.bleed_rate
 	for(var/obj/item/embedded as anything in embedded_objects)
 		if(!embedded.embedding.embedded_bloodloss)
 			continue
 		bleed_rate += embedded.embedding.embedded_bloodloss
 	for(var/obj/item/grabbing/grab in grabbedby)
 		bleed_rate *= grab.bleed_suppressing
-	bleed_rate = max(round(bleed_rate, 0.1), 0)
+	bleed_rate = max(round(bleed_rate * bleed_modifier, 0.1), 0)
 	var/surgery_flags = get_surgery_flags()
 	if(surgery_flags & SURGERY_CLAMPED)
 		return min(bleed_rate, 0.5)
@@ -147,14 +152,14 @@
 					added_wound = /datum/wound/slash
 				if(1 to 10)
 					added_wound = /datum/wound/slash/small
-		if(BCLASS_LASHING)
+		if(BCLASS_LASH)
 			switch(dam)
 				if(20 to INFINITY)
-					added_wound = /datum/wound/lashing/large
+					added_wound = /datum/wound/lash/large
 				if(10 to 20)
-					added_wound = /datum/wound/lashing
+					added_wound = /datum/wound/lash
 				if(1 to 10)
-					added_wound = /datum/wound/lashing/small
+					added_wound = /datum/wound/lash/small
 		if(BCLASS_STAB, BCLASS_PICK, BCLASS_SHOT)
 			switch(dam)
 				if(20 to INFINITY)
@@ -179,10 +184,14 @@
 			return crit_attempt
 	return added_wound
 
-/// Behemoth of a proc used to apply a wound after a bodypart is damaged in an attack
+/// Behemoth of a proc used to apply a critical wound after a bodypart is damaged in an attack
 /obj/item/bodypart/proc/try_crit(bclass, dam, mob/living/user, zone_precise, silent = FALSE, crit_message = FALSE)
-	if(!bclass || !dam || (owner.status_flags & GODMODE))
+	if(!bclass || !dam || !owner || (owner.status_flags & GODMODE))
 		return FALSE
+	if(ishuman(owner))
+		var/mob/living/carbon/human/human_owner = owner
+		if(human_owner.checkcritarmor(zone_precise, bclass))
+			return FALSE
 	var/list/attempted_wounds = list()
 	var/used
 	var/total_dam = get_damage()
@@ -208,6 +217,7 @@
 			used += 10
 		if(prob(used))
 			attempted_wounds += /datum/wound/dislocation
+		if(prob(used))
 			attempted_wounds += /datum/wound/fracture
 	if(bclass in GLOB.artery_bclasses)
 		used = round(damage_dividend * 20 + (dam / 6), 1)
@@ -218,20 +228,29 @@
 				used += 10
 		if(prob(used))
 			attempted_wounds += /datum/wound/artery
-	if(bclass == BCLASS_LASHING)
+	if(bclass in GLOB.lashing_bclasses)
 		used = round(damage_dividend * 20 + (dam / 6), 1)
 		if(prob(used))
 			attempted_wounds += /datum/wound/scarring
 
+	// now featuring: MULTIPLE wounds at once
+	var/list/successful_wounds = list()
 	for(var/wound_type in shuffle(attempted_wounds))
 		var/datum/wound/applied = add_wound(wound_type, silent, crit_message)
 		if(applied)
-			return applied
+			successful_wounds += applied
+
+	if(length(successful_wounds))
+		return successful_wounds[length(successful_wounds)]
 	return FALSE
 
 /obj/item/bodypart/chest/try_crit(bclass, dam, mob/living/user, zone_precise, silent = FALSE, crit_message = FALSE)
-	if(!bclass || !dam || (owner.status_flags & GODMODE))
+	if(!bclass || !dam || !owner || (owner.status_flags & GODMODE))
 		return FALSE
+	if(ishuman(owner))
+		var/mob/living/carbon/human/human_owner = owner
+		if(human_owner.checkcritarmor(zone_precise, bclass))
+			return FALSE
 	var/list/attempted_wounds = list()
 	var/used
 	var/total_dam = get_damage()
@@ -244,11 +263,12 @@
 		var/cbt_multiplier = 1
 		if(user && HAS_TRAIT(user, TRAIT_NUTCRACKER))
 			cbt_multiplier = 2
-		if(!resistance && prob(round(dam/5) * cbt_multiplier))
+		used = round(dam/4 * cbt_multiplier, 1)
+		if(!resistance && prob(used))
 			attempted_wounds += /datum/wound/cbt
-		if(prob(dam * cbt_multiplier))
-			owner.emote("groin", TRUE)
-			owner.Stun(10)
+			if(prob(used))
+				owner.emote("groin", TRUE)
+				owner.Stun(10)
 	if((bclass in GLOB.fracture_bclasses) && (zone_precise != BODY_ZONE_PRECISE_STOMACH))
 		used = round(damage_dividend * 20 + (dam / 6), 1)
 		if(user && istype(user.rmb_intent, /datum/rmb_intent/strong))
@@ -267,22 +287,33 @@
 				used += 10
 			else if(istype(user.rmb_intent, /datum/rmb_intent/aimed))
 				used += 10
+		if(!resistance && (zone_precise == BODY_ZONE_PRECISE_STOMACH) && prob(used))
+			attempted_wounds += /datum/wound/slash/disembowel
 		if(prob(used))
-			if((zone_precise == BODY_ZONE_PRECISE_STOMACH) && !resistance)
-				attempted_wounds += /datum/wound/slash/disembowel
 			attempted_wounds += /datum/wound/artery/chest
-	if(bclass == BCLASS_LASHING)
+	if(bclass in GLOB.lashing_bclasses)
 		used = round(damage_dividend * 20 + (dam / 6), 1)
 		if(prob(used))
 			attempted_wounds += /datum/wound/scarring
 
+	// now featuring: MULTIPLE wounds at once
+	var/list/successful_wounds = list()
 	for(var/wound_type in shuffle(attempted_wounds))
 		var/datum/wound/applied = add_wound(wound_type, silent, crit_message)
 		if(applied)
-			return applied
+			successful_wounds += applied
+
+	if(length(successful_wounds))
+		return successful_wounds[length(successful_wounds)]
 	return FALSE
 
 /obj/item/bodypart/head/try_crit(bclass, dam, mob/living/user, zone_precise, silent = FALSE, crit_message = FALSE)
+	if(!bclass || !dam || !owner || (owner.status_flags & GODMODE))
+		return FALSE
+	if(ishuman(owner))
+		var/mob/living/carbon/human/human_owner = owner
+		if(human_owner.checkcritarmor(zone_precise, bclass))
+			return FALSE
 	var/static/list/eyestab_zones = list(BODY_ZONE_PRECISE_R_EYE, BODY_ZONE_PRECISE_L_EYE)
 	var/static/list/tonguestab_zones = list(BODY_ZONE_PRECISE_MOUTH)
 	var/static/list/nosestab_zones = list(BODY_ZONE_PRECISE_NOSE)
@@ -314,7 +345,7 @@
 			if(istype(user.rmb_intent, /datum/rmb_intent/strong))
 				used += 10
 		if(!owner.stat && (zone_precise in knockout_zones) && (bclass != BCLASS_CHOP) && prob(used))
-			owner.next_attack_msg += " <span class='crit'><b>Critical hit!</b> [owner] is knocked out[from_behind ? " FROM BEHIND" : ""]!</span>"
+			owner.next_attack_msg += " <span class='crit'>[owner] is knocked out[from_behind ? " FROM BEHIND" : ""]!</span>"
 			owner.flash_fullscreen("whiteflash3")
 			owner.Unconscious(30 SECONDS + (from_behind * 60 SECONDS))
 			if(owner.client)
@@ -344,10 +375,11 @@
 			fracture_type = /datum/wound/fracture/neck
 			dislocation_type = /datum/wound/dislocation/neck
 			necessary_damage = 0.95
-		if(prob(used) && (damage_dividend >= necessary_damage))
-			if(dislocation_type)
+		if(damage_dividend >= necessary_damage)
+			if(dislocation_type && prob(used))
 				attempted_wounds += dislocation_type
-			attempted_wounds += fracture_type
+			if(prob(used))
+				attempted_wounds += fracture_type
 	if(bclass in GLOB.artery_bclasses)
 		used = round(damage_dividend * 20 + (dam / 6), 1)
 		if(user)
@@ -362,51 +394,56 @@
 			artery_type = /datum/wound/artery/neck
 		if(prob(used))
 			attempted_wounds += artery_type
-			if((bclass in GLOB.stab_bclasses) && !resistance)
-				if(zone_precise in earstab_zones)
-					var/obj/item/organ/ears/my_ears = owner.getorganslot(ORGAN_SLOT_EARS)
-					if(!my_ears || has_wound(/datum/wound/facial/ears))
-						attempted_wounds += /datum/wound/fracture/head/ears
-					else
-						attempted_wounds += /datum/wound/facial/ears
-				else if(zone_precise in eyestab_zones)
-					var/obj/item/organ/my_eyes = owner.getorganslot(ORGAN_SLOT_EYES)
-					if(!my_eyes || (has_wound(/datum/wound/facial/eyes/left) && has_wound(/datum/wound/facial/eyes/right)))
-						attempted_wounds += /datum/wound/fracture/head/eyes
-					else if(my_eyes)
-						if(zone_precise == BODY_ZONE_PRECISE_R_EYE)
-							attempted_wounds += /datum/wound/facial/eyes/right
-						else if(zone_precise == BODY_ZONE_PRECISE_L_EYE)
-							attempted_wounds += /datum/wound/facial/eyes/left
-				else if(zone_precise in tonguestab_zones)
-					var/obj/item/organ/tongue/tongue_up_my_asshole = owner.getorganslot(ORGAN_SLOT_TONGUE)
-					if(!tongue_up_my_asshole || has_wound(/datum/wound/facial/tongue))
-						attempted_wounds += /datum/wound/fracture/mouth
-					else
-						attempted_wounds += /datum/wound/facial/tongue
-				else if(zone_precise in nosestab_zones)
-					if(has_wound(/datum/wound/facial/disfigurement/nose))
-						attempted_wounds +=/datum/wound/fracture/head/nose
-					else
-						attempted_wounds += /datum/wound/facial/disfigurement/nose
-				else if(zone_precise in knockout_zones)
-					attempted_wounds += /datum/wound/fracture/head/brain
-	if(bclass == BCLASS_LASHING)
+		if(!resistance && (bclass in GLOB.stab_bclasses) && prob(used))
+			if(zone_precise in earstab_zones)
+				var/obj/item/organ/ears/my_ears = owner.getorganslot(ORGAN_SLOT_EARS)
+				if(!my_ears || has_wound(/datum/wound/facial/ears))
+					attempted_wounds += /datum/wound/fracture/head/ears
+				else
+					attempted_wounds += /datum/wound/facial/ears
+			else if(zone_precise in eyestab_zones)
+				var/obj/item/organ/my_eyes = owner.getorganslot(ORGAN_SLOT_EYES)
+				if(!my_eyes || (has_wound(/datum/wound/facial/eyes/left) && has_wound(/datum/wound/facial/eyes/right)))
+					attempted_wounds += /datum/wound/fracture/head/eyes
+				else if(my_eyes)
+					if(zone_precise == BODY_ZONE_PRECISE_R_EYE)
+						attempted_wounds += /datum/wound/facial/eyes/right
+					else if(zone_precise == BODY_ZONE_PRECISE_L_EYE)
+						attempted_wounds += /datum/wound/facial/eyes/left
+			else if(zone_precise in tonguestab_zones)
+				var/obj/item/organ/tongue/tongue_up_my_asshole = owner.getorganslot(ORGAN_SLOT_TONGUE)
+				if(!tongue_up_my_asshole || has_wound(/datum/wound/facial/tongue))
+					attempted_wounds += /datum/wound/fracture/mouth
+				else
+					attempted_wounds += /datum/wound/facial/tongue
+			else if(zone_precise in nosestab_zones)
+				if(has_wound(/datum/wound/facial/disfigurement/nose))
+					attempted_wounds +=/datum/wound/fracture/head/nose
+				else
+					attempted_wounds += /datum/wound/facial/disfigurement/nose
+			else if(zone_precise in knockout_zones)
+				attempted_wounds += /datum/wound/fracture/head/brain
+	if(bclass in GLOB.lashing_bclasses)
 		used = round(damage_dividend * 20 + (dam / 6), 1)
 		if(prob(used))
 			attempted_wounds += /datum/wound/scarring
 
+	// now featuring: MULTIPLE wounds at once
+	var/list/successful_wounds = list()
 	for(var/wound_type in shuffle(attempted_wounds))
 		var/datum/wound/applied = add_wound(wound_type, silent, crit_message)
 		if(applied)
-			return applied
+			successful_wounds += applied
+
+	if(length(successful_wounds))
+		return successful_wounds[length(successful_wounds)]
 	return FALSE
 
 /// Embeds an object in this bodypart
 /obj/item/bodypart/proc/add_embedded_object(obj/item/embedder, silent = FALSE, crit_message = FALSE)
-	if(!embedder || !can_embed(embedder))
+	if(!embedder || !embedder.can_embed(owner, src))
 		return FALSE
-	if(owner && ((owner.status_flags & GODMODE) || HAS_TRAIT(owner, TRAIT_PIERCEIMMUNE)))
+	if(owner && (owner.status_flags & GODMODE))
 		return FALSE
 	LAZYADD(embedded_objects, embedder)
 	embedder.is_embedded = TRUE
@@ -417,7 +454,12 @@
 			owner.emote("embed")
 			playsound(owner, 'sound/combat/newstuck.ogg', 100, vary = TRUE)
 		if(crit_message)
-			owner.next_attack_msg += " <span class='userdanger'>[embedder] runs through [owner]'s [src]!</span>"
+			var/sweet_violent_message = pick(\
+				"[embedder] embeds onto [src]!",\
+				"[embedder] sticks to [src]!",\
+				"[embedder] impales [src]!",\
+			)
+			owner.next_attack_msg += " <span class='userdanger'>[sweet_violent_message]</span>"
 		update_disabled()
 	return TRUE
 

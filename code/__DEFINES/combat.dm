@@ -11,8 +11,6 @@
 #define STAMINA 	"stamina"
 #define BRAIN		"brain"
 
-#define MELEE_ATTACK_TYPES list(crush, slash, stab)
-
 //bitflag damage defines used for suicide_act
 #define BRUTELOSS 	            	(1<<0)
 #define FIRELOSS 	            	(1<<1)
@@ -104,97 +102,6 @@
 #define ATTACK_EFFECT_MECHTOXIN	"mech_toxin"
 #define ATTACK_EFFECT_BOOP		"boop" //Honk
 
-//intent defines
-#define INTENT_HELP			 /datum/intent/unarmed/help
-#define INTENT_GRAB			 /datum/intent/unarmed/grab
-#define INTENT_DISARM		 /datum/intent/unarmed/shove
-#define INTENT_HARM			 /datum/intent/unarmed/punch
-
-//mmb intents
-#define INTENT_KICK		/datum/intent/kick
-#define INTENT_STEAL	/datum/intent/steal
-#define INTENT_BITE		/datum/intent/bite
-#define INTENT_JUMP		/datum/intent/jump
-#define INTENT_GIVE		/datum/intent/give
-#define INTENT_SPELL	/datum/intent/spell
-
-//hurrrddurrrr
-#define QINTENT_BITE		 1
-#define QINTENT_JUMP		 2
-#define QINTENT_KICK		 3
-#define QINTENT_STEAL		 4
-#define QINTENT_GIVE		 5
-#define QINTENT_SPELL		 6
-
-//used for all items that aren't weapons but have a blunt force
-#define INTENT_GENERIC	 /datum/intent/hit
-#define RANGED_FIRE		/datum/intent/shoot
-
-//Weapon intents
-#define SWORD_CUT		 /datum/intent/sword/cut
-#define SWORD_THRUST	 /datum/intent/sword/thrust
-#define SWORD_CHOP		 /datum/intent/sword/chop //2h swords only
-#define SWORD_STRIKE	 /datum/intent/sword/strike //mordhau grip
-
-#define ELFSWORD_CUT		/datum/intent/sword/cut/elf
-#define ELFSWORD_THRUST		/datum/intent/sword/thrust/elf
-
-#define AXE_CUT				/datum/intent/axe/cut
-#define AXE_CHOP			/datum/intent/axe/chop
-
-#define POLEARM_BASH			/datum/intent/polearm/bash
-#define POLEARM_SWING			/datum/intent/polearm/bash/swing
-#define SPEAR_CUT			/datum/intent/polearm/cut
-
-#define POLEARM_THRUST		/datum/intent/polearm/thrust
-#define SPEAR_POKE			/datum/intent/polearm/thrust/poke
-#define SPEAR_THRUST		/datum/intent/polearm/thrust/spear
-
-#define MESSER_CHOP			/datum/intent/sword/chop/messer
-
-#define OHAXE_STRIKE		/datum/intent/axe/cut/dwarf
-#define OHAXE_THRUST		/datum/intent/axe/thrust/dwarf
-#define OHAXE_SMASH			/datum/intent/axe/smash/dwarf
-#define OHAXE_CHOP			/datum/intent/axe/chop/dwarf
-
-#define BIGSWORD_CHOP		/datum/intent/sword/chop/bigsword
-#define BIGSWORD_CUT		/datum/intent/sword/cut/bigsword
-
-#define MACE_SMASH			/datum/intent/mace/smash
-#define MACE_STRIKE			/datum/intent/mace/strike
-
-#define DAGGER_CUT			/datum/intent/dagger/cut
-#define DAGGER_THRUST		/datum/intent/dagger/thrust
-#define ICEPICK_STAB		/datum/intent/dagger/icepick
-
-#define MAUL_SMASH			/datum/intent/maul/smash
-#define MAUL_STRIKE			/datum/intent/maul/strike
-
-#define INTENT_FEED			/datum/intent/food
-
-#define DUMP_INTENT			/datum/intent/pforkdump
-#define TILL_INTENT			/datum/intent/till
-
-#define ROD_CAST			/datum/intent/cast
-#define ROD_REEL			/datum/intent/reel
-
-#define INTENT_SPLASH		/datum/intent/splash
-#define INTENT_POUR			/datum/intent/pour
-
-//Intent blade class for dismember class
-#define BCLASS_BLUNT		"blunt"
-#define BCLASS_SMASH		"smashing"
-#define BCLASS_CUT			"slash"
-#define BCLASS_CHOP			"chopping"
-#define BCLASS_STAB			"stabbing"
-#define BCLASS_SHOT			"shot"
-#define BCLASS_PICK			"stab"
-#define BCLASS_TWIST		"twist"
-#define BCLASS_PUNCH		"punch"
-#define BCLASS_BITE			"bite"
-#define BCLASS_BURN			"charring"
-#define BCLASS_LASHING		"lashing"
-
 //Material class (what material is striking)
 #define MCLASS_GENERIC		1
 #define MCLASS_WOOD			2
@@ -206,19 +113,6 @@
 #define WLENGTH_NORMAL		2		//can only attack legs from ground. dont need to grab. maces, short swords, kicks
 #define WLENGTH_LONG		3		//can attack chest and down from the ground. dont need to grab. swords 2h axes
 #define WLENGTH_GREAT		4		//can attack any bodypart from ground. think spears
-
-//attacktype
-#define DULLING_CUT 1
-#define DULLING_BASH 2
-#define DULLING_BASHCHOP 3
-#define DULLING_PICK 4 //rockwalls
-#define DULLING_FLOOR 5 //floors, only attacked by overhead smash and chop intents like from 2hammers
-//see get_complex_damage()
-
-//NOTE: INTENT_HOTKEY_* defines are not actual intents!
-//they are here to support hotkeys
-#define INTENT_HOTKEY_LEFT  "left"
-#define INTENT_HOTKEY_RIGHT "right"
 
 //the define for visible message range in combat
 #define COMBAT_MESSAGE_RANGE 3
@@ -245,8 +139,8 @@ GLOBAL_LIST_INIT(shove_disarming_types, typecacheof(list(
 
 //Embedded objects
 #define EMBEDDED_PAIN_CHANCE 					15	//Chance for embedded objects to cause pain (damage user)
-#define EMBEDDED_ITEM_FALLOUT 					5	//Chance for embedded object to fall out (causing pain but removing the object)
-#define EMBED_CHANCE							45	//Chance for an object to embed into somebody when thrown (if it's sharp)
+#define EMBEDDED_ITEM_FALLOUT 					2	//Chance for embedded object to fall out (causing pain but removing the object)
+#define EMBED_CHANCE							15	//Chance for an object to embed into somebody when attacking, gets altered by wounds (if it's sharp)
 #define EMBEDDED_PAIN_MULTIPLIER				2	//Coefficient of multiplication for the damage the item does while embedded (this*item.w_class)
 #define EMBEDDED_FALL_PAIN_MULTIPLIER			5	//Coefficient of multiplication for the damage the item does when it falls out (this*item.w_class)
 #define EMBEDDED_IMPACT_PAIN_MULTIPLIER			4	//Coefficient of multiplication for the damage the item does when it first embeds (this*item.w_class)
@@ -331,7 +225,3 @@ GLOBAL_LIST_INIT(shove_disarming_types, typecacheof(list(
 #define BULLET_ACT_FORCE_PIERCE		"PIERCE"	//It pierces through the object regardless of the bullet being piercing by default.
 #define BULLET_ACT_TURF				"TURF"		//It hit us but it should hit something on the same turf too. Usually used for turfs.
 #define BULLET_ACT_MISS				"MISS"
-
-//Kaizoku Assets.
-
-#define MANCATCHER				/datum/intent/polearm/thrust/mancatcher

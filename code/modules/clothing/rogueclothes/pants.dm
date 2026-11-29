@@ -4,7 +4,7 @@
 	can_adjust = FALSE
 	body_parts_covered = GROIN|LEGS
 	resistance_flags = FLAMMABLE // Most made of cloth
-	prevent_crits = list(BCLASS_LASHING)
+	prevent_crits = list(BCLASS_LASH)
 	icon = 'icons/roguetown/clothing/pants.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/pants.dmi'
 	equip_sound = 'sound/foley/equip/cloak_equip.ogg'

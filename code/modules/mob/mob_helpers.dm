@@ -435,9 +435,7 @@
 			rog_intent_change(1)
 		rog_intent_change(l_index, 1)
 
-/mob/verb/mmb_intent_change(input as text)
-	set name = "mmb-change"
-	set hidden = 1
+/mob/proc/mmb_intent_change(input)
 	if(!hud_used)
 		return
 	if(atkswinging)
@@ -445,25 +443,25 @@
 	if(!input)
 		qdel(mmb_intent)
 		mmb_intent = null
-	if(input != QINTENT_SPELL)
+	if(input != INTENT_SPELL)
 		if(ranged_ability)
 			ranged_ability.deactivate()
 	switch(input)
-		if(QINTENT_KICK)
+		if(INTENT_KICK)
 			if(mmb_intent?.type == INTENT_KICK)
 				qdel(mmb_intent)
 				input = null
 				mmb_intent = null
 			else
 				mmb_intent = new INTENT_KICK(src)
-		if(QINTENT_STEAL)
+		if(INTENT_STEAL)
 			if(mmb_intent?.type == INTENT_STEAL)
 				qdel(mmb_intent)
 				input = null
 				mmb_intent = null
 			else
 				mmb_intent = new INTENT_STEAL(src)
-		if(QINTENT_BITE)
+		if(INTENT_BITE)
 			if(mmb_intent?.type == INTENT_BITE)
 				qdel(mmb_intent)
 				input = null
@@ -486,21 +484,21 @@
 						//emote.wag_mouth = TRUE //I can't make a wag system.
 						visible_message("<span class='warning'>[src]'s face splits into a deadly maw.</span>")
 						playsound(src.loc, 'sound/combat/fracture/fracturewet (2).ogg', 50, 1)
-		if(QINTENT_JUMP)
+		if(INTENT_JUMP)
 			if(mmb_intent?.type == INTENT_JUMP)
 				qdel(mmb_intent)
 				input = null
 				mmb_intent = null
 			else
 				mmb_intent = new INTENT_JUMP(src)
-		if(QINTENT_GIVE)
+		if(INTENT_GIVE)
 			if(mmb_intent?.type == INTENT_GIVE)
 				qdel(mmb_intent)
 				input = null
 				mmb_intent = null
 			else
 				mmb_intent = new INTENT_GIVE(src)
-		if(QINTENT_SPELL)
+		if(INTENT_SPELL)
 			if(mmb_intent)
 				qdel(mmb_intent)
 			testing("spellselect [ranged_ability]")

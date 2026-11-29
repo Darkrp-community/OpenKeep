@@ -637,13 +637,6 @@ will handle it, but:
 		loc = loc.loc
 	return null
 
-/proc/can_embed(obj/item/weapon)
-	if(HAS_TRAIT(weapon, TRAIT_NODROP) || HAS_TRAIT(weapon, TRAIT_NOEMBED))
-		return FALSE
-	if(!weapon.embedding?.embed_chance)
-		return FALSE
-	return TRUE
-
 /proc/wash_atom(atom/A, clean = CLEAN_WEAK)
 	SEND_SIGNAL(A, COMSIG_COMPONENT_CLEAN_ACT, clean)
 	if(isobj(A))
