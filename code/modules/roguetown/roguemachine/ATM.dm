@@ -7,6 +7,10 @@
 	blade_dulling = DULLING_BASH
 	pixel_y = 32
 
+/obj/structure/roguemachine/atm/examine(mob/user)
+	. = ..()
+	. += span_info("There is [SStreasury.treasury_value] mammon in the treasury. The tax rate is [SStreasury.tax_value*100]%.")
+
 /obj/structure/roguemachine/atm/attack_hand(mob/user)
 	if(!ishuman(user))
 		return
