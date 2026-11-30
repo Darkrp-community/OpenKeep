@@ -50,7 +50,7 @@
 
 /datum/round_aspect/fulltreasury
 	name = "Full Treasury"
-	description = "The previous ruler was a great leader."
+	description = "The old ruler pinched every zenny. The coffers overflow."
 	weight = 1
 
 /datum/round_aspect/emptytreasury
@@ -93,5 +93,5 @@
 
 /datum/round_aspect/crippledbeggars
 	name = "Crippled Beggars"
-	description = "Due to a previous Lord's decree all beggars got their legs broken, that was a long time ago, and they were training their arms."
+	description = "Due to a previous Lord's decree all beggars got their legs broken, that was a long time ago, and they have been training their arms."
 	weight = 1
