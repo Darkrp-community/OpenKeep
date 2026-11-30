@@ -222,7 +222,7 @@
 		if(!usr.canUseTopic(src, BE_CLOSE) || locked)
 			return
 		if(select == "Declare Embargo" || select == "Lift Embargo")
-			if(SStreasury.last_embargo && world.time < SStreasury.last_embargo + 1 MINUTES)
+			if(SStreasury.last_embargo && world.time < SStreasury.last_embargo + 10 MINUTES)
 				say("The Guild CANNOT change its mind so soon.") // Makes embargo the Merchant Nuclear option
 				return
 			SStreasury.last_embargo = world.time

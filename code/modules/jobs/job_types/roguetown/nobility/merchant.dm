@@ -23,13 +23,13 @@
 
 	outfit = /datum/outfit/job/roguetown/merchant
 	bypass_lastclass = TRUE
-	give_bank_account = 100
+	give_bank_account = 200
 	min_pq = 0
 	selection_color = "#61679d"
 
 /datum/job/roguetown/merchant/after_spawn(mob/living/H, mob/M, latejoin)
 	if(aspect_chosen(/datum/round_aspect/merchanthoarder))
-		give_bank_account = 250
+		give_bank_account = 350
 	. = ..()
 
 /datum/outfit/job/roguetown/merchant/pre_equip(mob/living/carbon/human/H)
