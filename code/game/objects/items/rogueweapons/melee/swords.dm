@@ -1,7 +1,7 @@
 /* SWORDS
 ==========================================================*/
 
-// Sword base
+// Sword base!fdfdsfaa
 /obj/item/rogueweapon/sword
 	force = DAMAGE_SWORD
 	force_wielded = DAMAGE_SWORD_WIELD
