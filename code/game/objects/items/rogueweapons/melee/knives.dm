@@ -1,7 +1,78 @@
-/* KNIVES - Low damage, bad parry, ok AP
-==========================================================*/
+/////////////
+// INTENTS //
+/////////////
+// Handles all Knife-specific intents. You'll want to scroll down a little more (or CTRL+F to 'WEAPONS') to find the actual Knives.
 
+// Cutting-specific intents.
+	// Middling damage, but very quick to hit.
+/datum/intent/dagger
+	clickcd = 8
+
+/datum/intent/dagger/cut
+	name = "cut"
+	icon_state = "incut"
+	attack_verb = list("cuts", "slashes")
+	animname = "cut"
+	blade_class = BCLASS_CUT
+	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
+	penfactor = 10
+	chargetime = 0
+	swingdelay = 1
+	clickcd = 10	// between normal and fast
+	item_damage_type = "slash"
+
+// Chopping-specific intents.
+	// Better damage than the Cut, albeit without many other differences.
+/datum/intent/dagger/chop
+	name = "chop"
+	icon_state = "inchop"
+	attack_verb = list("chops")
+	animname = "chop"
+	blade_class = BCLASS_CHOP
+	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
+	penfactor = 10
+	damfactor = 1.5
+	swingdelay = 1
+	clickcd = CLICK_CD_MELEE
+	item_damage_type = "slash"
+
+/datum/intent/dagger/chop/cleaver
+	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
+	damfactor = 2
+
+// Thrusting-specific intents.
+	// Higher armor penetration with quick and rapid strikes.
+/datum/intent/dagger/thrust
+	name = "stab"
+	icon_state = "instab"
+	attack_verb = list("stabs")
+	animname = "stab"
+	blade_class = BCLASS_STAB
+	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	penfactor = AP_DAGGER_STAB
+	chargetime = 0
+	clickcd = CLICK_CD_FAST
+	swingdelay = 1
+	item_damage_type = "stab"
+
+/datum/intent/dagger/thrust/pick
+	name = "thrust"
+	attack_verb = list("stabs", "impales")
+	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
+	penfactor = AP_DAGGER_PICK
+	clickcd = CLICK_CD_MELEE
+	swingdelay = 1
+	blade_class = BCLASS_PICK
+
+/////////////
+// WEAPONS //
+/////////////
+// Knife.
+	// One-handed tool that's decent at cutting, chopping, and (most importantly) thrusting.
+	// You can probably guess where the pointy end goes.
 /obj/item/rogueweapon/knife
+	name = "knife"
+	desc = "A stubby little friend that carries a sharpened surprise."
 	force = DAMAGE_KNIFE
 	throwforce = DAMAGE_KNIFE
 	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust, /datum/intent/dagger/chop)
@@ -25,7 +96,6 @@
 	smeltresult = /obj/item/ingot/steel
 	sharpness = IS_SHARP
 	sellprice = 30
-
 	grid_height = 64
 	grid_width = 32
 
@@ -42,82 +112,37 @@
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
-/datum/intent/dagger
-	clickcd = 8
-
-/*-----------\
-| Cut intent |	small AP, fast
-\-----------*/
-/datum/intent/dagger/cut
-	name = "cut"
-	icon_state = "incut"
-	attack_verb = list("cuts", "slashes")
-	animname = "cut"
-	blade_class = BCLASS_CUT
-	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
-	penfactor = 10
-	chargetime = 0
-	swingdelay = 1
-	clickcd = 10	// between normal and fast
-	item_damage_type = "slash"
-
-/*------------\
-| Stab intent |	good AP, fast
-\---------.--*/
-/datum/intent/dagger/thrust
-	name = "stab"
-	icon_state = "instab"
-	attack_verb = list("stabs")
-	animname = "stab"
-	blade_class = BCLASS_STAB
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	penfactor = AP_DAGGER_STAB
-	chargetime = 0
-	clickcd = CLICK_CD_FAST
-	swingdelay = 1
-	item_damage_type = "stab"
-
-/*------------\
-| Pick intent |	great AP. Not actually used anywhere.
-\------------*/
-
-/datum/intent/dagger/thrust/pick
-	name = "thrust"
-	attack_verb = list("stabs", "impales")
-	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	penfactor = AP_DAGGER_PICK
-	clickcd = CLICK_CD_MELEE
-	swingdelay = 1
-	blade_class = BCLASS_PICK
-
-/*------------\
-| Chop intent |	small AP, bonus damage
-\------------*/
-/datum/intent/dagger/chop
-	name = "chop"
-	icon_state = "inchop"
-	attack_verb = list("chops")
-	animname = "chop"
-	blade_class = BCLASS_CHOP
-	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
-	penfactor = 10
-	damfactor = 1.5
-	swingdelay = 1
-	clickcd = CLICK_CD_MELEE
-	item_damage_type = "slash"
-
-/datum/intent/dagger/chop/cleaver
-	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
-	damfactor = 2
-
-//................ Hunting Knife ............... //
-/obj/item/rogueweapon/knife/hunting
-	force = DAMAGE_KNIFE+1
+/obj/item/rogueweapon/knife/stone
+	name = "stone knife"
+	desc = "A tool favored by poor woodland inhabitants, easy to make, useful for skinning the flesh of beast and man alike."
+	icon_state = "stone_knife"
+	force = DAMAGE_WEAK_KNIFE
 	throwforce = DAMAGE_KNIFE
+	possible_item_intents = list(/datum/intent/dagger/cut,/datum/intent/dagger/chop)
+	resistance_flags = FLAMMABLE // Weapon made mostly of wood
+	max_integrity = 28
+	max_blade_int = 28
+	wdefense = TERRIBLE_PARRY
+	smeltresult = /obj/item/ash
+	sellprice = 5
+
+/obj/item/rogueweapon/knife/villager
+	name = "villager knife"
+	desc = "The loyal companion of simple peasants, for cutting hard bread and carving wood."
+	icon_state = "villagernife"
 	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust, /datum/intent/dagger/chop)
+	force = DAMAGE_WEAK_KNIFE
+	smeltresult = null // Enough of this exploit. Three can be crafted or more ordered, so no smelting them.
+
+// Cleavers.
+	// In essence, any Knife that's oriented around slashing and hacking.
+/obj/item/rogueweapon/knife/hunting
 	name = "hunting knife"
 	desc = "Loyal companion to hunters and poachers, from humble bone to truest steel, disembowel your prey with glee."
 	icon_state = "huntingknife"
+	force = DAMAGE_KNIFE+1
+	throwforce = DAMAGE_KNIFE
+	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust, /datum/intent/dagger/chop)
 	max_blade_int = 140
 	max_integrity = INTEGRITY_STRONG
 	wdefense = MEDIOCRE_PARRY
@@ -125,8 +150,6 @@
 	smeltresult = /obj/item/ingot/steel
 	sellprice = 30
 
-
-//................ Cleaver ............... //
 /obj/item/rogueweapon/knife/cleaver
 	name = "cleaver"
 	desc = "A chef's tool turned armament, cleave off cumbersome flesh with rudimentary ease."
@@ -149,7 +172,6 @@
 	wbalance = 0 // Except this one, too huge and used to chop
 	dropshrink = 0.9
 
-//................ Hack-Knife ............... //
 /obj/item/rogueweapon/knife/cleaver/combat
 	name = "hack-knife"
 	desc = "A short blade that even the weakest of hands can aspire to do harm with."
@@ -173,23 +195,36 @@
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
-//................ Iron Dagger ............... //
+// Daggers.
+	// The inverse to Cleavers, focusing on thrusts instead of cuts.
 /obj/item/rogueweapon/knife/dagger
-	force = DAMAGE_DAGGER
-	possible_item_intents = list(/datum/intent/dagger/thrust, /datum/intent/dagger/cut) //Stabbing is the first intent, for convenience.
 	name = "iron dagger"
 	desc = "Thin, sharp, pointed death."
+	force = DAMAGE_DAGGER
+	possible_item_intents = list(/datum/intent/dagger/thrust, /datum/intent/dagger/cut) //Stabbing is the first intent, for convenience.
 	icon_state = "idagger"
 	smeltresult = null
 	sellprice = 15
 
-//................ Steel Dagger ............... //
+/obj/item/rogueweapon/knife/copper
+	name = "copper dagger"
+	desc = "A dagger of an older design, the copper serves decent enough."
+	icon_state = "cdagger"
+	max_blade_int = 50
+	max_integrity = 50
+	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust)
+	swingsound = list('sound/combat/wooshes/bladed/wooshsmall (1).ogg','sound/combat/wooshes/bladed/wooshsmall (2).ogg','sound/combat/wooshes/bladed/wooshsmall (3).ogg')
+	associated_skill = /datum/skill/combat/knives
+	pickup_sound = 'sound/foley/equip/swordsmall2.ogg'
+	smeltresult = /obj/item/ash
+	sellprice = 10
+
 /obj/item/rogueweapon/knife/dagger/steel
-	force = DAMAGE_GOOD_DAGGER
 	name = "steel dagger"
 	desc = "A dagger made of refined steel."
 	icon_state = "sdagger"
 	smeltresult = null
+	force = DAMAGE_GOOD_DAGGER
 	wdefense = AVERAGE_PARRY
 	wbalance = VERY_HARD_TO_DODGE
 	sellprice = 20
@@ -199,14 +234,12 @@
 	desc = "A dagger of refined steel, and even more refined appearance."
 	sellprice = 25
 
-//................ Fanged dagger ............... //
 /obj/item/rogueweapon/knife/dagger/steel/dirk
 	name = "fanged dagger"
 	desc = "A dagger modeled after the fang of an anthrax spider."
 	icon_state = "spiderdagger"
 	smeltresult = null
 
-//................ Silver Dagger ............... //
 /obj/item/rogueweapon/knife/dagger/silver
 	name = "silver dagger"
 	desc = "A dagger made of fine silver, the bane of the undead."
@@ -250,7 +283,8 @@
 			if(V_lord.vamplevel < 4 && !H.mind.has_antag_datum(/datum/antagonist/vampirelord/lesser))
 				H.Knockdown(10)
 
-//................ Profane Dagger ............... //
+// Profane Dagger.
+	// Assassin-exclusive verison of the Steel Dagger, mechanic-heavy enough to warrant its own section.
 /obj/item/rogueweapon/knife/dagger/steel/profane
 //	name = "profane dagger"
 	desc = "A profane dagger made of cursed black steel. Whispers emanate from the gem on its hilt."
@@ -360,96 +394,3 @@
 
 	S.forceMove(container)
 
-//................ Stone Knife ............... //
-/obj/item/rogueweapon/knife/stone
-	force = DAMAGE_WEAK_KNIFE
-	throwforce = DAMAGE_KNIFE
-	possible_item_intents = list(/datum/intent/dagger/cut,/datum/intent/dagger/chop)
-	name = "stone knife"
-	desc = "A tool favored by poor woodland inhabitants, easy to make, useful for skinning the flesh of beast and man alike."
-	icon_state = "stone_knife"
-	resistance_flags = FLAMMABLE // Weapon made mostly of wood
-	max_integrity = 28
-	max_blade_int = 28
-	wdefense = TERRIBLE_PARRY
-	smeltresult = /obj/item/ash
-	sellprice = 5
-
-
-//................ Villager Knife ............... //
-/obj/item/rogueweapon/knife/villager
-	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust, /datum/intent/dagger/chop)
-	name = "villager knife"
-	desc = "The loyal companion of simple peasants, for cutting hard bread and carving wood."
-	icon_state = "villagernife"
-	force = DAMAGE_WEAK_KNIFE
-	smeltresult = null // Enough of this exploit. Three can be crafted or more ordered, so no smelting them.
-
-/obj/item/rogueweapon/knife/copper
-	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust)
-	name = "copper dagger"
-	desc = "A dagger of an older design, the copper serves decent enough."
-	icon_state = "cdagger"
-	max_blade_int = 50
-	max_integrity = 50
-	swingsound = list('sound/combat/wooshes/bladed/wooshsmall (1).ogg','sound/combat/wooshes/bladed/wooshsmall (2).ogg','sound/combat/wooshes/bladed/wooshsmall (3).ogg')
-	associated_skill = /datum/skill/combat/knives
-	pickup_sound = 'sound/foley/equip/swordsmall2.ogg'
-	smeltresult = /obj/item/ash
-	sellprice = 10
-
-///////////////////////////////////////////////////////////////////
-// Part of Kaizoku project that is still yet to be finished.     //
-// The Demo usage is meant for Stonekeep and Warmongers.		 //
-// If the usage for other sources is desired, before it finishes,//
-// ask monochrome9090 for permission. Respect the artists's will.//
-// If you want this quality content, COMMISSION me instead. 	 //
-// For this project, requirements are low, and mostly lore-based.//
-// I just do not desire for the Abyssariads to be butchered.	 //
-///////////////////////////////////////////////////////////////////
-
-// Parent Kaizoku knife, for all intents and purposes of checks for seppuku and such.
-/obj/item/rogueweapon/knife/kaizoku
-	name = "parent Kaizoku knife"
-	desc = "You should not see be seeing this. Yell at coders or mappers for fucking up."
-	icon = 'icons/roguetown/kaizoku/weapons/32.dmi'
-	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust) // None of them have chop
-	smeltresult = null // As every dagger craftable by pairs made of good metal
-
-
-/obj/item/rogueweapon/knife/kaizoku/kunai //Practically a villager knife with more utility. It helps others to climb walls.
-	name = "kunai"
-	desc = "A simple stabbing weapon made of iron which originated as a masonry or gardening tool, useful for climbing walls in similar ways to pitons."
-	icon_state = "kunai"
-	force = DAMAGE_WEAK_KNIFE
-	wbalance = VERY_HARD_TO_DODGE
-
-/obj/item/rogueweapon/knife/kaizoku/kaiken
-	name = "iron kaiken"
-	desc = "The weapon laws in colonized Abyssariad islands, with high humen or elven population, forbade non-warriors from carrying blades in public, so abyssariad colonists made weapons such as this."
-	icon_state = "kaiken"
-	force = DAMAGE_DAGGER
-	max_integrity = INTEGRITY_STRONG
-	sellprice = 15
-
-/obj/item/rogueweapon/knife/kaizoku/tanto
-	name = "steel tanto"
-	desc = "Initially a companion blade to the tachi in a zamurai's daisho, the tanto was later replaced by the wakizashi with the shift to infantry tactics after the Bloody Apotheosis."
-	icon_state = "tanto"
-	force = DAMAGE_GOOD_DAGGER
-	max_integrity = INTEGRITY_STRONGER
-	w_class = WEIGHT_CLASS_NORMAL
-	wdefense = AVERAGE_PARRY
-	wbalance = VERY_HARD_TO_DODGE
-	sellprice = 20
-
-/obj/item/rogueweapon/knife/kaizoku/sai //I love gundam for helping me on my request on this sai. I love HIM!!!!!!!!!!!!! -Monochrome
-	name = "sai"
-	desc = "Recognizable by its uniqueness and typically carried in pairs, the sai features a sharply-tapered central rod with two prongs at the cross-guards. It lacks blade for cutting, but it excels in jabbing and defending against other weapons."
-	icon_state = "sai"
-	w_class = WEIGHT_CLASS_NORMAL
-	force = DAMAGE_KNIFE+1
-	max_integrity = INTEGRITY_STRONG
-	smeltresult = null
-	wdefense = 5
-	wbalance = VERY_HARD_TO_DODGE

@@ -5,29 +5,29 @@
 //#define CLICK_CD_RAPID 2
 
 /datum/intent
-	var/name = "intent"
-	var/desc = ""
+	var/name = "intent" // Displayed to the wielder when the intent button itself is examined.
+	var/desc = "" // Ditto.
 //	icon = 'icons/mob/roguehud.dmi'		so you can find the icons
-	var/icon_state = "instrike"
-	var/list/attack_verb = list("hits", "strikes")
+	var/icon_state = "instrike" // The intent's icon, as seen in the interface (just above the hands).
+	var/list/attack_verb = list("hits", "strikes") // Prints one of the listed verbs to describe the attack; ala "Urist McHammer strikes goblin with the Mace!".
 	var/obj/item/masteritem
 	var/mob/living/mastermob
 	var/unarmed = FALSE
 	var/intent_type
 	var/animname = "strike"
-	var/blade_class = BCLASS_BLUNT
+	var/blade_class = BCLASS_BLUNT // The type of damage that this attack'll do. Determines what types of injuries and critical hits can be inflicted, too.
 	var/list/hitsound = list('sound/combat/hits/blunt/bluntsmall (1).ogg', 'sound/combat/hits/blunt/bluntsmall (2).ogg')
-	var/canparry = TRUE
-	var/candodge = TRUE
-	var/iparrybonus = 0
-	var/idodgebonus = 0
+	var/canparry = TRUE // Whether an attack can be parried by the defender or not. 'FALSE' means you can't intercept the attack via parrying.
+	var/candodge = TRUE // Ditto, but for dodging. If both are ticked to 'FALSE', the attack will be impossible to intercept on the defender's end.
+	var/iparrybonus = 0 // Increases the attack's chance of being successfully parried by the defender.
+	var/idodgebonus = 0 // Ditto, but for dodging.
 	var/chargetime = 0 //if above 0, this attack must be charged to reach full damage
 	var/chargedrain = 0 //how mcuh fatigue is removed every second when at max charge
 	var/releasedrain = 1 //drain when we go off, regardless
 	var/misscost = 1	//extra drain from missing only, ALSO APPLIED IF ENEMY DODGES
 	var/tranged = 0
 	var/noaa = FALSE //turns off auto aiming, also turns off the 'swooshes'
-	var/warnie = ""
+	var/warnie = "" // Projects the pathed icon over the attacker's head during an attack. Traditionally reserved for attacks with a swing delay.
 	var/pointer = 'icons/effects/mousemice/human_attack.dmi'
 	var/clickcd = CLICK_CD_MELEE //the cd invoked clicking on stuff with this intent
 	var/recovery = 0		//RTD unable to move for this duration after an attack without becoming off balance
@@ -42,9 +42,9 @@
 	var/penfactor = 0 //see armor_penetration
 	var/charging_slowdown = 0
 	var/warnoffset = 0
-	var/swingdelay = 0
+	var/swingdelay = 0 // Determines how long you need to wait after swinging for the attack to hit. Automatically misses if you leave its range.
 	var/no_attack = FALSE //causes a return in /attack() but still allows to be used in attackby(
-	var/reach = 1 //In tiles, how far this weapon can reach; 1 for adjacent, which is default
+	var/reach = 1 //In tiles, how far this weapon can reach; 1 for adjacent (which is the default), 2 for polearms (or other long-reaching weapons), and so-on.
 	var/miss_text //THESE ARE FOR UNARMED MISSING ATTACKS
 	var/miss_sound //THESE ARE FOR UNARMED MISSING ATTACKS
 
@@ -178,6 +178,8 @@
 		mastermob.curplaying = null
 
 
+// Basic Intents.
+	// Templates for pretty much every available intent.
 /datum/intent/use
 	name = "use"
 	icon_state = "inuse"
@@ -280,7 +282,6 @@
 	mid_length = 7
 	volume = 100
 
-
 /datum/intent/hit
 	name = "hit"
 	icon_state = "instrike"
@@ -300,8 +301,8 @@
 	chargetime = 0
 	swingdelay = 0
 
-/datum/intent/shoot //shooting crossbows or other guns, no parrydrain
-	name = "shoot"
+/datum/intent/shoot
+	name = "shoot" //shooting crossbows or other guns, no parrydrain
 	icon_state = "inshoot"
 	tranged = 1
 	warnie = "aimwarn"
@@ -337,7 +338,8 @@
 	if(masteritem && mastermob)
 		mastermob.visible_message("<span class='warning'>[mastermob] aims [masteritem]!</span>")
 
-
+// Unarmed Intents.
+	// Inherent to player-specific controllable mobs, whern disarmed.
 /datum/intent/unarmed
 	unarmed = TRUE
 
@@ -441,6 +443,37 @@
 				to_chat(M, "<span class='green'>[user] gives me a friendly wave.</span>")
 	return
 
+/datum/intent/unarmed/wwolf
+	name = "claw"
+	icon_state = "inclaw"
+	attack_verb = list("claws", "mauls", "eviscerates")
+	animname = "cut"
+	blade_class = BCLASS_CHOP
+	hitsound = "genslash"
+	penfactor = 40
+	candodge = TRUE
+	canparry = TRUE
+	miss_text = "slashes the air!"
+	miss_sound = "bluntwooshlarge"
+	item_damage_type = "slash"
+
+/datum/intent/unarmed/ascendedclaw
+	name = "claw"
+	icon_state = "inclaw"
+	attack_verb = list("claws", "mauls", "eviscerates")
+	animname = "cut"
+	blade_class = BCLASS_CHOP
+	hitsound = "genslash"
+	penfactor = 131
+	damfactor = 40
+	candodge = TRUE
+	canparry = TRUE
+	miss_text = "slashes the air!"
+	miss_sound = "bluntwooshlarge"
+	item_damage_type = "slash"
+
+// Simple Intents.
+	// These attacks are reserved for 'simplemobs', or NPCs (non-player characters).
 /datum/intent/simple/headbutt
 	name = "headbutt"
 	icon_state = "instrike"
@@ -501,9 +534,8 @@
 	canparry = TRUE
 	item_damage_type = "stab"
 
-//Applies no wounds.
 /datum/intent/simple/touch
-	name = "touch"
+	name = "touch" //Applies no wounds.
 	icon_state = "instrike"
 	attack_verb = list("grasps", "touches", "taps")
 	animname = "blank22"
@@ -515,8 +547,8 @@
 	candodge = TRUE
 	canparry = TRUE
 
-/datum/intent/unarmed/claw	// defined as attack with some AP
-	name = "claw"
+/datum/intent/unarmed/claw
+	name = "claw" // defined as attack with some AP
 	icon_state = "inclaw"
 	attack_verb = list("claws", "scratches", "rends", "tears")
 	animname = "cut"
@@ -532,35 +564,6 @@
 	releasedrain = 5
 	swingdelay = 0
 	rmb_ranged = TRUE
-	item_damage_type = "slash"
-
-/datum/intent/unarmed/wwolf
-	name = "claw"
-	icon_state = "inclaw"
-	attack_verb = list("claws", "mauls", "eviscerates")
-	animname = "cut"
-	blade_class = BCLASS_CHOP
-	hitsound = "genslash"
-	penfactor = 40
-	candodge = TRUE
-	canparry = TRUE
-	miss_text = "slashes the air!"
-	miss_sound = "bluntwooshlarge"
-	item_damage_type = "slash"
-
-/datum/intent/unarmed/ascendedclaw
-	name = "claw"
-	icon_state = "inclaw"
-	attack_verb = list("claws", "mauls", "eviscerates")
-	animname = "cut"
-	blade_class = BCLASS_CHOP
-	hitsound = "genslash"
-	penfactor = 131
-	damfactor = 40
-	candodge = TRUE
-	canparry = TRUE
-	miss_text = "slashes the air!"
-	miss_sound = "bluntwooshlarge"
 	item_damage_type = "slash"
 
 /datum/intent/simple/sting
