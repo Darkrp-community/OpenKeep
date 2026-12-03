@@ -64,12 +64,6 @@
 	req_bar = /obj/item/ingot/gold
 	created_item = /obj/item/roguestatue/gold
 
-/datum/anvil_recipe/valuables/ironstatue
-	name = "Statue"
-	recipe_name = "a statue of iron"
-	req_bar = /obj/item/ingot/iron
-	created_item = /obj/item/roguestatue/iron
-
 /datum/anvil_recipe/valuables/rings
 	name = "Silver Rings x3"
 	recipe_name = "three rings"
