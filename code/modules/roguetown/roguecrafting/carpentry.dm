@@ -20,7 +20,7 @@
 	reqs = list(/obj/item/grown/log/tree/small = 1)
 
 /datum/crafting_recipe/roguetown/carpentry/rollingpin
-	name = "wooden rollingpin"
+	name = "wooden rolling pin"
 	result = /obj/item/rogueweapon/mace/woodclub/rollingpin
 	reqs = list(/obj/item/grown/log/tree/small = 1)
 
@@ -136,7 +136,7 @@
 	craftdiff = 3
 
 /datum/crafting_recipe/roguetown/carpentry/woodflail
-	name = "wooden flail x2"
+	name = "wooden flail (x2)"
 	reqs = list(/obj/item/rope/chain = 1,
 			/obj/item/grown/log/tree/stick = 1, /obj/item/grown/log/tree/small = 1)
 	tools = list(/obj/item/rogueweapon/hammer)
@@ -186,7 +186,7 @@
 	craftdiff = 3
 
 /datum/crafting_recipe/roguetown/carpentry/ironcudgel
-	name = "peasant cudgels x2"
+	name = "peasant cudgels (x2)"
 	reqs = list(/obj/item/grown/log/tree/small = 1, /obj/item/ingot/iron = 1)
 	tools = list(/obj/item/rogueweapon/hammer)
 	req_table = TRUE

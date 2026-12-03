@@ -3,7 +3,7 @@
 	i_type = "Valuables"
 
 /datum/anvil_recipe/valuables/silver
-	name = "argent Statue"
+	name = "Argent Statue"
 	recipe_name = "a statue of silver"
 	req_bar = /obj/item/ingot/silver
 	created_item = /obj/item/roguestatue/silver
@@ -64,8 +64,8 @@
 	req_bar = /obj/item/ingot/gold
 	created_item = /obj/item/roguestatue/gold
 
-/datum/anvil_recipe/valuables/iron
-	name = "Iron Statue"
+/datum/anvil_recipe/valuables/ironstatue
+	name = "Statue"
 	recipe_name = "a statue of iron"
 	req_bar = /obj/item/ingot/iron
 	created_item = /obj/item/roguestatue/iron

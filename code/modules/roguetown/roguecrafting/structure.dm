@@ -333,7 +333,7 @@
 	craftdiff = 2
 
 /datum/crafting_recipe/roguetown/structure/stonetable
-	name = "stone table (long mid)"
+	name = "stone table (long, middle)"
 	result = /obj/structure/table/stone
 	reqs = list(/obj/item/natural/stoneblock = 2)
 	verbage = "build"
@@ -342,8 +342,9 @@
 	time = 4 SECONDS
 	skillcraft = /datum/skill/craft/masonry
 	craftdiff = 3
+
 /datum/crafting_recipe/roguetown/structure/stonetable/end
-	name = "stone table (long end)"
+	name = "stone table (long, end)"
 	result = /obj/structure/table/stone_end
 
 /datum/crafting_recipe/roguetown/structure/stonetable/small
@@ -374,7 +375,7 @@
 	return TRUE
 
 /datum/crafting_recipe/roguetown/structure/fence
-	name = "palisade (s x2)"
+	name = "palisade (x2 ST)"
 	result = /obj/structure/fluff/railing/fence
 	reqs = list(/obj/item/grown/log/tree/stake = 2)
 	ontile = TRUE
@@ -384,7 +385,7 @@
 	buildsame = TRUE
 
 /datum/crafting_recipe/roguetown/structure/fencealt
-	name = "palisade (l)"
+	name = "palisade (+W)"
 	result = /obj/structure/fluff/railing/fence
 	reqs = list(/obj/item/grown/log/tree/small = 1)
 	ontile = TRUE

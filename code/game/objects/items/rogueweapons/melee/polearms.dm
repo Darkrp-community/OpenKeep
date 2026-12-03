@@ -178,14 +178,13 @@
 	max_integrity = INTEGRITY_STRONGEST
 
 /obj/item/rogueweapon/polearm/woodstaff/aries
-	force_wielded =  DAMAGE_STAFF_WIELD
 	name = "staff of the testimonium"
 	desc = "A symbolic staff, granted to graduating acolyte's who have achieved and bear witnessed to the miracles of the Gods."
 	icon_state = "aries"
+	force_wielded =  DAMAGE_STAFF_WIELD
 	resistance_flags = FIRE_PROOF // Leniency for unique items
 	dropshrink = 0.6
 	sellprice = 100
-
 
 // Spears.
 	// In-between the Staves and Polearms. Simple to use with lethal effect.
@@ -232,7 +231,7 @@
 
 /obj/item/rogueweapon/polearm/spear/stone/copper
 	name = "javelin"
-	desc = "Made for throwing, long out of favor and using inferior metals, it still can kill when the aim is true."
+	desc = "Made for throwing, long out of favor and using inferior metals. It still can kill when the aim is true."
 	icon_state = "cspear"
 	max_blade_int = 70
 	throwforce = DAMAGE_SPEAR_WIELD
@@ -271,11 +270,11 @@
 // Poleweapons.
 	// Dedicated weapons of war with two-tile-ranged attacks.
 /obj/item/rogueweapon/polearm/spear/billhook
-	force_wielded = DAMAGE_SPEAR_WIELD+3 //28 damage VS the halberd's 35. Just a little extra something, in addition to the proper polearm thrust.
-	throwforce = DAMAGE_SPEAR //Unbalanced for throwing.
 	name = "billhook"
 	desc = "A polearm with a curved krag, a Valorian design for dismounting mounted warriors and to strike down monstrous beasts."
 	icon_state = "billhook"
+	force_wielded = DAMAGE_SPEAR_WIELD+3 //28 damage VS the halberd's 35. Just a little extra something, in addition to the proper polearm thrust.
+	throwforce = DAMAGE_SPEAR //Unbalanced for throwing.
 	possible_item_intents = list(POLEARM_THRUST, POLEARM_BASH)
 	gripped_intents = list(POLEARM_THRUST, SPEAR_CUT, /datum/intent/polearm/chop, POLEARM_BASH)
 	resistance_flags = FIRE_PROOF
