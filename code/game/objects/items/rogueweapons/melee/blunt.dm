@@ -136,7 +136,7 @@
 /obj/item/rogueweapon/mace/steel/morningstar
 	name = "morningstar"
 	desc = "A master-crafted mace with a steel head. Careful, now, unless you want to poke your eye out."
-	icon_state = "spiked_club_old"
+	icon_state = "morningstar"
 	max_integrity = 300
 	force = DAMAGE_MACE+2
 	force_wielded = DAMAGE_MACE_WIELD+3
@@ -261,14 +261,14 @@
 // Geodedangs / Grand Maces.
 	// Two-handed variants of the Mace. Heavy armor-penetrating attacks.
 /obj/item/rogueweapon/mace/goden
-	force = DAMAGE_CLUB
-	force_wielded = DAMAGE_HEAVYCLUB_WIELD
-	possible_item_intents = list(/datum/intent/mace/strike/heavy)
-	gripped_intents = list(/datum/intent/mace/smash/heavy, /datum/intent/mace/thrust)
 	name = "warclub"
 	desc = "A two handed club, decorated with a spiked cap crown. A perfect way to say Good Morning to any would be noble-knight."
 	icon_state = "goedendag"
 	icon = 'icons/roguetown/weapons/64.dmi'
+	force = DAMAGE_CLUB
+	force_wielded = DAMAGE_HEAVYCLUB_WIELD
+	possible_item_intents = list(/datum/intent/mace/strike/heavy)
+	gripped_intents = list(/datum/intent/mace/smash/heavy, /datum/intent/mace/thrust)
 	pixel_y = -16
 	pixel_x = -16
 	inhand_x_dimension = 64

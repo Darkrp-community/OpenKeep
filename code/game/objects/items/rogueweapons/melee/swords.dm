@@ -431,7 +431,7 @@
 /obj/item/rogueweapon/sword/scimitar/falchion
 	name = "falchion"
 	desc = "Broad blade, excellent steel, a design inspired by Malum; or so, the dwarves oft-claim."
-	icon_state = "falchion_old"
+	icon_state = "falchion"
 	possible_item_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/chop/sabre)
 	gripped_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/chop/sabre)
 	swingsound = BLADEWOOSH_HUGE
