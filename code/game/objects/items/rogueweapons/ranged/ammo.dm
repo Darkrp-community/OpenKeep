@@ -270,7 +270,7 @@
 	// For the Puffer.
 /obj/item/ammo_casing/caseless/rogue/bullet
 	name = "lead missile"
-	desc = "A dense sphere of destruction, lame without alchemic might.
+	desc = "A dense sphere of destruction, lame without alchemic might."
 	projectile_type = /obj/projectile/bullet/reusable/bullet
 	caliber = "longshot"
 	icon = 'icons/roguetown/weapons/ammo.dmi'
