@@ -26,6 +26,7 @@
 
 /obj/structure/roguemachine/scomm/examine(mob/user)
 	. = ..()
+	. += span_info("There is [SStreasury.treasury_value] mammon in the treasury. The tax rate is [SStreasury.tax_value*100]%.")
 	. += "<b>THE LAWS OF THE LAND:</b>"
 	if(!length(GLOB.laws_of_the_land))
 		. += "<span class='danger'>The land has no laws! <b>We are doomed!</b></span>"
