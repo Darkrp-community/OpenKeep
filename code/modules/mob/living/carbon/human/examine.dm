@@ -429,7 +429,7 @@
 	if(length(msg))
 		. += "<span class='warning'>[msg.Join("\n")]</span>"
 
-	if(isliving(user))
+	if((user != src) && isliving(user))
 		var/mob/living/L = user
 		var/final_str = STASTR
 		var/strength_diff = final_str - L.STASTR

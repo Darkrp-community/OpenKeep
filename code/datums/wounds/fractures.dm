@@ -27,7 +27,7 @@
 /datum/wound/fracture/get_visible_name(mob/user)
 	. = ..()
 	if(passive_healing)
-		. += span_green("(set)")
+		. += " " + span_green("(set)")
 
 /datum/wound/fracture/can_stack_with(datum/wound/other)
 	if(istype(other, /datum/wound/fracture) && (type == other.type))
@@ -70,7 +70,7 @@
 /datum/wound/fracture/head/New()
 	. = ..()
 	if(dents_brain && prob(1))
-		name = "dentbrain"
+		name = "dented brain"
 		check_name = "<span class='bone'><B>DENTBRAIN</B></span>"
 
 /datum/wound/fracture/head/on_mob_gain(mob/living/affected)
@@ -81,7 +81,7 @@
 		ADD_TRAIT(affected, TRAIT_PARALYSIS, "[type]")
 		ADD_TRAIT(affected, TRAIT_GARGLE_SPEECH, "[type]")
 		ADD_TRAIT(affected, TRAIT_DEAF, "[type]")
-		affected.become_nearsighted()
+		affected.become_nearsighted("dentbrain")
 		if(iscarbon(affected))
 			var/mob/living/carbon/carbon_affected = affected
 			carbon_affected.update_disabled_bodyparts()
@@ -96,7 +96,7 @@
 		REMOVE_TRAIT(affected, TRAIT_PARALYSIS, "[type]")
 		REMOVE_TRAIT(affected, TRAIT_GARGLE_SPEECH, "[type]")
 		REMOVE_TRAIT(affected, TRAIT_DEAF, "[type]")
-		affected.cure_nearsighted()
+		affected.cure_nearsighted("dentbrain")
 		if(iscarbon(affected))
 			var/mob/living/carbon/carbon_affected = affected
 			carbon_affected.update_disabled_bodyparts()

@@ -98,11 +98,11 @@ GLOBAL_LIST_INIT(primordial_wounds, init_primordial_wounds())
 /datum/wound/proc/get_visible_name(mob/user)
 	if(!name)
 		return
-	var/visible_name = name
+	var/visible_name = capitalize(name)
 	if(is_sewn())
-		visible_name += span_green("(sewn)")
+		visible_name += " " + span_green("(sewn)")
 	if(is_clotted())
-		visible_name += span_danger("(clotted)")
+		visible_name += " " + span_danger("(clotted)")
 	return visible_name
 
 /// Description of this wound returned to the player when the bodypart is checked with check_for_injuries()
