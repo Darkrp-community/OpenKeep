@@ -50,7 +50,7 @@
 	// The bane of pretty much anyone with a crippling overreliance on plated armor.
 /obj/item/rogueweapon/flail
 	name = "military flail"
-	desc = "A sturdy handle afixed to a cruel spiked ball with a harrowing metal chain."
+	desc = "A sturdy handle, carrying a spiked ball that dangles from a harrowing metal chain."
 	icon_state = "iflail"
 	icon = 'icons/roguetown/weapons/32.dmi'
 	force = DAMAGE_NORMAL_FLAIL
@@ -83,7 +83,7 @@
 
 /obj/item/rogueweapon/flail/towner
 	name = "wooden flail"
-	desc = "During peacetime these flails are used to thresh wheat. During wartime - to chase off marauders."
+	desc = "During times of peace, these flails are used to thresh wheat. During wartime - to chase off marauders."
 	icon_state = "peasantflail"
 	force = DAMAGE_WEAK_FLAIL
 	possible_item_intents = list(/datum/intent/mace/strike/wood)
@@ -99,7 +99,7 @@
 
 /obj/item/rogueweapon/flail/sflail
 	name = "steel flail"
-	desc = "A knightly flail made of worked steel, with a flanged head. An effective and brutal design."
+	desc = "A knightly flail made of steel, crested with a flanged head that laughs in the face of armor."
 	icon_state = "flail"
 	force = DAMAGE_GOOD_FLAIL
 	smeltresult = /obj/item/ingot/steel
@@ -111,7 +111,7 @@
 	// What's worse than one Flail? A Flail that can reach out from afar!
 /obj/item/rogueweapon/flail/peasant
 	name = "peasant flail"
-	desc = "What used to be a humble thresher by design, has become a deadly flail with extended range and punch. Favored by the peasantry militia or knight errants."
+	desc = "A greatflail of remarkable range and rancor, born from an unremarkable thresher."
 	icon = 'icons/roguetown/weapons/64.dmi'
 	icon_state = "bigflail"
 	force = DAMAGE_NORMAL_FLAIL

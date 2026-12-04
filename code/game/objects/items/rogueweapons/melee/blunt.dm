@@ -117,7 +117,7 @@
 
 /obj/item/rogueweapon/mace/steel
 	name = "steel mace"
-	desc = "A well-crafted mace with a steel head. Easier to control and hits just as hard."
+	desc = "A beautiful mace with a flanged head of steel. Easier to control and hits just as hard."
 	icon_state = "smace"
 	blade_dulling = DULLING_BASH
 	smeltresult = /obj/item/ingot/steel
@@ -135,7 +135,7 @@
 
 /obj/item/rogueweapon/mace/steel/morningstar
 	name = "morningstar"
-	desc = "A master-crafted mace with a steel head. Careful, now, unless you want to poke your eye out."
+	desc = "A master-crafted mace with a celestial head of steel. Careful, now, unless you want to poke your eye out."
 	icon_state = "morningstar"
 	max_integrity = 300
 	force = DAMAGE_MACE+2
@@ -169,14 +169,14 @@
 	sellprice = 5
 	wdefense = MEDIOCRE_PARRY
 
-/obj/item/rogueweapon/mace/woodclub/Initialize(mapload)
+/*/obj/item/rogueweapon/mace/woodclub/Initialize(mapload)
 	. = ..()
 	if(icon_state == "club1")
-		icon_state = "club[rand(1,2)]"
+		icon_state = "club[rand(1,2)]"*/
 
 /obj/item/rogueweapon/mace/woodclub/rollingpin
 	name = "rolling pin"
-	desc = "For rolling dough or teaching beggars who steal a lesson."
+	desc = "For rolling dough or teaching a lesson to beggars with a deft hand."
 	icon = 'modular/Neu_Food/icons/cooking.dmi'
 	icon_state = "rolling_pin"
 	item_state = "rolling_pin"
@@ -186,7 +186,7 @@
 
 /obj/item/rogueweapon/mace/woodclub/train_sword
 	name = "wooden sword"
-	desc = "Crude wood assembled into the shape of a sword, a terrible weapon to be on the recieving end of during a training spat."
+	desc = "A crude mimicry of an arming sword, traditionally reserved for training those who're new to the art of violence."
 	force = 5
 	force_wielded = 8
 	icon_state = "wsword"
@@ -209,8 +209,8 @@
 	// One-handed Maces. Partly a sidearm, partly a less-lethal alternative to brekaing skulls.
 /obj/item/rogueweapon/mace/cudgel
 	name = "cudgel"
+	desc = "A stubby little club, fit for both thwacking thieves and pilfering peasants."
 	icon_state = "cudgel"
-	desc = "A stubby little club favored for thwacking thieves and smart-mouthed peasant folk."
 	force = DAMAGE_CLUB
 	force_wielded = DAMAGE_CLUB_WIELD
 	gripped_intents = null
@@ -233,22 +233,16 @@
 			if("onbelt")
 				return list("shrink" = 0.4,"sx" = -3,"sy" = -4,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 70,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 1,"wflip" = 0,"eflip" = 0)
 
-/obj/item/rogueweapon/mace/cudgel/carpenter
-	name = "peasant cudgel"
-	icon_state = "carpentercudgel"
-	desc = "A stubby club reinforced with iron bits, popular among village watchmen and peasant militias. Despite being reinforced and hard-hitting, it still cannot compare to a proper mace."
-
 /obj/item/rogueweapon/mace/cudgel/bludgeon
 	name = "bludgeon"
-	icon = 'icons/roguetown/weapons/custom.dmi'
+	desc = "Not quite a mace, not quite a cudgel. Rest assured, though, that no one wants to get struck on the uncovered head with it."
 	icon_state = "bludgeon"
-	desc = "Old wooden club with copper nails in it."
 	max_integrity = INTEGRITY_POOR
 	sellprice = VALUE_DIRT_CHEAP
 
 /obj/item/rogueweapon/mace/cudgel/bludgeon/copper
 	name = "copper bludgeon"
-	desc = "An extremely crude weapon for cruder bastards."
+	desc = "Crude castings of copper, ribbed and rammed onto a rickety staff."
 	icon_state = "cbludgeon"
 	force = DAMAGE_CLUB
 	force_wielded = DAMAGE_CLUB_WIELD
@@ -261,8 +255,8 @@
 // Geodedangs / Grand Maces.
 	// Two-handed variants of the Mace. Heavy armor-penetrating attacks.
 /obj/item/rogueweapon/mace/goden
-	name = "warclub"
-	desc = "A two handed club, decorated with a spiked cap crown. A perfect way to say Good Morning to any would be noble-knight."
+	name = "goedendag"
+	desc = "Good morning, sire."
 	icon_state = "goedendag"
 	icon = 'icons/roguetown/weapons/64.dmi'
 	force = DAMAGE_CLUB
@@ -298,23 +292,9 @@
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
-/obj/item/rogueweapon/mace/goden/copper
-	name = "copper warclub"
-	desc = "A two handed club, decorated with a crown of spikes. A barbaric besign, good enough to be used as a weapon."
-	force = 10
-	force_wielded = 20
-	slowdown = 1
-	icon_state = "cwarclub"
-	smeltresult = /obj/item/ash
-	resistance_flags = FLAMMABLE // Weapon made mostly of wood
-	parrysound = "parrywood"
-	max_integrity = 150
-	minstr = 10
-	sellprice = 35
-
 /obj/item/rogueweapon/mace/goden/steel
 	name = "grand mace"
-	desc = "A casted polearm, rumored to be the weapon-design used by the Forgotten God himself."
+	desc = "A regal staff that dispenses authority through flanged edges, in purported mimicry of the Forgotten God's own arms."
 	icon_state = "polemace"
 	gripped_intents = list(/datum/intent/mace/smash/heavy) // It's a 2h flanged mace, not a goedendag.
 	resistance_flags = FIRE_PROOF
@@ -337,9 +317,8 @@
 
 /obj/item/rogueweapon/mace/goden/shillelagh
 	name = "shillelagh" // The Briar's signature weapon. Sturdy oak war club.
-	desc = "Big old oak branch, carved to a deadly weapon."
+	desc = "A heftsome and decrepit branch, carved into an even-heftier bludgeon."
 	icon_state = "shillelagh"
-	icon = 'icons/roguetown/weapons/custom.dmi'
 	gripped_intents = list(/datum/intent/mace/smash/heavy)
 	pixel_y = 0
 	pixel_x = 0
@@ -363,8 +342,8 @@
 				return list("shrink" = 0.7,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 2,"wy" = -5,"ex" = 8,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
 /obj/item/rogueweapon/mace/goden/steel/warhammer
-	name = "warhammer" // Ditto, albeit for Dwarves.
-	desc = "A great dwarven warhammer made of stern steel, enscratched with oaths of battle and time."
+	name = "grand warhammer" // Ditto, albeit for Dwarves.
+	desc = "A dwarven warhammer. Birthed of stern steel for a sterner wielder, the head is enscratched with oaths of battle and time."
 	icon_state = "warhammer"
 	wlength = WLENGTH_GREAT
 	wdefense = GREAT_PARRY //Signature weapon.

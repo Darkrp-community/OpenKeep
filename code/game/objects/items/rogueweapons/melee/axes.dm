@@ -127,7 +127,7 @@
 	// Slightly better than the Stone Axe, but still inferior to the tools you'd find on your average Towner.
 /obj/item/rogueweapon/axe/copper
 	name = "copper hatchet"
-	desc = "A simple designed handaxe, an outdated weaponry from simpler times."
+	desc = "A hatchet hewn from history's earliest metals."
 	icon_state = "chatchet"
 	force = DAMAGE_BAD_AXE
 	force_wielded = DAMAGE_BAD_AXE_WIELD
@@ -143,7 +143,7 @@
 	// The most common type of Axe that you'd see. Still mostly a tool, but more than capable of chopping limbs off.
 /obj/item/rogueweapon/axe/iron
 	name = "iron axe"
-	desc = "Tool, weapon, loyal iron companion."
+	desc = "Tool, weapon, companion. Where others betray, iron remains loyal."
 	icon_state = "axe"
 	force = DAMAGE_AXE
 	force_wielded = DAMAGE_AXE_WIELD

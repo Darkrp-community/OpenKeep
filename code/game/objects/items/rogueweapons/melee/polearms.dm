@@ -127,7 +127,7 @@
 	// Blunt-oriented attacks, usually wielded by the unarmored.
 /obj/item/rogueweapon/polearm/woodstaff
 	name = "wooden staff"
-	desc = "The ultimate tool of travel for weary wanderers, support your weight or crack the heads that don't support you."
+	desc = "The ultimate tool of travel for weary wanderers, to support your weight or crack the heads that don't support you."
 	icon_state = "woodstaff"
 	wlength = WLENGTH_LONG
 	slot_flags = ITEM_SLOT_BACK
@@ -171,7 +171,7 @@
 
 /obj/item/rogueweapon/polearm/woodstaff/quarterstaff/steel
 	name = "steel quarterstaff"
-	desc = "An unusual sight, a knightly combat staff made out of worked steel and reinforced wood. It is a heavy and powerful weapon, more than capable of beating the living daylights out of any brigand."
+	desc = "An unusual sight, a knightly combat staff made out of worked steel and reinforced wood. It is a heavy and powerful weapon, more than capable of beating the living daelights out of any brigand."
 	force_wielded =  DAMAGE_STAFF_WIELD+2 //25 damage. Still a bit gimmicky of a weapon.
 	icon_state = "steelstaff"
 	minstr = 7
@@ -179,7 +179,7 @@
 
 /obj/item/rogueweapon/polearm/woodstaff/aries
 	name = "staff of the testimonium"
-	desc = "A symbolic staff, granted to graduating acolyte's who have achieved and bear witnessed to the miracles of the Gods."
+	desc = "A symbolic staff, bestowed to graduating Acolytes who have achieved and bare witnessed to the miracles of the Gods."
 	icon_state = "aries"
 	force_wielded =  DAMAGE_STAFF_WIELD
 	resistance_flags = FIRE_PROOF // Leniency for unique items
@@ -190,7 +190,7 @@
 	// In-between the Staves and Polearms. Simple to use with lethal effect.
 /obj/item/rogueweapon/polearm/spear
 	name = "spear"
-	desc = "The humble spear, use the pointy end."
+	desc = "Here's a tip; use the pointy end."
 	icon_state = "spear"
 	force = DAMAGE_SPEAR
 	force_wielded = DAMAGE_SPEAR_WIELD
@@ -214,7 +214,7 @@
 				return list("shrink" = 0.6,"sx" = 5,"sy" = -3,"nx" = -5,"ny" = -2,"wx" = -5,"wy" = -1,"ex" = 3,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 7,"sturn" = -7,"wturn" = 16,"eturn" = -22,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)
 
 /obj/item/rogueweapon/polearm/spear/stone
-	name = "simple spear"
+	name = "stone spear"
 	desc = "With this weapon, the tribes of humenity became the chosen people of the Forgotten God."
 	icon_state = "stonespear"
 	force = DAMAGE_SPEAR
@@ -231,7 +231,7 @@
 
 /obj/item/rogueweapon/polearm/spear/stone/copper
 	name = "javelin"
-	desc = "Made for throwing, long out of favor and using inferior metals. It still can kill when the aim is true."
+	desc = "A missile from the earliest millenia, still capable of delivering death when the aim is true."
 	icon_state = "cspear"
 	max_blade_int = 70
 	throwforce = DAMAGE_SPEAR_WIELD
@@ -271,7 +271,7 @@
 	// Dedicated weapons of war with two-tile-ranged attacks.
 /obj/item/rogueweapon/polearm/spear/billhook
 	name = "billhook"
-	desc = "A polearm with a curved krag, a Valorian design for dismounting mounted warriors and to strike down monstrous beasts."
+	desc = "A polearm with a curved krag; a Valorian design for dismounting mounted warriors and to strike down monstrous beasts."
 	icon_state = "billhook"
 	force_wielded = DAMAGE_SPEAR_WIELD+3 //28 damage VS the halberd's 35. Just a little extra something, in addition to the proper polearm thrust.
 	throwforce = DAMAGE_SPEAR //Unbalanced for throwing.
@@ -317,7 +317,7 @@
 
 /obj/item/rogueweapon/polearm/halberd/bardiche
 	name = "bardiche"
-	desc = "A grand axe of northernly design, renowned for easily chopping off limbs clean with brutal strength."
+	desc = "A grand poleaxe from the continent's northernmost reaches, renowned for easily chopping off limbs clean with brutal strength."
 	force = DAMAGE_AXE
 	force_wielded = DAMAGE_HEAVYAXE_WIELD
 	possible_item_intents = list(/datum/intent/axe/cut)
@@ -364,7 +364,7 @@
 
 /obj/item/rogueweapon/polearm/eaglebeak/lucerne
 	name = "lucerne"
-	desc = "A polehammer of simple iron, fracture bone and dissent with simple brute force."
+	desc = "A polehammer, perfectly prepared and purposed to fracture fuarklets through brute force."
 	icon_state = "polehammer"
 	smeltresult = /obj/item/ingot/iron
 	max_integrity = INTEGRITY_STRONG

@@ -195,7 +195,7 @@
 
 /obj/item/rogueweapon/sword/silver
 	name = "silver sword"
-	desc = "A simple silver sword with an edge that gleams in moonlight."
+	desc = "A blade of pure silver, ready to bring light unto the darkness."
 	force = DAMAGE_SWORD-1
 	force_wielded = DAMAGE_SWORD_WIELD-1
 	icon_state = "sword_s"
@@ -279,19 +279,19 @@
 
 /obj/item/rogueweapon/sword/rapier/iron
 	name = "florete"
-	desc = "A precise iron florete, favored by the skilled duelists of Valoria."
+	desc = "A precise florete with a focused point of iron, favored by the skilled duelists of Valoria."
 	icon_state = "estoc"
 	smeltresult = /obj/item/ingot/iron
 	wbalance = HARD_TO_DODGE
 
 /obj/item/rogueweapon/sword/rapier/dec
-	icon_state = "decrapier"
 	desc = "A rapier decorated with gold inlaid on its hilt. A regal weapon fit for nobility."
 	sellprice = 140
+	icon_state = "decrapier"
 
 /obj/item/rogueweapon/sword/rapier/silver
 	name = "silver rapier"
-	desc = "An elegant silver rapier. Popular with lords and ladies in Valoria."
+	desc = "An elegant rapier with a silvered tip, adorned by Valoria's nobility."
 	icon_state = "rapier_s"
 	force = DAMAGE_SWORD-2
 	smeltresult = /obj/item/ingot/silver
@@ -430,7 +430,7 @@
 
 /obj/item/rogueweapon/sword/scimitar/falchion
 	name = "falchion"
-	desc = "Broad blade, excellent steel, a design inspired by Malum; or so, the dwarves oft-claim."
+	desc = "Broad blade, excellent steel, a design clearly inspired by Malum; or so, the dwarves oft-claim."
 	icon_state = "falchion"
 	possible_item_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/chop/sabre)
 	gripped_intents = list(/datum/intent/sword/cut/sabre, /datum/intent/sword/chop/sabre)
@@ -441,7 +441,7 @@
 
 /obj/item/rogueweapon/sword/scimitar/messer
 	name = "messer"
-	desc = "Straight iron blade, simple cutting edge, no nonsense and a popular northern blade."
+	desc = "Practice makes perfect. Sometimes, a simple design of sharpened iron is all that's needed."
 	icon_state = "imesser"
 	possible_item_intents = list(/datum/intent/sword/cut, /datum/intent/axe/chop)
 	gripped_intents = list(/datum/intent/sword/cut, /datum/intent/axe/chop, /datum/intent/sword/thrust)
@@ -451,7 +451,7 @@
 
 /obj/item/rogueweapon/sword/coppermesser
 	name = "copper messer"
-	desc = "A weapon of war from simpler times, its copper material is unideal but still efficient for the price."
+	desc = "An elementary example of humenity's forey into forging blades."
 	swingsound = BLADEWOOSH_LARGE
 	pickup_sound = 'sound/foley/equip/swordlarge2.ogg'
 	force = 15 // Messers are heavy weapons, crude and STR based.
@@ -566,8 +566,8 @@
 	sellprice = 45 // Old and chipped
 
 /obj/item/rogueweapon/sword/long/judgement
-	name = "judgement" // Repurposing this unused sword for the Paladin job as a heavy counter against vampires.
-	desc = "A sword with a silvered grip, a jeweled hilt and a honed blade; a design fit for nobility."
+	name = "Judgement" // Repurposing this unused sword for the Paladin job as a heavy counter against vampires.
+	desc = "An ancestral longsword, anointed with a silvered edge and adorned with a hilt of ivory-and-toper."
 	icon_state = "judgement"
 	force = DAMAGE_SWORD
 	force_wielded = DAMAGE_LONGSWORD_WIELD+2
@@ -608,7 +608,7 @@
 
 /obj/item/rogueweapon/sword/long/vlord
 	name = "Jaded Fang" // this sprite is a one handed sword, not a longsword.
-	desc = "An ancestral long blade with an ominous glow, serrated with barbs along it's edges. Stained with a strange green tint."
+	desc = "An ancestral longsword, barbed along the edge and bathed in an otherworldly glow."
 	force = DAMAGE_SWORD
 	force_wielded = DAMAGE_LONGSWORD_WIELD+2
 	icon_state = "vlord"
@@ -648,7 +648,7 @@
 
 /obj/item/rogueweapon/sword/long/rider/copper
 	name = "copper falx"
-	desc = "A special 'sword' of copper, the material isn't the best but is good enough to slash and kill. "
+	desc = "A curved cleaver, cobbled together from copper."
 	parrysound = "sword"
 	force = 10
 	force_wielded = 20 // Shitty Design, Shitty materials, SHITTY WEAPON
@@ -678,7 +678,7 @@
 
 /obj/item/rogueweapon/sword/long/forgotten
 	name = "forgotten blade"
-	desc = "A large silver-alloy sword made in a revisionist style, honoring the Forgotten God. Best known as the prefered weapon of Inquisitorial lodges."
+	desc = "A psycruciformed vow to never forget the ultimate sacrifice."
 	max_blade_int = 240 // Integrity and blade retention is .8 of a steel sword
 	max_integrity = 400
 	force = DAMAGE_SWORD-2
@@ -767,8 +767,10 @@
 				return list("shrink" = 0.6,"sx" = -1,"sy" = 3,"nx" = -1,"ny" = 2,"wx" = 3,"wy" = 4,"ex" = -1,"ey" = 5,"nturn" = 0,"sturn" = 0,"wturn" = 70,"eturn" = 20,"nflip" = 1,"sflip" = 1,"wflip" = 1,"eflip" = 1,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
 
 /obj/item/rogueweapon/sword/long/exe/cloth
-	icon_state = "terminusest"
 	name = "Terminus Est"
+	desc = "An ancient blade of ginormous stature, with a round ended tip. The pride and joy of this Kingdom's greatest past time; executions. Wound \
+	atop the crossguard is a length of cloth, for when the heads need to keep rolling."
+	icon_state = "terminusest"
 
 /obj/item/rogueweapon/sword/long/exe/cloth/rmb_self(mob/user)
 	user.changeNext_move(CLICK_CD_BASIC)

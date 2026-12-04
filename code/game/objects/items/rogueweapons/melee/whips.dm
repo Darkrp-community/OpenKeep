@@ -40,7 +40,7 @@
 	// Lashes in particular leave wounds that hurt-and-bleed more.
 /obj/item/rogueweapon/whip
 	name = "whip"
-	desc = "A leather whip, intertwining rope, leather and a fanged tip to inflict enormous pain. Favored by slavers and beast-tamers."
+	desc = "A leather whip, intertwining rope, leather and a fanged tip to inflict enormous pain. Bound to the grip of slavers, slayers, and tamers alike."
 	icon_state = "whip"
 	icon = 'icons/roguetown/weapons/32.dmi'
 	sharpness = IS_BLUNT
@@ -70,10 +70,10 @@
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
 /obj/item/rogueweapon/whip/spiderwhip
-	force = DAMAGE_WHIP+3
 	name = "lashkiss whip"
 	desc = "A dark whip with segmented, ashen spines for a base. Claimed to be hewn from dendrified prisoners of terror."
 	icon_state = "spiderwhip"
+	force = DAMAGE_WHIP+3
 	minstr = 6
 
 /obj/item/rogueweapon/whip/antique
@@ -87,8 +87,9 @@
 	sellprice = 50
 
 /obj/item/rogueweapon/whip/antique/silver
-	name = "Contemptum"
-	desc = "An extremely well-maintained whip, with a gleaming silver tip and gilded handle. Both bane and punishment."
+	name = "Repenta Mortis"
+	desc = "Die, monster! You don't belong in this world!"
+	icon_state = "swhip"
 	last_used = 0
 	is_silver = TRUE
 

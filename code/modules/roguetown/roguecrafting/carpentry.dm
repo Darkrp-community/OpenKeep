@@ -190,5 +190,5 @@
 	reqs = list(/obj/item/grown/log/tree/small = 1, /obj/item/ingot/iron = 1)
 	tools = list(/obj/item/rogueweapon/hammer)
 	req_table = TRUE
-	result = list(/obj/item/rogueweapon/mace/cudgel/carpenter, /obj/item/rogueweapon/mace/cudgel/carpenter)
+	result = list(/obj/item/rogueweapon/mace/cudgel/bludgeon, /obj/item/rogueweapon/mace/cudgel/bludgeon)
 	craftdiff = 3

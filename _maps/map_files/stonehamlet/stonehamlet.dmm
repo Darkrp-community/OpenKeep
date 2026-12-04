@@ -1363,7 +1363,7 @@
 /area/rogue/under/town/basement)
 "bsU" = (
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/polearm/spear/billhook/neu,
+/obj/item/rogueweapon/polearm/spear/billhook,
 /turf/open/floor/rogue/cobble/alt,
 /area/rogue/indoors/town/garrison)
 "bsZ" = (
@@ -2748,7 +2748,7 @@
 /area/rogue/under/town/basement)
 "cKT" = (
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/mace/goden/neu,
+/obj/item/rogueweapon/mace/goden,
 /turf/open/floor/rogue/cobble/alt,
 /area/rogue/indoors/town/garrison)
 "cLh" = (
@@ -2795,7 +2795,7 @@
 /area/rogue/indoors/town/church/chapel)
 "cOe" = (
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/polearm/halberd/neu,
+/obj/item/rogueweapon/polearm/halberd,
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town/manor{
 	first_time_text = "STONEHILL CASTLE"
@@ -17014,7 +17014,7 @@
 /obj/structure/table/wood/treestump{
 	pixel_x = -7
 	},
-/obj/item/rogueweapon/polearm/halberd/bardiche/woodcutter/neu,
+/obj/item/rogueweapon/polearm/halberd/bardiche/woodcutter,
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/exposed/town/hamlet)
 "qko" = (
@@ -23907,7 +23907,7 @@
 	first_time_text = "STONEHILL CASTLE"
 	})
 "wKh" = (
-/obj/item/rogueweapon/polearm/woodstaff/neu,
+/obj/item/rogueweapon/polearm/woodstaff,
 /obj/effect/decal/cleanable/blood_neu/random,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/rtfield)

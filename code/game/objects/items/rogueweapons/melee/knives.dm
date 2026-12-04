@@ -114,7 +114,7 @@
 
 /obj/item/rogueweapon/knife/stone
 	name = "stone knife"
-	desc = "A tool favored by poor woodland inhabitants, easy to make, useful for skinning the flesh of beast and man alike."
+	desc = "The tool that started it all, still useful for skinning the flesh of beast and man alike."
 	icon_state = "stone_knife"
 	force = DAMAGE_WEAK_KNIFE
 	throwforce = DAMAGE_KNIFE
@@ -138,7 +138,7 @@
 	// In essence, any Knife that's oriented around slashing and hacking.
 /obj/item/rogueweapon/knife/hunting
 	name = "hunting knife"
-	desc = "Loyal companion to hunters and poachers, from humble bone to truest steel, disembowel your prey with glee."
+	desc = "Loyal companion to the hunter and poacher. From humble bone to truest steel, disembowel your prey with gleeful zeal."
 	icon_state = "huntingknife"
 	force = DAMAGE_KNIFE+1
 	throwforce = DAMAGE_KNIFE
@@ -152,7 +152,7 @@
 
 /obj/item/rogueweapon/knife/cleaver
 	name = "cleaver"
-	desc = "A chef's tool turned armament, cleave off cumbersome flesh with rudimentary ease."
+	desc = "A chef's tool-turned-armament, cleared to cleave off cumbersome flesh with rudimentary ease."
 	lefthand_file = 'modular/Neu_Food/icons/food_lefthand.dmi'
 	righthand_file = 'modular/Neu_Food/icons/food_righthand.dmi'
 	icon_state = "cleav"
@@ -173,7 +173,7 @@
 	dropshrink = 0.9
 
 /obj/item/rogueweapon/knife/cleaver/combat
-	name = "hack-knife"
+	name = "combat knife"
 	desc = "A short blade that even the weakest of hands can aspire to do harm with."
 	force = DAMAGE_KNIFE
 	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/chop)
@@ -208,7 +208,7 @@
 
 /obj/item/rogueweapon/knife/copper
 	name = "copper dagger"
-	desc = "A dagger of an older design, the copper serves decent enough."
+	desc = "A neglected reminder that time does not make a sharpened edge any less deadly."
 	icon_state = "cdagger"
 	max_blade_int = 50
 	max_integrity = 50
@@ -231,18 +231,18 @@
 
 /obj/item/rogueweapon/knife/dagger/steel/special
 	icon_state = "sdaggeralt"
-	desc = "A dagger of refined steel, and even more refined appearance."
+	desc = "A dagger of refined steel, borne with an even more refined appearance."
 	sellprice = 25
 
 /obj/item/rogueweapon/knife/dagger/steel/dirk
 	name = "fanged dagger"
-	desc = "A dagger modeled after the fang of an anthrax spider."
+	desc = "A dagger modeled after the fang of an anthraxi spider."
 	icon_state = "spiderdagger"
 	smeltresult = null
 
 /obj/item/rogueweapon/knife/dagger/silver
 	name = "silver dagger"
-	desc = "A dagger made of fine silver, the bane of the undead."
+	desc = "A dagger made of pure silver, blessed to rebuke the deathless."
 	icon_state = "sildagger"
 	smeltresult = null
 	max_blade_int = 112 // .8 of steel
@@ -287,7 +287,7 @@
 	// Assassin-exclusive verison of the Steel Dagger, mechanic-heavy enough to warrant its own section.
 /obj/item/rogueweapon/knife/dagger/steel/profane
 //	name = "profane dagger"
-	desc = "A profane dagger made of cursed black steel. Whispers emanate from the gem on its hilt."
+	desc = "A profane dagger made of cursed blacksteel. Whispers emanate from the gem on its hilt."
 	sellprice = 250
 	icon_state = "pdagger"
 	smeltresult = null

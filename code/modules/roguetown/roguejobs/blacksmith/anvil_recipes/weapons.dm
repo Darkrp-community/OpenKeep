@@ -283,8 +283,8 @@
 	craftdiff = 1
 
 /datum/anvil_recipe/weapons/warclub
-	name = "Warclub (+W)"
-	recipe_name = "a club for war"
+	name = "Goedendag (+W)"
+	recipe_name = "a grand club"
 	appro_skill = /datum/skill/craft/weaponsmithing
 	req_bar = /obj/item/ingot/iron
 	additional_items = list(/obj/item/grown/log/tree/small)
