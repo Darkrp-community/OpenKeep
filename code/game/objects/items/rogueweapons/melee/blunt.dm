@@ -159,7 +159,7 @@
 	desc = "A weapon older than recorded time itself."
 	force = DAMAGE_CLUB
 	force_wielded = DAMAGE_CLUB_WIELD
-	icon_state = "club1"
+	icon_state = "club"
 	max_integrity = 120
 	resistance_flags = FLAMMABLE // Weapon made mostly of wood
 	possible_item_intents = list(/datum/intent/mace/strike/wood)
