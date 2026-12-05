@@ -111,7 +111,7 @@
 /area/rogue/under/catacombs/dwarfoutpost/orcy)
 "hz" = (
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/pick/paxe/neu,
+/obj/item/rogueweapon/pick/paxe,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/catacombs/dwarfoutpost/orcy)
 "hJ" = (
@@ -574,7 +574,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/catacombs/dwarfoutpost/orcy)
 "Pp" = (
-/obj/item/rogueweapon/pick/paxe/neu,
+/obj/item/rogueweapon/pick/paxe,
 /turf/open/floor/rogue/metal,
 /area/rogue/under/catacombs/dwarfoutpost/orcy)
 "Pw" = (

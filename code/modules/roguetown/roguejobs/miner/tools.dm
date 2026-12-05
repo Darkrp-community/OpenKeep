@@ -1,8 +1,10 @@
+// Pickaxes.
+	// For picking, clearly!
 /obj/item/rogueweapon/pick
+	name = "pick"
+	desc = "Strike the Earth!"
 	force = 10
 	possible_item_intents = list(/datum/intent/pick)
-	name = "pick"
-	desc = ""
 	icon_state = "pick"
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	sharpness = IS_BLUNT
@@ -25,10 +27,10 @@
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
 /obj/item/rogueweapon/pick/copper
+	name = "copper pick"
+	desc = "Even an article of middling quality can accomplish great things, given enough time."
 	force = 7
 	possible_item_intents = list(/datum/intent/pick)
-	name = "copper pick"
-	desc = ""
 	icon_state = "cpick"
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	sharpness = IS_BLUNT

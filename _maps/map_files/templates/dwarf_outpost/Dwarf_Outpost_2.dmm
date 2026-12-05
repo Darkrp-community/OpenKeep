@@ -81,12 +81,12 @@
 /area/rogue/under/catacombs/dwarfoutpost)
 "hi" = (
 /obj/structure/flora/roguegrass/water/reeds,
-/obj/item/rogueweapon/pick/paxe/neu,
+/obj/item/rogueweapon/pick/paxe,
 /turf/open/water/swamp,
 /area/rogue/under/catacombs/dwarfoutpost)
 "hz" = (
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/pick/paxe/neu,
+/obj/item/rogueweapon/pick/paxe,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/catacombs/dwarfoutpost)
 "ik" = (
@@ -602,7 +602,7 @@
 /turf/closed/mineral/rogue,
 /area/rogue)
 "Ya" = (
-/obj/item/rogueweapon/pick/paxe/neu,
+/obj/item/rogueweapon/pick/paxe,
 /obj/structure/flora/roguegrass/water,
 /obj/effect/decal/remains/human/old{
 	name = "dwarf remains";

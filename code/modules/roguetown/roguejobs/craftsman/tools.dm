@@ -1,7 +1,6 @@
+// Handsaws.
+	// For sawing wood.
 /obj/item/rogueweapon/handsaw
-	force = 5
-	possible_item_intents = list(/datum/intent/mace/strike/shovel)
-	gripped_intents = null
 	name = "handsaw"
 	desc = "An iron saw for sawing wood."
 	icon_state = "handsaw"
@@ -9,6 +8,9 @@
 	sharpness = IS_SHARP
 	dropshrink = 0.9
 	wdefense = 1
+	force = 5
+	possible_item_intents = list(/datum/intent/mace/strike/shovel)
+	gripped_intents = null
 //	pixel_y = -16
 //	pixel_x = -16
 //	inhand_x_dimension = 64
@@ -33,33 +35,6 @@
 	smeltresult =  /obj/item/ash
 	firefuel = 5 MINUTES
 	toolspeed = 3
-
-/obj/item/rogueweapon/chisel
-	name = "chisel"
-	desc = ""
-	icon_state = "chisel"
-	icon = 'icons/roguetown/items/crafting.dmi'
-	force = 2
-	throwforce = 2
-	possible_item_intents = list(/datum/intent/stab, /datum/intent/pick)
-	gripped_intents = null
-	twohands_required = FALSE
-	sharpness = IS_SHARP
-	dropshrink = 0.9
-	w_class = WEIGHT_CLASS_SMALL
-	wdefense = 1
-	blade_dulling = 0
-	max_integrity = 150
-	slot_flags = ITEM_SLOT_MOUTH|ITEM_SLOT_HIP
-//	pixel_y = -16
-//	pixel_x = -16
-//	inhand_x_dimension = 64
-//	inhand_y_dimension = 64
-//	bigboy = TRUE
-	swingsound = list('sound/combat/wooshes/blunt/shovel_swing.ogg','sound/combat/wooshes/blunt/shovel_swing2.ogg')
-	drop_sound = 'sound/foley/dropsound/shovel_drop.ogg'
-	associated_skill = /datum/skill/combat/knives
-	max_blade_int = 50
 
 /obj/item/natural/plank
 	name = "wooden plank"
@@ -157,39 +132,6 @@
 		for(var/obj/item/natural/plankshort/F in get_turf(src))
 			qdel(F)
 
-
-/obj/item/natural/stoneblock
-	name = "stone block"
-	desc = "A rectangular stone block for building."
-	icon = 'icons/roguetown/items/crafting.dmi'
-	icon_state = "stoneblock"
-	gripped_intents = null
-	possible_item_intents = list(INTENT_GENERIC)
-	force = 12
-	throwforce = 20 //brick is valid weapon
-	slot_flags = null
-	obj_flags = null
-	w_class = WEIGHT_CLASS_SMALL
-	bundletype = /obj/item/natural/bundle/stoneblock
-
-/obj/item/natural/stoneblock/attack_right(mob/user)
-	to_chat(user, "<span class='warning'>I start to collect [src]...</span>")
-	if(move_after(user, 5 SECONDS, target = src))
-		var/blockcount = 0
-		for(var/obj/item/natural/stoneblock/F in get_turf(src))
-			blockcount++
-		while(blockcount > 0)
-			if(blockcount == 1)
-				new /obj/item/natural/stoneblock(get_turf(user))
-				blockcount--
-			else if(blockcount >= 2)
-				var/obj/item/natural/bundle/stoneblock/B = new(get_turf(user))
-				B.amount = clamp(blockcount, 2, 3)
-				B.update_bundle()
-				blockcount -= clamp(blockcount, 2, 3)
-		for(var/obj/item/natural/stoneblock/F in get_turf(src))
-			qdel(F)
-
 /obj/item/natural/bundle/plank
 	name = "stack of wooden planks"
 	desc = "A stack of wooden planks."
@@ -231,6 +173,67 @@
 	icon1step = 2
 	icon2 = "shortplankbundle2"
 	icon2step = 3
+
+// Chisels.
+	// For chisels. Oft-paired with a mallet or stone.
+/obj/item/rogueweapon/chisel
+	name = "chisel"
+	desc = "A tool that imbues legacies into stone, one strike at a time."
+	icon_state = "chisel"
+	icon = 'icons/roguetown/items/crafting.dmi'
+	force = 2
+	throwforce = 2
+	possible_item_intents = list(/datum/intent/stab, /datum/intent/pick)
+	gripped_intents = null
+	twohands_required = FALSE
+	sharpness = IS_SHARP
+	dropshrink = 0.9
+	w_class = WEIGHT_CLASS_SMALL
+	wdefense = 1
+	blade_dulling = 0
+	max_integrity = 150
+	slot_flags = ITEM_SLOT_MOUTH|ITEM_SLOT_HIP
+//	pixel_y = -16
+//	pixel_x = -16
+//	inhand_x_dimension = 64
+//	inhand_y_dimension = 64
+//	bigboy = TRUE
+	swingsound = list('sound/combat/wooshes/blunt/shovel_swing.ogg','sound/combat/wooshes/blunt/shovel_swing2.ogg')
+	drop_sound = 'sound/foley/dropsound/shovel_drop.ogg'
+	associated_skill = /datum/skill/combat/knives
+	max_blade_int = 50
+
+/obj/item/natural/stoneblock
+	name = "stone block"
+	desc = "A rectangular stone block for building."
+	icon = 'icons/roguetown/items/crafting.dmi'
+	icon_state = "stoneblock"
+	gripped_intents = null
+	possible_item_intents = list(INTENT_GENERIC)
+	force = 12
+	throwforce = 20 //brick is valid weapon
+	slot_flags = null
+	obj_flags = null
+	w_class = WEIGHT_CLASS_SMALL
+	bundletype = /obj/item/natural/bundle/stoneblock
+
+/obj/item/natural/stoneblock/attack_right(mob/user)
+	to_chat(user, "<span class='warning'>I start to collect [src]...</span>")
+	if(move_after(user, 5 SECONDS, target = src))
+		var/blockcount = 0
+		for(var/obj/item/natural/stoneblock/F in get_turf(src))
+			blockcount++
+		while(blockcount > 0)
+			if(blockcount == 1)
+				new /obj/item/natural/stoneblock(get_turf(user))
+				blockcount--
+			else if(blockcount >= 2)
+				var/obj/item/natural/bundle/stoneblock/B = new(get_turf(user))
+				B.amount = clamp(blockcount, 2, 3)
+				B.update_bundle()
+				blockcount -= clamp(blockcount, 2, 3)
+		for(var/obj/item/natural/stoneblock/F in get_turf(src))
+			qdel(F)
 
 /obj/item/natural/bundle/stoneblock
 	name = "stack of stone blocks"
