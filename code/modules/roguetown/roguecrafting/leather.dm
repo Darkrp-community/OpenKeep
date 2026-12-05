@@ -27,7 +27,7 @@
 	result = /obj/item/clothing/gloves/roguetown/leather
 
 /datum/crafting_recipe/roguetown/leather/bracers
-	name = "leather bracers {(imperial)"
+	name = "leather bracers (imperial)"
 	result = /obj/item/clothing/wrists/roguetown/bracers/leather
 	req_imperial = TRUE
 
