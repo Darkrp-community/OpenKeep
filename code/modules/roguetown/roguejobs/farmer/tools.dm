@@ -371,8 +371,8 @@
 /obj/item/rogueweapon/pitchfork/copper
 	name = "copper fork"
 	desc = "Two prongs are worse than three, but certainly better than none."
-	icon_state = "cfork"
-	item_state = "cfork"
+	icon_state = "cpitchfork"
+	item_state = "cpitchfork"
 	force = 10
 	force_wielded = 15
 	possible_item_intents = list(POLEARM_THRUST, POLEARM_BASH)

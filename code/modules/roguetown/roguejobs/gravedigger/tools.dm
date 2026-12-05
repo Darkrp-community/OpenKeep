@@ -10,7 +10,6 @@
 	icon_state = "shovel"
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	sharpness = IS_BLUNT
-	dropshrink = 0.9
 	wdefense = 1
 //	pixel_y = -16
 //	pixel_x = -16
