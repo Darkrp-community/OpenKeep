@@ -79,7 +79,7 @@
 	slot_flags = ITEM_SLOT_HIP|ITEM_SLOT_MOUTH
 	icon = 'icons/roguetown/weapons/32.dmi'
 	gripsprite = FALSE
-	dropshrink = 0.8
+	//dropshrink = 0.8
 	thrown_bclass = BCLASS_CUT
 	wlength = WLENGTH_SHORT
 	w_class = WEIGHT_CLASS_SMALL
@@ -170,7 +170,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	smeltresult = /obj/item/ingot/steel
 	wbalance = 0 // Except this one, too huge and used to chop
-	dropshrink = 0.9
+	//dropshrink = 0.9
 
 /obj/item/rogueweapon/knife/cleaver/combat
 	name = "combat knife"

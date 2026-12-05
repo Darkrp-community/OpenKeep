@@ -107,7 +107,6 @@
 	associated_skill = /datum/skill/combat/polearms
 	drop_sound = 'sound/foley/dropsound/wooden_drop.ogg'
 	parrysound = list('sound/combat/parry/wood/parrywood (1).ogg', 'sound/combat/parry/wood/parrywood (2).ogg', 'sound/combat/parry/wood/parrywood (3).ogg')
-	dropshrink = 0.8
 	blade_dulling = DULLING_BASHCHOP
 	walking_stick = TRUE
 	wdefense = GREAT_PARRY
@@ -167,7 +166,6 @@
 	icon_state = "aries"
 	force_wielded =  DAMAGE_STAFF_WIELD
 	resistance_flags = FIRE_PROOF // Leniency for unique items
-	dropshrink = 0.6
 	sellprice = 100
 
 // Spears.
@@ -184,7 +182,6 @@
 	slot_flags = ITEM_SLOT_BACK
 	max_blade_int = 100
 	smeltresult = /obj/item/ingot/iron
-	dropshrink = 0.8
 	thrown_bclass = BCLASS_STAB
 	sellprice = 20
 
@@ -207,7 +204,6 @@
 	minstr = 6
 	max_blade_int = 50
 	smeltresult = /obj/item/ash
-	dropshrink = 0.7
 	wlength = WLENGTH_LONG
 	wdefense = AVERAGE_PARRY
 	max_integrity = INTEGRITY_WORST
@@ -222,7 +218,6 @@
 	max_integrity = INTEGRITY_POOR
 	minstr = 7
 	smeltresult = /obj/item/ingot/copper
-	dropshrink = 0.9
 	sellprice = 15
 
 /obj/item/rogueweapon/polearm/spear/stone/copper/getonmobprop(tag)
@@ -283,7 +278,6 @@
 	max_integrity = INTEGRITY_STRONGEST
 	drop_sound = 'sound/foley/dropsound/blade_drop.ogg'
 	smeltresult = /obj/item/ingot/steel
-	dropshrink = 0.8
 	wdefense = ULTMATE_PARRY
 	wbalance = EASY_TO_DODGE
 	sellprice = 90
@@ -312,7 +306,6 @@
 	wbalance = VERY_EASY_TO_DODGE
 	max_blade_int = 200
 	max_integrity = INTEGRITY_STRONG
-	dropshrink = 0.95
 	minstr = 10
 	wdefense = AVERAGE_PARRY
 	axe_cut = 10
@@ -331,7 +324,6 @@
 	smeltresult = /obj/item/ingot/steel
 	max_blade_int = 300
 	max_integrity = INTEGRITY_STRONGEST
-	dropshrink = 0.8
 	wbalance = EASY_TO_DODGE
 	sellprice = 60
 

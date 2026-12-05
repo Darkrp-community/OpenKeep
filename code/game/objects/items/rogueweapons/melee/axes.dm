@@ -246,7 +246,6 @@
 	resistance_flags = FLAMMABLE // Weapon made mostly of wood
 	associated_skill = /datum/skill/combat/axesmaces
 	wdefense = AVERAGE_PARRY
-	dropshrink = 0.95
 	minstr = 8
 	axe_cut = 15
 	sellprice = 20
@@ -271,7 +270,6 @@
 	swingsound = BLADEWOOSH_MED
 	resistance_flags = FLAMMABLE // Weapon made mostly of wood
 	associated_skill = /datum/skill/combat/axesmaces
-	dropshrink = 0.95
 	minstr = 10
 	wdefense = 3
 	axe_cut = 15
