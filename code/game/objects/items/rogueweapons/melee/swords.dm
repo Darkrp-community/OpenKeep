@@ -397,7 +397,6 @@
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
 	slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_HIP
-	dropshrink = 0.75
 
 /obj/item/rogueweapon/sword/sabre/shalal/getonmobprop(tag)
 	. = ..()
@@ -469,7 +468,6 @@
 	inhand_y_dimension = 64
 	throwforce = 15
 	slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_HIP
-	dropshrink = 0.90
 	smeltresult = /obj/item/ingot/copper
 	wbalance = -1
 	sellprice = 10
@@ -500,7 +498,6 @@
 	inhand_y_dimension = 64
 	pixel_y = -16
 	pixel_x = -16
-	dropshrink = 0.75
 	bigboy = TRUE // WHY DOES THIS FUCKING VARIABLE CONTROL WHETHER THE BLOOD OVERLAY WORKS ON 64x64 WEAPONS
 	slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_HIP
 	smeltresult = null // No bronze ingots yet
@@ -535,7 +532,7 @@
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
 	slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_HIP
-	dropshrink = 0.75
+	// dropshrink = 0.75
 	sellprice = 60
 
 /obj/item/rogueweapon/sword/long/death
@@ -668,7 +665,6 @@
 	throwforce = 15
 	thrown_bclass = BCLASS_CUT
 	slot_flags = ITEM_SLOT_BACK//how the fuck you could put this thing on your hip?
-	dropshrink = 0.75
 	smeltresult = /obj/item/ingot/copper
 	sellprice = 25//lets make the two bars worth it
 
