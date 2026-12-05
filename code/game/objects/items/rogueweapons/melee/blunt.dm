@@ -180,8 +180,6 @@
 	icon = 'modular/Neu_Food/icons/cooking.dmi'
 	icon_state = "rolling_pin"
 	item_state = "rolling_pin"
-	lefthand_file = 'modular/Neu_Food/icons/food_lefthand.dmi'
-	righthand_file = 'modular/Neu_Food/icons/food_righthand.dmi'
 	experimental_inhand = FALSE
 
 /obj/item/rogueweapon/mace/woodclub/train_sword
