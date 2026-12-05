@@ -1,16 +1,15 @@
 /obj/item/fishingrod
-	force = 12
-	possible_item_intents = list(POLEARM_BASH,ROD_CAST)
 	name = "fishing rod"
-	desc = ""
+	desc = "Reel them in!"
 	icon_state = "rod"
-	icon = 'modular/Neu_Farming/icons/farmtools.dmi'
+	icon = 'icons/roguetown/weapons/tools.dmi'
 	sharpness = IS_BLUNT
+	force = 12
 	wlength = 33
 	var/obj/item/baited = null
 	slot_flags = ITEM_SLOT_BACK|ITEM_SLOT_HIP
 	w_class = WEIGHT_CLASS_BULKY
-
+	possible_item_intents = list(POLEARM_BASH,ROD_CAST)
 	grid_height = 96
 	grid_width = 32
 

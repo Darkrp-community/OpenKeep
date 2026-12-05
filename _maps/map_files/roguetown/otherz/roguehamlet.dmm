@@ -1692,7 +1692,7 @@
 /area/rogue/indoors/town)
 "bUx" = (
 /obj/item/trash/applecore,
-/obj/item/neuFarm/seed/apple,
+/obj/item/farming/seed/apple,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/rtfield)
 "bVh" = (
@@ -1740,13 +1740,13 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/mountains)
 "bWO" = (
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/wheat,
 /obj/structure/closet/crate/roguecloset/inn/chest,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
@@ -2377,10 +2377,10 @@
 /turf/closed/wall/mineral/rogue/wooddark,
 /area/rogue/indoors/shelter/town/dwarf)
 "cML" = (
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/westleach,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/westleach,
 /obj/item/clothing/mask/cigarette/pipe/westman,
 /obj/structure/closet/crate/roguecloset/inn/chest,
 /turf/open/floor/rogue/dirt/road,
@@ -3459,12 +3459,12 @@
 /area/rogue/outdoors/town/roofs)
 "dZB" = (
 /obj/structure/closet/crate/roguecloset/inn/chest,
-/obj/item/neuFarm/seed/berryrogue,
-/obj/item/neuFarm/seed/berryrogue,
-/obj/item/neuFarm/seed/berryrogue,
-/obj/item/neuFarm/seed/berryrogue,
-/obj/item/neuFarm/seed/berryrogue,
-/obj/item/neuFarm/seed/berryrogue,
+/obj/item/farming/seed/berryrogue,
+/obj/item/farming/seed/berryrogue,
+/obj/item/farming/seed/berryrogue,
+/obj/item/farming/seed/berryrogue,
+/obj/item/farming/seed/berryrogue,
+/obj/item/farming/seed/berryrogue,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
 "eai" = (
@@ -3977,11 +3977,11 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town/garrison)
 "ezG" = (
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
 /obj/structure/closet/crate/roguecloset/inn/chest,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
@@ -5008,7 +5008,7 @@
 	})
 "fzE" = (
 /obj/structure/closet/crate/roguecloset/inn/chest,
-/obj/item/neuFarm/seed/apple,
+/obj/item/farming/seed/apple,
 /obj/item/reagent_containers/food/snacks/produce/apple,
 /obj/item/reagent_containers/food/snacks/produce/apple,
 /obj/item/reagent_containers/food/snacks/produce/apple,
@@ -7586,9 +7586,9 @@
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/under/town/basement)
 "iAL" = (
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/wheat,
 /obj/structure/closet/crate/roguecloset/inn/chest,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
@@ -11145,12 +11145,12 @@
 /area/rogue/indoors/town/magician)
 "msG" = (
 /obj/structure/closet/crate/roguecloset/inn/chest,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
 "msX" = (
@@ -19434,12 +19434,12 @@
 /area/rogue/outdoors/exposed/manorgarri)
 "uSn" = (
 /obj/structure/closet/crate/roguecloset/inn/chest,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
 "uSP" = (

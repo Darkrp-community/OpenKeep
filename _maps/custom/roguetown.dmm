@@ -3655,10 +3655,10 @@
 /area/rogue/outdoors/town/roofs)
 "mP" = (
 /obj/structure/closet/crate/chest,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/westleach,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/westleach,
 /obj/item/clothing/mask/cigarette/pipe/westman,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/town)
@@ -9546,11 +9546,11 @@
 /area/rogue/indoors/town/bath)
 "IJ" = (
 /obj/structure/closet/crate/chest,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town)
 "IK" = (
@@ -12367,9 +12367,9 @@
 /area/rogue/outdoors/exposed/dwarf)
 "Uc" = (
 /obj/structure/closet/crate/chest,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/wheat,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/town)
 "Ud" = (
@@ -12806,13 +12806,13 @@
 /area/rogue/indoors/town/tavern)
 "VN" = (
 /obj/structure/closet/crate/chest,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/wheat,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town)
 "VP" = (

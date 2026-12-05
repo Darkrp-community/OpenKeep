@@ -1,15 +1,51 @@
-/* WHIPS
-==========================================================*/
+/////////////
+// INTENTS //
+/////////////
+// Handles all Whip-specific intents. You'll want to scroll down a little more (or CTRL+F to 'WEAPONS') to find the actual Knives.
 
+// Lashing-specific intents.
+	// Similar to the Flail, albeit with a twist; it has added range and the inability to be parried.
+/datum/intent/whip/lash
+	name = "lash"
+	blade_class = BCLASS_LASH
+	attack_verb = list("lashes", "whips")
+	hitsound = list('sound/combat/hits/blunt/flailhit.ogg')
+	chargetime = 5
+	recovery = 5
+	penfactor = 5
+	reach = 2
+	misscost = 7
+	icon_state = "inlash"
+	canparry = FALSE //Has reach and can't be parried, but needs to be charged and punishes misses.
+	item_damage_type = "slash"
+
+/datum/intent/whip/crack
+	name = "crack"
+	blade_class = BCLASS_BLUNT
+	attack_verb = list("cracks", "strikes") //something something dwarf fotresss
+	hitsound = list('sound/combat/hits/blunt/flailhit.ogg')
+	chargetime = 0
+	recovery = 5
+	penfactor = 20
+	reach = 1
+	icon_state = "incrack"
+	canparry = TRUE
+	item_damage_type = "crush"
+
+/////////////
+// WEAPONS //
+/////////////
+// Whip.
+	// A relative to the Flail, trading raw damage for unparriability and two-tile-ranged attacks.
+	// Lashes in particular leave wounds that hurt-and-bleed more.
 /obj/item/rogueweapon/whip
-	force = DAMAGE_WHIP
-	possible_item_intents = list(/datum/intent/whip/crack, /datum/intent/whip/lash)
 	name = "whip"
-	desc = "A leather whip, intertwining rope, leather and a fanged tip to inflict enormous pain. Favored by slavers and beast-tamers."
+	desc = "A leather whip, intertwining rope, leather and a fanged tip to inflict enormous pain. Bound to the grip of slavers, slayers, and tamers alike."
 	icon_state = "whip"
 	icon = 'icons/roguetown/weapons/32.dmi'
 	sharpness = IS_BLUNT
-	//dropshrink = 0.75
+	force = DAMAGE_WHIP
+	possible_item_intents = list(/datum/intent/whip/crack, /datum/intent/whip/lash)
 	wlength = WLENGTH_GREAT
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_HIP | ITEM_SLOT_BELT
@@ -33,44 +69,17 @@
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
+/obj/item/rogueweapon/whip/spiderwhip
+	name = "lashkiss whip"
+	desc = "A dark whip with segmented, ashen spines for a base. Claimed to be hewn from dendrified prisoners of terror."
+	icon_state = "spiderwhip"
+	force = DAMAGE_WHIP+3
+	minstr = 6
 
-/*------------\
-| Lash intent |
-\------------*/
-/datum/intent/whip/lash
-	name = "lash"
-	blade_class = BCLASS_LASH
-	attack_verb = list("lashes", "whips")
-	hitsound = list('sound/combat/hits/blunt/flailhit.ogg')
-	chargetime = 5
-	recovery = 5
-	penfactor = 5
-	reach = 2
-	misscost = 7
-	icon_state = "inlash"
-	canparry = FALSE //Has reach and can't be parried, but needs to be charged and punishes misses.
-	item_damage_type = "slash"
-
-/*-------------\
-| Crack intent |
-\-------------*/
-/datum/intent/whip/crack
-	name = "crack"
-	blade_class = BCLASS_BLUNT
-	attack_verb = list("cracks", "strikes") //something something dwarf fotresss
-	hitsound = list('sound/combat/hits/blunt/flailhit.ogg')
-	chargetime = 0
-	recovery = 5
-	penfactor = 20
-	reach = 1
-	icon_state = "incrack"
-	canparry = TRUE
-	item_damage_type = "Crush"
-//................ Repenta En ............... //
 /obj/item/rogueweapon/whip/antique
-	force = DAMAGE_WHIP+4
 	name = "Repenta En"
-	desc = "An extremely well maintained whip, with a polished steel tip and gilded handle."
+	desc = "An extremely well-maintained whip, with a polished steel tip and gilded handle."
+	force = DAMAGE_WHIP+4
 	minstr = 7
 	icon_state = "gwhip"
 	resistance_flags = FIRE_PROOF
@@ -78,8 +87,9 @@
 	sellprice = 50
 
 /obj/item/rogueweapon/whip/antique/silver
-	name = "Contemptum"
-	desc = "An extremely well maintained whip, with a gleaming silver tip and gilded handle. Both bane and punishment."
+	name = "Repenta Mortis"
+	desc = "Die, monster! You don't belong in this world!"
+	icon_state = "swhip"
 	last_used = 0
 	is_silver = TRUE
 
@@ -99,11 +109,3 @@
 				to_chat(H, "<span class='userdanger'>I can't pick up the silver, it is my BANE!</span>")
 				H.Knockdown(10)
 				H.Paralyze(1)
-
-//................ Lashkiss Whip ............... //
-/obj/item/rogueweapon/whip/spiderwhip
-	force = DAMAGE_WHIP+3
-	name = "lashkiss whip"
-	desc = "A dark whip with segmented, ashen spines for a base. Claimed to be hewn from dendrified prisoners of terror."
-	icon_state = "spiderwhip"
-	minstr = 6

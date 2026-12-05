@@ -1,6 +1,6 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/pistol
 	name = "puffer"
-	desc = "The current zenith of Dwarven and Humen cooperation on the Eastern continent. It uses alchemical blastpowder to propel metal balls for devastating effect."
+	desc = "The zenith of interkingdomal relations between dwarves and humenkind. It channels tappings of blastpowder to project lead missiles with thunderous power."
 	icon = 'icons/roguetown/weapons/32.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/guns_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/guns_righthand.dmi'
@@ -25,8 +25,8 @@
 	dropshrink = 0.7
 	associated_skill = /datum/skill/combat/firearms
 	possible_item_intents = list(INTENT_GENERIC)
-	possible_item_intents = list(/datum/intent/shoot/musket, /datum/intent/shoot/musket/arc, INTENT_GENERIC)
-	mag_type = /obj/item/ammo_box/magazine/internal/shot/musk
+	possible_item_intents = list(/datum/intent/shoot/puffer, /datum/intent/shoot/puffer/arc, INTENT_GENERIC)
+	mag_type = /obj/item/ammo_box/magazine/internal/shot/puffer
 	gripped_intents = null
 	slot_flags = ITEM_SLOT_HIP
 	w_class = WEIGHT_CLASS_NORMAL
@@ -153,8 +153,8 @@
 	..()
 
 /obj/item/ramrod
-	name = "ram rod"
-	desc = ""
+	name = "rod of ramming"
+	desc = "A rod for ramming. Don't drop it!"
 	icon = 'icons/roguetown/items/misc.dmi'
 	icon_state = "ramrod"
 
@@ -208,9 +208,9 @@
 
 	return ..()
 
-/obj/item/ammo_box/magazine/internal/shot/musk
+/obj/item/ammo_box/magazine/internal/shot/puffer
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bullet
-	caliber = "musketball"
+	caliber = "longshot"
 	max_ammo = 1
 	start_empty = TRUE
 
