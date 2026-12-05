@@ -8,7 +8,6 @@
 	possible_item_intents = list(/datum/intent/mace/strike/shovel)
 	gripped_intents = list(/datum/intent/shovelscoop, /datum/intent/mace/strike/shovel, /datum/intent/axe/chop)
 	icon_state = "shovel"
-//icon = 'modular/Neu_Farming/icons/farmtools.dmi'
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	sharpness = IS_BLUNT
 	dropshrink = 0.9

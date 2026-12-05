@@ -153,29 +153,13 @@
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
 /obj/item/rogueweapon/polearm/woodstaff/quarterstaff
-	name = "wooden quarterstaff"
+	name = "quarterstaff"
 	desc = "A staff that makes any journey easier. Durable and swift, capable of bludgeoning stray volves and ruffians alike."
 	force_wielded =  DAMAGE_STAFF_WIELD
 	gripped_intents = list(POLEARM_SWING, POLEARM_BASH, /datum/intent/mace/smash/wood)
 	icon_state = "quarterstaff"
 	max_integrity = INTEGRITY_STRONG
 	sellprice = 10
-
-/obj/item/rogueweapon/polearm/woodstaff/quarterstaff/iron
-	name = "iron quarterstaff"
-	desc = "A perfect tool for bounty hunters who prefer their prisoners broken and bruised but not slain. This reinforced staff is capable of clubbing even an armed opponent into submission with some carefully placed strikes."
-	force_wielded =  DAMAGE_STAFF_WIELD+1
-	icon_state = "ironstaff"
-	minstr = 7
-	max_integrity = INTEGRITY_STRONG
-
-/obj/item/rogueweapon/polearm/woodstaff/quarterstaff/steel
-	name = "steel quarterstaff"
-	desc = "An unusual sight, a knightly combat staff made out of worked steel and reinforced wood. It is a heavy and powerful weapon, more than capable of beating the living daelights out of any brigand."
-	force_wielded =  DAMAGE_STAFF_WIELD+2 //25 damage. Still a bit gimmicky of a weapon.
-	icon_state = "steelstaff"
-	minstr = 7
-	max_integrity = INTEGRITY_STRONGEST
 
 /obj/item/rogueweapon/polearm/woodstaff/aries
 	name = "staff of the testimonium"

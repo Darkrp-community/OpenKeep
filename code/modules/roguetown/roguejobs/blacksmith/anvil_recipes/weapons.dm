@@ -97,8 +97,8 @@
 	craftdiff = 0
 
 /datum/anvil_recipe/weapons/cfalx
-	name = "Copper Falx (2)"
-	recipe_name = "a great copper sword"
+	name = "rhomphaia (2)"
+	recipe_name = "a massive sword of copper"
 	appro_skill = /datum/skill/craft/weaponsmithing
 	req_bar = /obj/item/ingot/copper
 	additional_items = list(/obj/item/ingot/copper)
@@ -479,7 +479,7 @@
 	craftdiff = 2
 
 /datum/anvil_recipe/weapons/peasant_flail
-	name = "Peasant Flail (+CH, +W)"
+	name = "Greatflail (+CH, +W)"
 	recipe_name = "a two-handed flail"
 	appro_skill = /datum/skill/craft/weaponsmithing
 	req_bar = /obj/item/ingot/iron

@@ -154,57 +154,12 @@
 	candodge = FALSE
 	misscost = 0
 
-/* WAS USED WHEN 64x64
-/obj/item/rogueweapon/hoe/attack_turf(turf/T, mob/living/user)
-	user.changeNext_move(CLICK_CD_MELEE)
-	if(istype(T, /turf/open/floor/rogue/dirt))
-		var/turf/open/floor/rogue/dirt/D = T
-		if(D.planted_crop)
-			D.planted_crop.attackby(src, user)
-			return
-	if(istype(T, /turf/open/floor/rogue/grass))
-		if(user.used_intent.type == /datum/intent/till)
-			playsound(T,'sound/items/dig_shovel.ogg', 100, TRUE)
-			if (do_after(user,30, target = src))
-				T.ChangeTurf(/turf/open/floor/rogue/dirt, flags = CHANGETURF_INHERIT_AIR)
-				playsound(T,'sound/items/dig_shovel.ogg', 100, TRUE)
-			return
-	. = ..()
-
-/obj/item/rogueweapon/hoe/getonmobprop(tag)
-	. = ..()
-	if(tag)
-		switch(tag)
-			if("gen")
-				return list("shrink" = 0.7,"sx" = -7,"sy" = 1,"nx" = 7,"ny" = 1,"wx" = -5,"wy" = 1,"ex" = 0,"ey" = 1,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -38,"sturn" = 37,"wturn" = 32,"eturn" = -32,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
-			if("wielded")
-				return list("shrink" = 0.6,"sx" = 5,"sy" = -2,"nx" = -7,"ny" = -2,"wx" = -4,"wy" = -3,"ex" = 5,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 7,"sturn" = -7,"wturn" = 16,"eturn" = -22,"nflip" = 8,"sflip" = 0,"wflip" = 8,"eflip" = 0)
-			if("onbelt")
-				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
-
-/obj/item/rogueweapon/hoe/Initialize()
-	. = ..()
-	pixel_y = -16
-	pixel_x = -16
-
-/obj/item/rogueweapon/hoe/dropped()
-	. = ..()
-	pixel_y = -16
-	pixel_x = -16
-
-/obj/item/rogueweapon/hoe/equipped(mob/user, slot)
-	. = ..()
-	pixel_y = 0
-	pixel_x = 0
-*/
-
 // Threshers.
 	// To churn stalks into wheat.
 /obj/item/rogueweapon/thresher
 	name = "thresher"
 	desc = "Crushes grain, or skulls."
 	icon_state = "thresher"
-//	icon = 'modular/Neu_Farming/icons/farmtools.dmi'
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	slot_flags = ITEM_SLOT_BACK
 	sharpness = IS_BLUNT
@@ -353,7 +308,6 @@
 	name = "pitchfork"
 	desc = "Compost, chaff, hay, it matters not."
 	icon_state = "pitchfork"
-//	icon = 'modular/Neu_Farming/icons/farmtools.dmi'
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	w_class = WEIGHT_CLASS_BULKY
 	slot_flags = ITEM_SLOT_BACK
@@ -416,18 +370,13 @@
 
 /obj/item/rogueweapon/pitchfork/copper
 	name = "copper fork"
-	desc = "A simple and rustic tool for working the fields, not a very effective weapon."
+	desc = "Two prongs are worse than three, but certainly better than none."
 	icon_state = "cfork"
 	item_state = "cfork"
-	icon = 'icons/roguetown/weapons/64.dmi'
 	force = 10
 	force_wielded = 15
 	possible_item_intents = list(POLEARM_THRUST, POLEARM_BASH)
 	gripped_intents = list(POLEARM_BASH,POLEARM_THRUST,DUMP_INTENT)
-	pixel_y = -16
-	pixel_x = -16
-	inhand_x_dimension = 64
-	inhand_y_dimension = 64
 	bigboy = TRUE
 	wlength = WLENGTH_LONG
 	w_class = WEIGHT_CLASS_BULKY
@@ -444,20 +393,9 @@
 	thrown_bclass = BCLASS_STAB
 	throwforce = 25
 
-/obj/item/rogueweapon/pitchfork/copper/getonmobprop(tag)
-	. = ..()
-	if(tag)
-		switch(tag)
-			if("gen")
-				return list("shrink" = 0.6,"sx" = -7,"sy" = 0,"nx" = 8,"ny" = 0,"wx" = -5,"wy" = 0,"ex" = 0,"ey" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = -38,"sturn" = 37,"wturn" = 32,"eturn" = -32,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
-			if("wielded")
-				return list("shrink" = 0.6,"sx" = 3,"sy" = -4,"nx" = 3,"ny" = -3,"wx" = -4,"wy" = -4,"ex" = 2,"ey" = -4,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 45,"sturn" = 135,"wturn" = -45,"eturn" = 45,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
-			if("onbelt")
-				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
-
 /obj/item/rogueweapon/pitchfork/copper/update_icon()
 	if(forked.len)
-		icon_state = "cfork1"
+		icon_state = "cpitchforkstuff"
 	else
 		icon_state = initial(icon_state)
 	..()

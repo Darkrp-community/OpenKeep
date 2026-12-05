@@ -1357,8 +1357,8 @@
 /area/rogue/outdoors/exposed/town/hamlet)
 "bsE" = (
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/hoe/neu,
-/obj/item/rogueweapon/hoe/neu,
+/obj/item/rogueweapon/hoe,
+/obj/item/rogueweapon/hoe,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/town/basement)
 "bsU" = (
@@ -4509,7 +4509,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/rtfield/plague_district)
 "ewn" = (
-/obj/item/rogueweapon/shovel/neu,
+/obj/item/rogueweapon/shovel,
 /obj/structure/rack/rogue,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/town/basement)
