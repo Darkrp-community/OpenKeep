@@ -8,8 +8,26 @@
 
 /atom/movable/screen/alert/status_effect/stress/stressinsane
 	name = "Insane"
-	desc = "I need relief. I need relief. I need relief."
+	desc = "HELP ME. SOMEBODY. PLEASE. ANYONE."
 	icon_state = "stressinsane"
+
+/datum/status_effect/stress/stressinsane/on_apply()
+	. = ..()
+	if(iscarbon(owner))
+		START_PROCESSING(SSprocessing, src)  //We keep track of time and spam insane messages
+	return TRUE
+
+/datum/status_effect/stress/stressinsane/on_remove()
+	STOP_PROCESSING(SSprocessing, src) //We stop tracking time and spamming insane messages
+	return ..()
+
+/datum/status_effect/stress/stressinsane/tick()
+	if(!iscarbon(owner))
+		return
+	var/mob/living/carbon/C = owner
+	if(C.stress <= STRESS_INSANE)//Only spam while actually still insane
+		return
+	C.random_stress_message()
 
 /datum/status_effect/stress/stressvbad
 	id = "stressvbad"
@@ -17,7 +35,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/stress/stressvbad
 
 /atom/movable/screen/alert/status_effect/stress/stressvbad
-	name = "Annoyed"
+	name = "Stressed"
 	desc = "I can't focus! It's all starting to get to me."
 	icon_state = "stressvbad"
 
@@ -27,7 +45,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/stress/stressbad
 
 /atom/movable/screen/alert/status_effect/stress/stressbad
-	name = "Stressed"
+	name = "Annoyed"
 	desc = "I'm getting fed up."
 	icon_state = "stressbad"
 
