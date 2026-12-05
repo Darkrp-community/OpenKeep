@@ -49,7 +49,7 @@
 	..()
 
 /obj/item/reagent_containers/food/snacks/produce/wheat
-	seed = /obj/item/neuFarm/seed/wheat
+	seed = /obj/item/farming/seed/wheat
 	name = "grain"
 	desc = ""
 	icon_state = "wheat"
@@ -71,7 +71,7 @@
 		. += "I can easily tell that these are wheat grains."
 
 /obj/item/reagent_containers/food/snacks/produce/oat
-	seed = /obj/item/neuFarm/seed/oat
+	seed = /obj/item/farming/seed/oat
 	name = "grain"
 	desc = ""
 	icon_state = "oat"
@@ -92,7 +92,7 @@
 
 // ^ PSA: next time you want to do this, make and run an updatepaths migration in tools/UpdatePaths
 /obj/item/reagent_containers/food/snacks/produce/apple
-	seed = /obj/item/neuFarm/seed/apple
+	seed = /obj/item/farming/seed/apple
 	name = "apple"
 	desc = "The humble apple. A sweet and nutritious fruit."
 	icon_state = "apple"
@@ -148,7 +148,7 @@
 				H.dropItemToGround(H.head)
 
 /obj/item/reagent_containers/food/snacks/produce/jacksberry
-	seed = /obj/item/neuFarm/seed/berryrogue
+	seed = /obj/item/farming/seed/berryrogue
 	name = "jacksberries"
 	desc = "Common berries found throughout Rockhill. A traveler's repast, or Dendor's wrath."
 	icon_state = "berries"
@@ -208,7 +208,7 @@
 	add_overlay(item_overlay)
 
 /obj/item/reagent_containers/food/snacks/produce/jacksberry/poison
-	seed = /obj/item/neuFarm/seed/poison_berries
+	seed = /obj/item/farming/seed/poison_berries
 	icon_state = "berries"
 	tastes = list("berry" = 1)
 	list_reagents = list(/datum/reagent/berrypoison = 5)
@@ -219,7 +219,7 @@
 
 /*	..................   Swamp weed   ................... */
 /obj/item/reagent_containers/food/snacks/produce/swampweed
-	seed = /obj/item/neuFarm/seed/swampleaf
+	seed = /obj/item/farming/seed/swampleaf
 	name = "swampweed"
 	desc = "A weed that can be dried and smoked to induce a relaxed state."
 	icon_state = "swampweed"
@@ -252,7 +252,7 @@
 
 /*	..................   Westleach leaf   ................... */
 /obj/item/reagent_containers/food/snacks/produce/westleach
-	seed = /obj/item/neuFarm/seed/westleach
+	seed = /obj/item/farming/seed/westleach
 	name = "westleach leaf"
 	desc = "A common, strong-smelling leaf that is often dried and smoked. Also known as pipeweed."
 	icon_state = "westleach"
@@ -288,7 +288,7 @@
 /obj/item/reagent_containers/food/snacks/produce/cabbage
 	name = "cabbage"
 	desc = "A vegetable with thick leaves, seen as a symbol of prosperity by some elves."
-	seed = /obj/item/neuFarm/seed/cabbage
+	seed = /obj/item/farming/seed/cabbage
 	icon_state = "cabbage"
 	tastes = list("cabbage" = 1)
 	filling_color = "#88c8a0"
@@ -305,7 +305,7 @@
 /obj/item/reagent_containers/food/snacks/produce/onion
 	name = "onion"
 	desc = "A wonderful vegetable with many layers and a broad flavor profile."
-	seed = /obj/item/neuFarm/seed/onion
+	seed = /obj/item/farming/seed/onion
 	icon_state = "onion"
 	slices_num = 1
 	slice_path = /obj/item/reagent_containers/food/snacks/rogue/veg/onion_sliced
@@ -339,7 +339,7 @@
 /obj/item/reagent_containers/food/snacks/produce/potato
 	name = "potato"
 	desc = "A spud, dwarven icon of growth."
-	seed = /obj/item/neuFarm/seed/potato
+	seed = /obj/item/farming/seed/potato
 	icon_state = "potato"
 	tastes = list("potato" = 1)
 	filling_color = "#d8d8b6"
@@ -361,7 +361,7 @@
 /*	..................  Pear   ................... */ // for cider or eating raw
 /obj/item/reagent_containers/food/snacks/produce/pear
 	name = "pear"
-	seed = /obj/item/neuFarm/seed/pear
+	seed = /obj/item/farming/seed/pear
 	desc = "Too sweet for many, a favored treat for little ones. Dwarves do love them."
 	icon_state = "pear"
 	bitesize = 2
@@ -375,7 +375,7 @@
 /obj/item/reagent_containers/food/snacks/produce/turnip
 	name = "turnip"
 	desc = "A shield against hunger, naught else."
-	seed = /obj/item/neuFarm/seed/turnip
+	seed = /obj/item/farming/seed/turnip
 	icon_state = "turnip"
 	tastes = list("dirt" = 1)
 	bitesize = 1
@@ -389,12 +389,12 @@
 
 /*	..................   Sunflower   ................... */
 /obj/item/reagent_containers/food/snacks/produce/sunflower
-	seed = /obj/item/neuFarm/seed/sunflower
+	seed = /obj/item/farming/seed/sunflower
 	name = "sunflower"
 	desc = ""
 	icon_state = "sunflower"
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head_items.dmi'
-	seed = /obj/item/neuFarm/seed/sunflower
+	seed = /obj/item/farming/seed/sunflower
 	slot_flags = ITEM_SLOT_HEAD
 	throwforce = 0
 	w_class = WEIGHT_CLASS_TINY
@@ -410,7 +410,7 @@
 /*	..................   Fyritius Flower   ................... */ // some sort of funni fire flowers. Dunno just moving them here for consistency.
 /obj/item/reagent_containers/food/snacks/produce/fyritius
 	name = "fyritius flower"
-	seed = /obj/item/neuFarm/seed/fyritius // if mass producing these breaks shit just comment it out
+	seed = /obj/item/farming/seed/fyritius // if mass producing these breaks shit just comment it out
 	desc = ""
 	icon_state = "fyritius"
 	tastes = list("tastes like a burning coal and fire" = 1)
@@ -425,11 +425,11 @@
 
 /* .......... Poppies ........ */
 /obj/item/reagent_containers/food/snacks/produce/poppy
-	seed = /obj/item/neuFarm/seed/sunflower
+	seed = /obj/item/farming/seed/sunflower
 	name = "poppy"
 	desc = "For their crimson beauty and the sedating effect of their crushed seeds, these flowers are considered a symbol of Eora."
 	icon_state = "poppy"
-	seed = /obj/item/neuFarm/seed/poppy
+	seed = /obj/item/farming/seed/poppy
 	throwforce = 0
 	w_class = WEIGHT_CLASS_TINY
 	throw_speed = 1
@@ -443,10 +443,10 @@
 /obj/item/reagent_containers/food/snacks/produce/garlic
 	name = "garlic"
 	desc = "Your last line of defense against the vampiric horde."
-//	seed = /obj/item/neuFarm/seed/garlic
+//	seed = /obj/item/farming/seed/garlic
 
 /obj/item/reagent_containers/food/snacks/produce/amanita
-//	seed = /obj/item/neuFarm/seed/mycelium/amanita
+//	seed = /obj/item/farming/seed/mycelium/amanita
 	name = "strange red mushroom"
 	icon_state = "amanita"
 	filling_color = "#daabab"
@@ -459,7 +459,7 @@
 */
 
 /obj/item/reagent_containers/food/snacks/produce/rice
-	seed = /obj/item/neuFarm/seed/rice
+	seed = /obj/item/farming/seed/rice
 	name = "weeperstears"
 	desc = "Weeperstears, or 'Rice', is the abyssariad's staple food. It is believed that the plants came from the tears of Weeping God."
 	icon_state = "rice"
