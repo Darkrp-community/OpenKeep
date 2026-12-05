@@ -228,7 +228,7 @@ GLOBAL_LIST_INIT(roguetown_areas_typecache, typecacheof(/area/rogue/indoors/town
 				/turf/open/floor/rogue/grass)
 	ambush_mobs = list(
 				/mob/living/simple_animal/hostile/retaliate/rogue/wolf = 20,
-				/mob/living/simple_animal/hostile/retaliate/rogue/spider/colony = 10,
+				/mob/living/simple_animal/hostile/retaliate/rogue/spider = 10,
 				/mob/living/simple_animal/hostile/rogue/haunt = 5,
 				/mob/living/simple_animal/hostile/rogue/skeleton/axe = 10,
 				/mob/living/simple_animal/hostile/rogue/skeleton/bow = 5,

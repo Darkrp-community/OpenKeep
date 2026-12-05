@@ -442,17 +442,17 @@
 
 /obj/structure/innocent_web/attack_hand()
 	playsound(src, pick('sound/misc/jumpscare (1).ogg','sound/misc/jumpscare (2).ogg','sound/misc/jumpscare (3).ogg','sound/misc/jumpscare (4).ogg'), 100)
-	new /mob/living/simple_animal/hostile/retaliate/rogue/spider/colony (get_turf(src))
+	new /mob/living/simple_animal/hostile/retaliate/rogue/spider (get_turf(src))
 	qdel(src)
 
 /obj/structure/innocent_web/attackby(obj/item, /mob/user, params)
 	playsound(src, pick('sound/misc/jumpscare (1).ogg','sound/misc/jumpscare (2).ogg','sound/misc/jumpscare (3).ogg','sound/misc/jumpscare (4).ogg'), 100)
-	new /mob/living/simple_animal/hostile/retaliate/rogue/spider/colony (get_turf(src))
+	new /mob/living/simple_animal/hostile/retaliate/rogue/spider (get_turf(src))
 	qdel(src)
 
 /obj/structure/innocent_web/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	playsound(src, pick('sound/misc/jumpscare (1).ogg','sound/misc/jumpscare (2).ogg','sound/misc/jumpscare (3).ogg','sound/misc/jumpscare (4).ogg'), 100)
-	new /mob/living/simple_animal/hostile/retaliate/rogue/spider/colony (get_turf(src))
+	new /mob/living/simple_animal/hostile/retaliate/rogue/spider (get_turf(src))
 	qdel(src)
 
 /obj/structure/innocent_web/Crossed(atom/movable/AM)
@@ -468,7 +468,7 @@
 				qdel(src)
 			else
 				playsound(src, pick('sound/misc/jumpscare (1).ogg','sound/misc/jumpscare (2).ogg','sound/misc/jumpscare (3).ogg','sound/misc/jumpscare (4).ogg'), 120)
-				new /mob/living/simple_animal/hostile/retaliate/rogue/spider/colony (get_turf(src))
+				new /mob/living/simple_animal/hostile/retaliate/rogue/spider (get_turf(src))
 				qdel(src)
 		if(L.m_intent == MOVE_INTENT_RUN)
 			to_chat(L, "<span class='warning'>I'm stuck in the web!</span>")
@@ -478,7 +478,7 @@
 				qdel(src)
 			else
 				playsound(src, pick('sound/misc/jumpscare (1).ogg','sound/misc/jumpscare (2).ogg','sound/misc/jumpscare (3).ogg','sound/misc/jumpscare (4).ogg'), 120)
-				new /mob/living/simple_animal/hostile/retaliate/rogue/spider/colony (get_turf(src))
+				new /mob/living/simple_animal/hostile/retaliate/rogue/spider (get_turf(src))
 				qdel(src)
 		else
 			to_chat(L, "<span class='warning'>I'm stuck in the web!</span>")
@@ -488,7 +488,7 @@
 				qdel(src)
 			else
 				playsound(src, pick('sound/misc/jumpscare (1).ogg','sound/misc/jumpscare (2).ogg','sound/misc/jumpscare (3).ogg','sound/misc/jumpscare (4).ogg'), 120)
-				new /mob/living/simple_animal/hostile/retaliate/rogue/spider/colony (get_turf(src))
+				new /mob/living/simple_animal/hostile/retaliate/rogue/spider (get_turf(src))
 				qdel(src)
 
 

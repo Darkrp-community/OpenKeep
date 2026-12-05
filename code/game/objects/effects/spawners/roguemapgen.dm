@@ -620,7 +620,7 @@
 	. = ..()
 	AddComponent(/datum/component/spawner/hairy_spider)
 /datum/component/spawner/hairy_spider
-	mob_types = list(/mob/living/simple_animal/hostile/retaliate/rogue/spider/colony)
+	mob_types = list(/mob/living/simple_animal/hostile/retaliate/rogue/spider)
 	spawn_time = 0
 	spawn_delay = 0
 	max_mobs = 1
