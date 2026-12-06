@@ -15,7 +15,7 @@
 
 /datum/round_aspect/normal
 	name = "Nothing!"
-	description = "Normality above all."
+	description = ""
 	weight = 9
 
 /datum/round_aspect/strongbums // these arent bums. these are fraggers.
@@ -30,12 +30,12 @@
 
 /datum/round_aspect/somethinginthewater
 	name = "Something in the Water"
-	description = "You feel just a little bit dumber."
+	description = "The well water has tasted funny for weeks now."
 	weight = 1
 
 /datum/round_aspect/merchanthoarder
 	name = "Greedy Bastard"
-	description = "The merchant is just a little bit more greedy than usual."
+	description = "The merchant has been saving for a rainy day."
 	weight = 1
 
 /datum/round_aspect/favorsintherightplaces
@@ -50,7 +50,7 @@
 
 /datum/round_aspect/fulltreasury
 	name = "Full Treasury"
-	description = "The previous ruler was a great leader."
+	description = "The old ruler pinched every zenny. The coffers overflow."
 	weight = 1
 
 /datum/round_aspect/emptytreasury
@@ -58,9 +58,15 @@
 	description = "The previous ruler was a dick."
 	weight = 1
 
+
+/datum/round_aspect/volatilemarket
+	name = "Volatile Market"
+	description = "Prices swing like a drunkard's fist."
+	weight = 1
+
 /datum/round_aspect/faulty
 	name = "Faulty Machines"
-	description = "SCOMs may need some maintenance from time to time so they don't scramble their messages, maybe a good slap will do the trick."
+	description = "SCOMs may need some maintenance from time to time so they don't scramble their messages."
 	weight = 1
 
 /datum/round_aspect/drugparty
@@ -87,5 +93,5 @@
 
 /datum/round_aspect/crippledbeggars
 	name = "Crippled Beggars"
-	description = "Due to a previous Lord's decree all beggars got their legs broken, that was a long time ago, and they were training their arms. Better get a bow."
+	description = "Due to a previous Lord's decree all beggars got their legs broken, that was a long time ago, and they have been training their arms."
 	weight = 1
