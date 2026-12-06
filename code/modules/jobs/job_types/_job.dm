@@ -198,6 +198,8 @@
 	if(cmode_music)
 		H.cmode_music = cmode_music
 
+	SSfamilytree.AddLocal(H)
+
 /mob/living/carbon/human/proc/add_credit()
 	if(!mind || !client)
 		return

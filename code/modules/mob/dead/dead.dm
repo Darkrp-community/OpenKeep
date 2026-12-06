@@ -91,6 +91,13 @@ INITIALIZE_IMMEDIATE(/mob/dead)
 					if(!(player.client.ckey in GLOB.hiderole))
 						if(player.client.prefs.real_name)
 							var/thing = "[player.client.prefs.real_name]"
+							if(istype(job, /datum/job/roguetown/hand)) // No more random hands
+								if(ready == PLAYER_READY_TO_PLAY && client.prefs.job_preferences["King"] == JP_HIGH)
+									thing = "<a href='byond://?src=[REF(src)];sethand=[player.client.ckey]'>[player.client.prefs.real_name]</a>"
+								for(var/mob/dead/new_player/Lord in GLOB.player_list)
+									if(Lord.brohand == player.ckey && Lord.ready == PLAYER_READY_TO_PLAY && Lord.client.prefs.job_preferences["King"] == JP_HIGH)
+										thing = "*[thing]*"
+										break
 							PL += thing
 
 		var/list/PL2 = list()
@@ -106,7 +113,8 @@ INITIALIZE_IMMEDIATE(/mob/dead)
 			else
 				dat += "<B>[job.title]</B> ([readiedas])<br>"
 	var/datum/browser/popup = new(src, "lobby_window", "<div align='center'>LOBBY</div>", 330, 430)
-	popup.set_window_options("can_minimize=0;can_maximize=0;can_resize=1;")
+	popup.set_window_options("can_close=0;can_minimize=0;can_maximize=0;can_resize=1;")
+	popup.set_content(dat.Join())
 	if(!client)
 		return
 	if(winexists(src, "lobby_window"))
