@@ -23,45 +23,43 @@
 	result = list(/obj/item/storage/belt/rogue/pouch)
 
 /datum/crafting_recipe/roguetown/leather/gloves
-	name = "leather gloves {ip}"
+	name = "leather gloves (imperial)"
 	result = /obj/item/clothing/gloves/roguetown/leather
 
-
 /datum/crafting_recipe/roguetown/leather/bracers
-	name = "leather bracers {ip}"
+	name = "leather bracers (imperial)"
 	result = /obj/item/clothing/wrists/roguetown/bracers/leather
 	req_imperial = TRUE
 
-
 /datum/crafting_recipe/roguetown/leather/pants
-	name = "leather pants {ip}"
+	name = "leather pants (imperial)"
 	result = list(/obj/item/clothing/under/roguetown/trou/leather)
 	req_imperial = TRUE
 
 /datum/crafting_recipe/roguetown/leather/shoes
-	name = "leather shoes {ip}"
+	name = "leather shoes (imperial)"
 	result = /obj/item/clothing/shoes/roguetown/simpleshoes
 	req_imperial = TRUE
 
 /datum/crafting_recipe/roguetown/leather/boots
-	name = "leather boots {ip}"
+	name = "leather boots (imperial)"
 	result = /obj/item/clothing/shoes/roguetown/boots/leather
 	req_imperial = TRUE
 
 /datum/crafting_recipe/roguetown/leather/sandals
-	name = "sandals {ip}"
+	name = "sandals (imperial)"
 	result = /obj/item/clothing/shoes/roguetown/sandals
 	req_imperial = TRUE
 
 /datum/crafting_recipe/roguetown/leather/gladiator
-	name = "gladiator sandals {ip}"
+	name = "gladiator sandals (imperial)"
 	result = /obj/item/clothing/shoes/roguetown/gladiator
 	reqs = list(/obj/item/natural/hide = 2)
 	sellprice = 17
 	req_imperial = TRUE
 
 /datum/crafting_recipe/roguetown/leather/hood
-	name = "leather hood {ip}"
+	name = "leather hood (imperial)"
 	result = /obj/item/clothing/head/roguetown/roguehood/brown
 	reqs = list(/obj/item/natural/fur = 1)
 
@@ -135,7 +133,7 @@
 	craftdiff = 1
 
 /datum/crafting_recipe/roguetown/leather/heavygloves
-	name = "fur-lined gloves {ip}"
+	name = "fur-lined gloves (imperial)"
 	result = /obj/item/clothing/gloves/roguetown/angle
 	reqs = list(/obj/item/natural/hide = 1,
 				/obj/item/natural/fur = 1)
@@ -143,7 +141,7 @@
 	req_imperial = TRUE
 
 /datum/crafting_recipe/roguetown/leather/helmet
-	name = "leather helmet {ip}"
+	name = "leather helmet (imperial)"
 	result = /obj/item/clothing/head/roguetown/helmet/leather
 	reqs = list(/obj/item/natural/hide = 2)
 	craftdiff = 1
@@ -157,7 +155,7 @@
 	craftdiff = 1
 
 /datum/crafting_recipe/roguetown/leather/armor
-	name = "leather armor {ip}"
+	name = "leather armor (imperial)"
 	result = /obj/item/clothing/suit/roguetown/armor/leather
 	reqs = list(/obj/item/natural/hide = 2)
 	craftdiff = 1
@@ -186,7 +184,7 @@
 	craftdiff = 2
 
 /datum/crafting_recipe/roguetown/leather/hidearmor
-	name = "fur-lined armor {ip}"
+	name = "fur-lined armor (imperial)"
 	result = /obj/item/clothing/suit/roguetown/armor/leather/hide
 	reqs = list(/obj/item/natural/hide = 2,
 				/obj/item/natural/fur = 1)
@@ -200,14 +198,14 @@
 	craftdiff = 2
 
 /datum/crafting_recipe/roguetown/leather/leatherjacket
-	name = "leather jacket {ip}"
+	name = "leather jacket (imperial)"
 	result = list(/obj/item/clothing/suit/roguetown/armor/leather/jacket)
 	reqs = list(/obj/item/natural/hide = 1)
 	craftdiff = 1
 	req_imperial = TRUE
 
 /datum/crafting_recipe/roguetown/leather/brimmedhat
-	name = "brimmed hat x2 {ip}"
+	name = "brimmed hat (x2) (imperial)"
 	result = list(/obj/item/clothing/head/roguetown/brimmed)
 	reqs = list(/obj/item/natural/hide = 1)
 	craftdiff = 1
@@ -220,48 +218,46 @@
 	/obj/item/natural/head/volf = 1)
 	craftdiff = 2
 
-
-
 //////////////////////////////////////////
 // Fogislander Cultured Crafting Area,  //
 //////////////////////////////////////////
 
 
 /datum/crafting_recipe/roguetown/leather/abyssalgloves
-	name = "abyssal leather gloves (x2){fl}"
+	name = "abyssal leather gloves (x2) (fog)"
 	result = list(/obj/item/clothing/gloves/roguetown/leather/abyssal,
 	/obj/item/clothing/gloves/roguetown/leather/abyssal)
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/leather/khudagach
-	name = "archery bracers (x2){fl}"
+	name = "archery bracers (x2) (fog)"
 	result = list(/obj/item/clothing/wrists/roguetown/bracers/leather/khudagach,
 			/obj/item/clothing/wrists/roguetown/bracers/leather/khudagach)
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/leather/furtobi
-	name = "leather pants {fl}"
+	name = "leather pants (fog)"
 	result = list(/obj/item/clothing/under/roguetown/trou/leather/fur)
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/leather/jikatabi
-	name = "jikatabi (x2){fl}"
+	name = "jikatabi (x2) (fog)"
 	result = list(/obj/item/clothing/shoes/roguetown/boots/jikatabi,
 				/obj/item/clothing/shoes/roguetown/boots/jikatabi)
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/leather/cloudhead
-	name = "cloudhead shoes {fl}"
+	name = "cloudhead shoes (fog)"
 	result = /obj/item/clothing/shoes/roguetown/shortboots/cloudhead
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/leather/geta
-	name = "geta sandals {fl}"
+	name = "geta sandals (fog)"
 	result = /obj/item/clothing/shoes/roguetown/sandals/geta
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/leather/haori
-	name = "haori jacket {fl}"
+	name = "haori jacket (fog)"
 	result = list(/obj/item/clothing/suit/roguetown/armor/leather/jacket/haori)
 	reqs = list(/obj/item/natural/hide = 2)
 	req_islander = TRUE
@@ -269,7 +265,7 @@
 /*.............. recipes requiring skill 1 ..............*/
 
 /datum/crafting_recipe/roguetown/leather/falcon
-	name = "falconry heavy gloves {fl}"
+	name = "falconry heavy gloves (fog)"
 	result = /obj/item/clothing/gloves/roguetown/angle/falcon
 	reqs = list(/obj/item/natural/hide = 1,
 				/obj/item/natural/fur = 1)
@@ -277,28 +273,28 @@
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/leather/malgai
-	name = "malgai helmet {fl}"
+	name = "malgai helmet (fog)"
 	result = /obj/item/clothing/head/roguetown/helmet/leather/malgai
 	reqs = list(/obj/item/natural/hide = 2)
 	craftdiff = 1
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/leather/kaizokuhat
-	name = "heartfeltean hat {fl}"
+	name = "heartfeltean hat (fog)"
 	result = /obj/item/clothing/head/roguetown/helmet/leather/malgai/kaizoku
 	reqs = list(/obj/item/natural/hide = 2)
 	craftdiff = 1
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/leather/kaizokuhat/female
-	name = "female heartfeltean hat {fl}"
+	name = "female heartfeltean hat (fog)"
 	result = /obj/item/clothing/head/roguetown/helmet/leather/malgai/kaizoku/female
 	reqs = list(/obj/item/natural/hide = 2)
 	craftdiff = 1
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/leather/abyssalarmor
-	name = "leather lamellar armor {fl}"
+	name = "leather lamellar armor (fog)"
 	result = /obj/item/clothing/suit/roguetown/armor/leather/abyssal
 	reqs = list(/obj/item/natural/hide = 2)
 	craftdiff = 1
@@ -307,7 +303,7 @@
 /*.............. recipes requiring skill 2 ..............*/
 
 /datum/crafting_recipe/roguetown/leather/dustwalker
-	name = "light cavalry armor {fl}"
+	name = "light cavalry armor (fog)"
 	result = /obj/item/clothing/suit/roguetown/armor/leather/hide/dustwalker
 	reqs = list(/obj/item/natural/hide = 2,
 				/obj/item/natural/fur = 1)
@@ -315,7 +311,7 @@
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/leather/shozoku
-	name = "stealthy body armor {fl}"
+	name = "stealthy body armor (fog)"
 	result = /obj/item/clothing/suit/roguetown/armor/leather/hide/shozoku
 	reqs = list(/obj/item/natural/hide = 2,
 				/obj/item/natural/fur = 1)
@@ -323,14 +319,14 @@
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/leather/kaizoku
-	name = "heartfeltean vest {fl}"
+	name = "heartfeltean vest (fog)"
 	result = /obj/item/clothing/suit/roguetown/armor/leather/vest/kaizoku
 	reqs = list(/obj/item/natural/hide = 2)
 	craftdiff = 2
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/leather/arisan
-	name = "cavalry light headgear {fl}"
+	name = "cavalry light headgear (fog)"
 	reqs = list(/obj/item/natural/hide = 2,
 				/obj/item/natural/fur = 1)
 	craftdiff = 2

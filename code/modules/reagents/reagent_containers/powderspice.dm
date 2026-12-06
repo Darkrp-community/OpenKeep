@@ -316,7 +316,7 @@
 
 /obj/item/reagent_containers/powder/blastpowder
 	name = "blastpowder"
-	desc = "explosive powder known to be produced by the dwarves. It's used in many explosives."
+	desc = "An explosive powder known to be produced by the dwarves."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "blastpowder"
 	possible_transfer_amounts = list()

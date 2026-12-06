@@ -1968,7 +1968,7 @@
 /obj/item/reagent_containers/powder/salt,
 /obj/item/reagent_containers/powder/salt,
 /obj/item/reagent_containers/powder/salt,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/tile,
 /area/rogue/indoors/vampire_manor)
 "ob" = (
@@ -2005,7 +2005,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/outdoors/woods_safe)
 "pg" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/rogueweapon/tongs,
 /turf/open/floor/rogue/ruinedwood/turned/darker,
 /area/rogue/indoors/bandit_lair)
@@ -2448,7 +2448,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/bog/inhumen_camp)
 "up" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
@@ -2503,7 +2503,7 @@
 /turf/closed/wall/mineral/rogue/decostone,
 /area/rogue)
 "vh" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/paper,
 /obj/item/paper,
 /obj/item/paper,
@@ -2708,7 +2708,7 @@
 /turf/open/floor/rogue/ruinedwood/darker,
 /area/rogue/indoors/bandit_lair)
 "yv" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/clothing/mask/cigarette/rollie/nicotine,
 /obj/item/clothing/mask/cigarette/rollie/nicotine,
 /obj/item/clothing/mask/cigarette/rollie/nicotine,
@@ -2932,7 +2932,7 @@
 /turf/open/floor/rogue/wood,
 /area/rogue)
 "Ch" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/flashlight/flare/torch/metal,
 /obj/item/flashlight/flare/torch/metal,
 /obj/item/flashlight/flare/torch/metal,
@@ -3080,7 +3080,7 @@
 /turf/open/floor/rogue/ruinedwood/chevron,
 /area/rogue)
 "Fl" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/roguekey/bandit,
 /obj/item/roguekey/bandit,
 /obj/item/roguekey/bandit,
@@ -4616,7 +4616,7 @@
 /turf/open/water/swamp/deep,
 /area/rogue/outdoors/bog/inhumen_camp)
 "ZV" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/powder/spice,
 /turf/open/floor/rogue/ruinedwood/turned/darker,
 /area/rogue/indoors/bandit_lair)

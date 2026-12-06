@@ -569,13 +569,12 @@
 //................ Cultist Hood ............... //
 /obj/item/clothing/head/roguetown/helmet/skullcap/cult
 	name = "ominous hood"
-	desc = "It echoes with ominous laughter. Worn over a skullcap"
+	desc = "It echoes with ominous laughter. Worn over a skullcap."
 	icon_state = "warlockhood"
 	dynamic_hair_suffix = ""
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR
 
 	body_parts_covered = NECK|HAIR|EARS|HEAD
-
 
 //................ Horned Cap ............... //
 /obj/item/clothing/head/roguetown/helmet/horned
@@ -889,9 +888,6 @@
 	name = "frog helmet"
 	desc = "A thick, heavy helmet that severely obscures the wearer's vision. Still rather protective."
 	icon_state = "froghelm"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
-	worn_x_dimension = 64
-	worn_y_dimension = 64
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDEFACIALHAIR
 
 	armor = ARMOR_PLATE_GOOD

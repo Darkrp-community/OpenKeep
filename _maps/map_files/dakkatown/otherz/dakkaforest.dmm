@@ -604,7 +604,7 @@
 	},
 /area/rogue/indoors)
 "qV" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors)
 "qW" = (
@@ -985,7 +985,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors)
 "Ci" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors)
 "CV" = (
@@ -1593,14 +1593,14 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors)
 "Tk" = (
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
 /obj/structure/closet/crate/chest/wicker,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors)
@@ -1663,12 +1663,12 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield)
 "UT" = (
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/oat,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/oat,
 /obj/item/seeds/garlic,
-/obj/item/neuFarm/seed/onion,
-/obj/item/neuFarm/seed/cabbage,
-/obj/item/neuFarm/seed/apple,
+/obj/item/farming/seed/onion,
+/obj/item/farming/seed/cabbage,
+/obj/item/farming/seed/apple,
 /obj/structure/closet/crate/chest/wicker,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors)
@@ -1696,7 +1696,7 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors)
 "Vw" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/roguekey/butcher,
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors)

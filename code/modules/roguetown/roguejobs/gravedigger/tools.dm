@@ -1,15 +1,15 @@
+// Shovels.
+	// To dig holes of varying sizes and purposes.
 /obj/item/rogueweapon/shovel
+	name = "shovel"
+	desc = "Bring out your dead!"
 	force = 5
 	force_wielded = 12
 	possible_item_intents = list(/datum/intent/mace/strike/shovel)
 	gripped_intents = list(/datum/intent/shovelscoop, /datum/intent/mace/strike/shovel, /datum/intent/axe/chop)
-	name = "shovel"
-	desc = ""
 	icon_state = "shovel"
-//icon = 'modular/Neu_Farming/icons/farmtools.dmi'
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	sharpness = IS_BLUNT
-	dropshrink = 0.9
 	wdefense = 1
 //	pixel_y = -16
 //	pixel_x = -16
@@ -199,13 +199,11 @@
 			if("onbelt")
 				return list("shrink" = 0.4,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = -2,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
-
-
 /obj/item/rogueweapon/shovel/small
-	force = 2
-	possible_item_intents = list(/datum/intent/shovelscoop, /datum/intent/mace/strike/shovel)
 	name = "spade"
 	icon_state = "spade"
+	force = 2
+	possible_item_intents = list(/datum/intent/shovelscoop, /datum/intent/mace/strike/shovel)
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	bigboy = FALSE
 	sharpness = IS_BLUNT
@@ -237,7 +235,8 @@
 			if("onbelt")
 				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
-
+// Sheets.
+	// To gift the dead some form of closure.
 /obj/item/burial_shroud
 	name = "winding sheet"
 	desc = "A sheet used to carry dead bodies and shield them from the elements."
@@ -263,7 +262,6 @@
 	moveToNullspace()
 	user.update_a_intents()
 
-
 /obj/structure/closet/burial_shroud
 	name = "winding sheet"
 	desc = ""
@@ -283,8 +281,6 @@
 	horizontal = TRUE
 	var/foldedbag_path = /obj/item/burial_shroud
 	var/obj/item/bodybag/foldedbag_instance = null
-
-
 
 /obj/structure/closet/burial_shroud/Destroy()
 	// If we have a stored bag, and it's in nullspace (not in someone's hand), delete it.
@@ -350,7 +346,6 @@
 		playsound(src, 'sound/blank.ogg', 15, TRUE, -3)
 		return (OXYLOSS)
 	..()
-
 
 /obj/structure/closet/body_bag
 	name = "body bag"

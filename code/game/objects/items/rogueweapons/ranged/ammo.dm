@@ -6,11 +6,8 @@
 #define BOLT_PENETRATION	50
 #define BULLET_PENETRATION	100
 
-/*------\
-| Bolts |
-\------*/
-
-//................ Crossbow Bolt ............... //
+// Bolts.
+	// For crossbows.
 /obj/item/ammo_casing/caseless/rogue/bolt
 	name = "bolt"
 	desc = "A small and sturdy bolt, with simple plume and metal tip, alongside a groove to load onto a crossbow."
@@ -40,7 +37,6 @@
 	speed = 0.3
 	accuracy = 85 //Crossbows have higher accuracy
 
-//................ Poison Bolt ............... //
 /obj/item/ammo_casing/caseless/rogue/bolt/poison
 	name = "poison bolt"
 	desc = "A bolt dipped with a weak poison."
@@ -77,7 +73,6 @@
 	reagents.handle_reactions()
 	return BULLET_ACT_HIT
 
-//................ Poison Bolt (weak) ............... //
 /obj/projectile/bullet/reusable/bolt/poison/weak
 	desc = "A bolt dipped with a weak poison."
 
@@ -85,7 +80,6 @@
 	. = ..()
 	reagents.add_reagent(/datum/reagent/berrypoison, 2)
 
-//................ Poison Bolt (potent) ............... //
 /obj/item/ammo_casing/caseless/rogue/bolt/poison/potent
 	desc = "A bolt dipped with a potent poison."
 	projectile_type = /obj/projectile/bullet/reusable/bolt/poison/potent
@@ -97,7 +91,6 @@
 	. = ..()
 	reagents.add_reagent(/datum/reagent/strongpoison, 2)
 
-//................ Pyro Bolt ............... //
 /obj/item/ammo_casing/caseless/rogue/bolt/pyro
 	name = "pyroclastic bolt"
 	desc = "A bolt smeared with a flammable tincture."
@@ -136,13 +129,8 @@
 		T = get_turf(target)
 	explosion(T, -1, exp_heavy, exp_light, exp_flash, 0, flame_range = exp_fire, soundin = explode_sound)
 
-
-
-/*-------\
-| Arrows |
-\-------*/
-
-//................ Arrow ............... //
+// Arrows.
+	// For bows.
 /obj/item/ammo_casing/caseless/rogue/arrow
 	name = "arrow"
 	desc = "A fletched projectile, with simple plumes and metal tip."
@@ -171,7 +159,6 @@
 	flag = "pierce"
 	speed = 0.4
 
-//................ Stone Arrow ............... //
 /obj/item/ammo_casing/caseless/rogue/arrow/stone
 	name = "stone arrow"
 	icon_state = "stonearrow"
@@ -184,8 +171,6 @@
 	armor_penetration = 0
 	damage = ARROW_DAMAGE-2
 
-
-//................ Poison Arrow ............... //
 /obj/item/ammo_casing/caseless/rogue/arrow/poison
 	name = "poison arrow"
 	desc = "An arrow with it's tip drenched in a weak poison."
@@ -223,7 +208,6 @@
 	reagents.handle_reactions()
 	return BULLET_ACT_HIT
 
-//................ Poison Arrow (weak) ............... //
 /obj/projectile/bullet/reusable/arrow/poison/weak
 	desc = "An arrow with its tip drenched in a weak poison."
 
@@ -231,7 +215,6 @@
 	. = ..()
 	reagents.add_reagent(/datum/reagent/berrypoison, 2)
 
-//................ Poison Arrow (potent) ............... //
 /obj/item/ammo_casing/caseless/rogue/arrow/poison/potent
 	desc = "An arrow with it's tip drenched in a potent poison."
 	projectile_type = /obj/projectile/bullet/reusable/arrow/poison/potent
@@ -243,7 +226,6 @@
 	. = ..()
 	reagents.add_reagent(/datum/reagent/strongpoison, 2)
 
-//................ Pyro Arrow ............... //
 /obj/item/ammo_casing/caseless/rogue/arrow/pyro
 	name = "pyroclastic arrow"
 	desc = "An arrow with its tip drenched in a flammable tincture."
@@ -284,20 +266,27 @@
 		T = get_turf(target)
 	explosion(T, -1, exp_heavy, exp_light, exp_flash, 0, flame_range = exp_fire, soundin = explode_sound)
 
+// Bullets.
+	// For the Puffer.
+/obj/item/ammo_casing/caseless/rogue/bullet
+	name = "lead missile"
+	desc = "A dense sphere of destruction, lame without alchemic might."
+	projectile_type = /obj/projectile/bullet/reusable/bullet
+	caliber = "longshot"
+	icon = 'icons/roguetown/weapons/ammo.dmi'
+	icon_state = "longshot"
+	dropshrink = 0.5
+	possible_item_intents = list(/datum/intent/use)
+	max_integrity = 0
+	force = 20
 
-
-/*--------\
-| Bullets |
-\--------*/
-
-//................ Lead Ball ............... //
 /obj/projectile/bullet/reusable/bullet
-	name = "lead ball"
-	desc = "A round lead shot, simple and spherical."
+	name = "lead missile"
+	desc = "Oh, shit!"
 	damage = BULLET_DAMAGE
 	damage_type = BRUTE
 	icon = 'icons/roguetown/weapons/ammo.dmi'
-	icon_state = "musketball_proj"
+	icon_state = "longshot_proj"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bullet
 	range = 15
 	jitter = 5
@@ -311,45 +300,26 @@
 	speed = 0.3
 	accuracy = 50 //Lower accuracy than an arrow.
 
-/obj/projectile/bullet/fragment
-	name = "smaller lead ball"
-	desc = "Haha. You're not able to see this!"
-	damage = 25
-	damage_type = BRUTE
-	woundclass = BCLASS_SHOT
-	range = 30
-	jitter = 5
-	eyeblur = 3
-	stun = 1
+/obj/item/ammo_casing/caseless/rogue/bullet/explosive
+	name = "explosive lead missile"
+	desc = "Rotund with blastpowder, this circular casket can turn men into mulch."
 	icon = 'icons/roguetown/weapons/ammo.dmi'
-	icon_state = "musketball_proj"
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/cball/grapeshot
-	impact_effect_type = /obj/effect/temp_visual/impact_effect
-	flag = "pierce"
-	armor_penetration = BULLET_PENETRATION
-	speed = 0.5
-
-/obj/item/ammo_casing/caseless/rogue/bullet
-	name = "lead ball"
-	desc = "A round lead shot, simple and spherical."
-	projectile_type = /obj/projectile/bullet/reusable/bullet
-	caliber = "musketball"
-	icon = 'icons/roguetown/weapons/ammo.dmi'
-	icon_state = "musketball"
-	dropshrink = 0.5
+	projectile_type = /obj/projectile/bullet/reusable/explosive
+	icon_state = "supershot"
 	possible_item_intents = list(/datum/intent/use)
-	max_integrity = 0
+	max_integrity = 1
+	randomspread = 0
+	variance = 0
 	force = 20
 
-//................ Cannon Ball ............... //
-/obj/projectile/bullet/reusable/cannonball
-	name = "large lead ball"
-	desc = "A round lead ball. Complex and still spherical."
+/obj/projectile/bullet/reusable/explosive
+	name = "explosive lead missile"
+	desc = "Oh, SHIT!"
 	damage = 300
 	damage_type = BRUTE
 	icon = 'icons/roguetown/weapons/ammo.dmi'
-	icon_state = "musketball_proj" // No one sees it anyway. I think.
-	ammo_type = /obj/item/ammo_casing/caseless/rogue/cball
+	icon_state = "supershot_proj"
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/bullet/explosive
 	range = 999
 	jitter = 5
 	stun = 1
@@ -364,7 +334,7 @@
 	armor_penetration = BULLET_PENETRATION
 	speed = 0.8
 
-/obj/projectile/bullet/reusable/cannonball/on_hit(atom/target,blocked = FALSE)
+/obj/projectile/bullet/reusable/explosive/on_hit(atom/target,blocked = FALSE)
 	if(iscarbon(target))
 		var/mob/living/carbon/M = target
 		M.visible_message("<span class='danger'>[M] explodes into a shower of gibs!</span>")
@@ -372,34 +342,32 @@
 	explosion(get_turf(target), heavy_impact_range = 2, light_impact_range = 4, flame_range = 0, smoke = TRUE, soundin = pick('sound/misc/explode/bottlebomb (1).ogg','sound/misc/explode/bottlebomb (2).ogg'))
 	..(target, blocked)
 
-//................ Grapeshot ............... //
-/obj/item/ammo_casing/caseless/rogue/cball
-	name = "large lead ball"
-	desc = "A round lead ball. Complex and still spherical."
-	icon = 'icons/roguetown/weapons/ammo.dmi'
-	projectile_type = /obj/projectile/bullet/reusable/cannonball
-	dropshrink = 0.5
-	icon_state = "cball"
-	caliber = "cannoball"
-	possible_item_intents = list(/datum/intent/use)
-	max_integrity = 1
-	randomspread = 0
-	variance = 0
-	force = 20
-
-/obj/item/ammo_casing/caseless/rogue/cball/grapeshot
+/obj/item/ammo_casing/caseless/rogue/bullet/grapeshot
 	name = "berryshot"
-	desc = "A large pouch of smaller lead balls. Not as complex and not as spherical."
-	icon_state = "grapeshot" // NEEDS SPRITE
-	dropshrink = 0.5
+	desc = "A handful of leaden berries, plucked off the vine and yearning for a little spice."
+	icon_state = "berryshot"
 	projectile_type = /obj/projectile/bullet/fragment
 
+/obj/projectile/bullet/fragment
+	name = "smaller lead missile"
+	desc = "Hit the deck!"
+	damage = 25
+	damage_type = BRUTE
+	woundclass = BCLASS_SHOT
+	range = 30
+	jitter = 5
+	eyeblur = 3
+	stun = 1
+	icon = 'icons/roguetown/weapons/ammo.dmi'
+	icon_state = "berryshot_proj"
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/bullet/grapeshot
+	impact_effect_type = /obj/effect/temp_visual/impact_effect
+	flag = "pierce"
+	armor_penetration = BULLET_PENETRATION
+	speed = 0.5
 
-
-/*------\
-| Darts |
-\------*/
-
+// Darts.
+	// For blowguns.
 /obj/item/ammo_casing/caseless/rogue/dart
 	name = "dart"
 	desc = "A thorn fasioned into a primitive dart."
@@ -428,7 +396,6 @@
 	speed = 0.3
 	accuracy = 50
 
-//................ Poison Dart ............... //
 /obj/item/ammo_casing/caseless/rogue/dart/poison
 	name = "poison dart"
 	desc = "A dart with it's tip drenched in a weak poison."
@@ -438,6 +405,7 @@
 /obj/projectile/bullet/reusable/dart/poison
 	name = "poison dart"
 	desc = "A dart with its tip drenched in a powerful poison."
+	icon_state = "dartpoison_proj"
 	var/piercing = FALSE
 
 /obj/projectile/bullet/reusable/dart/poison/Initialize()
