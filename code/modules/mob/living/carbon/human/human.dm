@@ -145,7 +145,7 @@
 		SSfamilytree.ancestors.Cut()
 		for(var/datum/heritage/house in list(family_datum, household_datum))
 			house.family -= src
-		for(var/image/I in list(family_icon, adopted_icon, spouse_indicator))
+		for(var/image/I in FamilyImages())
 			I.loc = null
 		if(spouse_mob?.spouse_mob == src)
 			spouse_mob.spouse_mob = null

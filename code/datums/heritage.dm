@@ -67,11 +67,6 @@ same heritage datum.
 		heads += WEAKREF(person)
 	//Everyone's ancestors are worked out from here
 	SSfamilytree.ancestors.Cut()
-	if(!person.family_icon)
-		person.family_icon = image('icons/relations.dmi', person, status == FAMILY_ADOPTED ? "adopted" : "related")
-		if(status == FAMILY_PROGENY)
-			person.adopted_icon = image('icons/relations.dmi', person, "adopted")
-		person.UpdateFamilyIcons()
 	//Pairs the Lord+Consort, the only heads who join unmarried after another head. Same-sex royals share one role and stay unmarried.
 	if(head && !person.spouse_mob && heads.len == 2)
 		var/datum/weakref/first_ref = heads[1]
@@ -83,7 +78,7 @@ same heritage datum.
 		person.ShowFamilyUI()
 		for(var/mob/living/carbon/human/H in person.ReturnRelatives())
 			if(H.client && H.family_UI)
-				H.client.images += (findtext(person.ReturnRelation(H), "adopted") && person.adopted_icon) || person.family_icon
+				H.client.images += person.RelationIcon(person.ReturnRelation(H))
 
 // Returns relation based on looker > Lookee's family and household datums by degrees
 
@@ -149,9 +144,9 @@ same heritage datum.
 	var/list/words = relation_words[best]
 	if((best == 2 || best == 6 || best == 11) && !Ancestors()[2][looker])
 		words = list("adopted [words[1]]", "adopted [words[2]]", "adopted [words[3]]")
-		//Placeholder: bastards
-		//if(best == 2 && family_datum.family[src] == FAMILY_ADOPTED && family_datum == SSfamilytree.ruling_family && looker.dna.species.type == dna.species.type)
-		//	words = list("bastard", "bastard", "bastard")
+		//A royal child who is blood to neither royal parent, but shares this parent's species, is this parent's child from outside the marriage.
+		if(best == 2 && family_datum == SSfamilytree.ruling_family && family_datum.family[src] == FAMILY_ADOPTED && looker.dna.species.type == dna.species.type)
+			words = list("bastard", "bastard", "bastard")
 	return span_nicegreen("<B>It's my [words[gender == MALE ? 1 : (gender == FEMALE ? 2 : 3)]].</B>")
 
 /*
@@ -392,10 +387,35 @@ just complicated it too much. -IP
 			spouse_mob.UpdateFamilyIcons()
 		client.images += spouse_mob.spouse_indicator
 	//Relatives can be in any house. The spouse is not among them, they have the marker above.
-	//A child this person can only adopt shows as adopted to them, as examine says.
+	//Each relative shows the icon for what examine calls them to this person, see RelationIcon.
 	var/list/relatives = ReturnRelatives()
 	for(var/mob/living/carbon/human/H in relatives)
-		client.images += (findtext(relatives[H], "adopted") && H.adopted_icon) || H.family_icon
+		client.images += H.RelationIcon(relatives[H])
+
+/*
+* The family icon this person shows to someone who sees them as relation, the text from ReturnRelation, so the icon matches examine.
+* Bastards and adopted children have their own icons, and in-laws and kin share the in-law icon. Anyone else is related, unless they joined their house as an adopted child.
+* Each icon is made once and shared by everyone who sees it.
+*/
+/mob/living/carbon/human/proc/RelationIcon(relation)
+	var/state = (family_datum && family_datum.family[src] == FAMILY_ADOPTED) ? "adopted" : "related"
+	if(findtext(relation, "bastard"))
+		state = "bastard"
+	else if(findtext(relation, "adopted"))
+		state = "adopted"
+	else if(findtext(relation, " in law") || findtext(relation, "my kin."))
+		state = "inlaw"
+	LAZYINITLIST(relation_icons)
+	if(!relation_icons[state])
+		relation_icons[state] = image('icons/relations.dmi', src, state)
+		UpdateFamilyIcons()
+	return relation_icons[state]
+
+//Every family image on this person: their relation icons and their spouse marker.
+/mob/living/carbon/human/proc/FamilyImages()
+	. = list(spouse_indicator)
+	for(var/state in relation_icons)
+		. += relation_icons[state]
 
 //Tells someone which house they belong to by blood, once they are placed.
 /mob/living/carbon/human/proc/TellFamily()
@@ -409,7 +429,7 @@ their family icons or spouse marker, as examine hides their relations.
 */
 /mob/living/carbon/human/proc/UpdateFamilyIcons()
 	var/new_alpha = (name == "Unknown" || name == "Unknown Man" || name == "Unknown Woman") ? 0 : 255
-	for(var/image/I in list(family_icon, adopted_icon, spouse_indicator))
+	for(var/image/I in FamilyImages())
 		I.alpha = new_alpha
 
 //Login wipes client.images, so redraw the family UI afterwards.

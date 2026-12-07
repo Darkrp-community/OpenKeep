@@ -135,10 +135,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 
 	if(check_whisper(original_message, forced) || !can_speak_basic(original_message, ignore_spam, forced))
 		return
-/* Not the best idea, commenting out subtler
-	if(check_subtler(original_message, forced) || !can_speak_basic(original_message, ignore_spam, forced))
-		return
-*/
+
 	if(in_critical)
 		if(!(crit_allowed_modes[message_mode]))
 			return
@@ -263,7 +260,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 			deaf_message = "<span class='name'>[speaker]</span> [speaker.verb_say] something but you cannot hear [speaker.p_them()]."
 			deaf_type = 1
 	else
-		deaf_message = "<span class='notice'>I can't hear yourself!</span>"
+		deaf_message = "<span class='notice'>I can't hear myself!</span>"
 		deaf_type = 2 // Since you should be able to hear myself without looking
 
 	// Create map text prior to modifying message for goonchat
@@ -280,9 +277,9 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	var/Zs_too = FALSE
 	var/Zs_all = FALSE
 	var/Zs_yell = FALSE
-	var/listener_has_ceiling	= TRUE
 	var/speaker_has_ceiling		= TRUE
 
+	// Every z-level comparison in here goes through turfs: x/y/z read 0 for anything inside a container (closets, coffins, being carried).
 	var/turf/speaker_turf = get_turf(src)
 	var/turf/speaker_ceiling = get_step_multiz(speaker_turf, UP)
 	if(speaker_ceiling)
@@ -290,7 +287,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 			speaker_has_ceiling = FALSE
 	if(eavesdropping_modes[message_mode])
 		eavesdrop_range = EAVESDROP_EXTRA_RANGE
-	if(message_mode != MODE_WHISPER)
+	else	// Whispers, crit whispers included, stay on our own z-level
 		Zs_too = TRUE
 		if(say_test(message) == "2")	//CIT CHANGE - ditto
 			message_range += 5
@@ -321,7 +318,8 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 					continue
 				if(!(M.client.prefs.chat_toggles & CHAT_GHOSTEARS)) //they're talking normally and we have hearing at any range off
 					continue
-		if(!is_in_zweb(src.z,M.z) && !(M.client.prefs.chat_toggles & CHAT_GHOSTEARS))
+		var/turf/M_turf = get_turf(M)
+		if(!is_in_zweb(speaker_turf?.z, M_turf?.z) && !(M.client.prefs.chat_toggles & CHAT_GHOSTEARS))
 			continue
 		listening |= M
 		the_dead[M] = TRUE
@@ -336,40 +334,41 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	for(var/_AM in listening)
 		var/atom/movable/AM = _AM
 		var/turf/listener_turf = get_turf(AM)
-		var/turf/listener_ceiling = get_step_multiz(listener_turf, UP)
-		if(listener_ceiling)
-			listener_has_ceiling = TRUE
-			if(istransparentturf(listener_ceiling))
-				listener_has_ceiling = FALSE
-		if((!Zs_too && !isobserver(AM)) || message_mode == MODE_WHISPER)
-			if(AM.z != src.z)
+		// Listeners on another z-level have to pass the rules below. They don't apply to us (we always hear ourselves),
+		// or to ghosts: the player_list loop above already decided which ghosts get to hear us.
+		if(AM != src && !isobserver(AM) && listener_turf?.z != speaker_turf?.z)
+			if(!Zs_too || !listener_turf || !speaker_turf)	// Whispers stay on our own z-level
 				continue
-		if(Zs_too && AM.z != src.z && !Zs_all)
-			if(!Zs_yell)
-				if(listener_turf.z < speaker_turf.z && listener_has_ceiling)	//Listener is below the speaker and has a ceiling above them
-					continue
-				if(listener_turf.z > speaker_turf.z && speaker_has_ceiling)		//Listener is above the speaker and the speaker has a ceiling above
-					continue
-				if(listener_has_ceiling && speaker_has_ceiling)	//Both have a ceiling, on different z-levels -- no hearing at all
-					continue
-			else
-				if(abs((listener_turf.z - speaker_turf.z)) >= 2)	//We're yelling with only one "!", and the listener is 2 or more z levels above or below us.
-					continue
-			var/listener_obstructed = TRUE
-			var/speaker_obstructed = TRUE
-			if(src != AM && !Zs_yell)	//We always hear ourselves. Zs_yell will allow a "!" shout to bypass walls one z level up or below.)	//We always hear ourselves.
-				if(!speaker_has_ceiling && isliving(AM))
-					var/mob/living/M = AM
-					for(var/mob/living/MH in viewers(world.view, speaker_ceiling))
-						if(M == MH && MH.z == speaker_ceiling?.z)
-							speaker_obstructed = FALSE
+			if(!Zs_all)	// A "!!" shout reaches every connected z-level in range, through floors and walls
+				if(!Zs_yell)	// Normal speech only carries one z-level, through an opening
+					var/listener_has_ceiling = TRUE	// Stays TRUE on the top z-level, where there's no turf above the listener
+					var/turf/listener_ceiling = get_step_multiz(listener_turf, UP)
+					if(listener_ceiling && istransparentturf(listener_ceiling))
+						listener_has_ceiling = FALSE
+					if(listener_turf.z < speaker_turf.z && listener_has_ceiling)	//Listener is below the speaker and has a ceiling above them
+						continue
+					if(listener_turf.z > speaker_turf.z && speaker_has_ceiling)		//Listener is above the speaker and the speaker has a ceiling above
+						continue
+					if(listener_has_ceiling && speaker_has_ceiling)	//Both have a ceiling, on different z-levels -- no hearing at all
+						continue
+					// Whoever is above also has to be able to see the opening over whoever is below
+					var/listener_obstructed = TRUE
+					var/speaker_obstructed = TRUE
+					if(!speaker_has_ceiling && isliving(AM))
+						var/mob/living/M = AM
+						for(var/mob/living/MH in viewers(world.view, speaker_ceiling))
+							if(M == MH && MH.z == speaker_ceiling?.z)
+								speaker_obstructed = FALSE
 
-				if(!listener_has_ceiling)
-					for(var/mob/living/ML in viewers(world.view, listener_ceiling))
-						if(ML == src && ML.z == listener_ceiling?.z)
-							listener_obstructed = FALSE
-				if(listener_obstructed && speaker_obstructed)
-					continue
+					if(!listener_has_ceiling)
+						for(var/mob/living/ML in viewers(world.view, listener_ceiling))
+							if(ML == src && ML.z == listener_ceiling?.z)
+								listener_obstructed = FALSE
+					if(listener_obstructed && speaker_obstructed)
+						continue
+				else	// A "!" yell goes through floors and walls, but only one z-level up or down
+					if(abs((listener_turf.z - speaker_turf.z)) >= 2)	//We're yelling with only one "!", and the listener is 2 or more z levels above or below us.
+						continue
 		if(eavesdrop_range && get_dist(source, AM) > message_range && !(the_dead[AM]))
 			AM.Hear(eavesrendered, src, message_language, eavesdropping, , spans, message_mode, original_message)
 		else
@@ -477,15 +476,15 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 
 /mob/living/say_mod(input, message_mode)
 	if(message_mode == MODE_WHISPER)
-		. = verb_whisper
+		. = "whispers"
 	else if(message_mode == MODE_WHISPER_CRIT)
-		. = "[verb_whisper] in [p_their()] last breath"
+		. = "whispers in [p_their()] last breath"
 	else if(stuttering)
 		. = "stammers"
 	else if(derpspeech)
 		. = "gibbers"
 	else if(message_mode == MODE_SING)
-		. = verb_sing
+		. = "sings"
 	else
 		. = ..()
 
