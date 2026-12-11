@@ -29,7 +29,7 @@
 	client_colours |= CC
 	sortTim(client_colours, GLOBAL_PROC_REF(cmp_clientcolour_priority))
 	update_client_colour()
-
+	return CC
 
 /*
 	Removes an instance of colour_type from the mob's client_colours list
@@ -47,6 +47,19 @@
 			break
 	update_client_colour()
 
+/*
+	Checks whether the mob already has an instance of colour_type in its client_colours list
+	colour_type - a typepath (subtyped from /datum/client_colour)
+	Returns TRUE if present, FALSE otherwise
+*/
+/mob/proc/has_client_colour(colour_type)
+	if(!ispath(colour_type, /datum/client_colour))
+		return FALSE
+	for(var/cc in client_colours)
+		var/datum/client_colour/CC = cc
+		if(CC.type == colour_type)
+			return TRUE
+	return FALSE
 
 /*
 	Resets the mob's client.color to null, and then sets it to the highest priority
@@ -121,3 +134,7 @@
 
 /datum/client_colour/monochrome/blind
 	priority = 1
+
+/datum/client_colour/stress_fade
+	colour = list(1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1, 0,0,0,0)
+	priority = 0
