@@ -25,7 +25,7 @@
 	tutorial = "Be you an instrument of sadism for the King or the guarantor of his merciful hospitality, your duties are a service paid for most handsomely. Perhaps you were promoted from the garrison down to these cells to get your brutality off the town streets where cracked skulls caused outcries, or maybe your soft-hearted lord wanted to be sure his justice was done without malice. In either case, your little world is the lowest office in the Realm; from it your guests see only hell." // changed to reduce dictation of character. Nikov.
 
 	outfit = /datum/outfit/job/roguetown/dungeoneer
-	give_bank_account = 50	// Bought loyalty was previously the same as any guardsman, now in line with village elder, etc. N.
+	give_bank_account = 40	// Bought loyalty was previously the same as any guardsman, now in line with village elder, etc. N.
 	min_pq = 0
 
 	cmode_music = 'sound/music/combat_weird.ogg'

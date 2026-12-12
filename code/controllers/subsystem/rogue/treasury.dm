@@ -36,6 +36,8 @@ SUBSYSTEM_DEF(treasury)
 	var/tax_value = 0.11
 	var/queens_tax = 0.15
 	var/treasury_value = 0
+	var/embargoed = FALSE
+	var/last_embargo = 0
 	var/list/bank_accounts = list()
 	var/list/stockpile_datums = list()
 	var/next_treasury_check = 0
@@ -70,8 +72,12 @@ SUBSYSTEM_DEF(treasury)
 		next_treasury_check = world.time + rand(5 MINUTES, 8 MINUTES)
 		if(SSticker.current_state == GAME_STATE_PLAYING)
 			//Stock price updated based on demand variable.
+			//Volatile Market. random shocks instead of settling back toward normal.
+			var/volatile = aspect_chosen(/datum/round_aspect/volatilemarket)
 			for(var/datum/roguestock/X in stockpile_datums)
-				if(!X.stable_price && !X.transport_item)
+				if(volatile)
+					X.market_shock()
+				else if(!X.stable_price && !X.transport_item)
 					if(X.demand < initial(X.demand))
 						X.demand += rand(5,15)
 					if(X.demand > initial(X.demand))
@@ -91,10 +97,14 @@ SUBSYSTEM_DEF(treasury)
 		*/
 		amt_to_generate = amt_to_generate - (amt_to_generate * queens_tax)
 		amt_to_generate = round(amt_to_generate)
-		give_money_treasury(amt_to_generate, "wealth horde")
+		if(!embargoed)
+			give_money_treasury(amt_to_generate, "wealth horde")
 		for(var/mob/living/carbon/human/X in GLOB.human_list)
 			if(X.job == "King" || X.job == "Queen")
-				send_ooc_note("Income from wealth horde: +[amt_to_generate]", name = X.real_name)
+				if(embargoed)
+					send_ooc_note("EMBARGO! Income from wealth horde: +0", name = X.real_name)
+				else
+					send_ooc_note("Income from wealth horde: +[amt_to_generate]", name = X.real_name)
 				return
 
 /*
@@ -129,14 +139,16 @@ SUBSYSTEM_DEF(treasury)
 * These procs are all called directly from
 * things outside of the system.
 */
-/datum/controller/subsystem/treasury/proc/create_bank_account(name, initial_deposit)
+/datum/controller/subsystem/treasury/proc/create_bank_account(name, join_deposit)
 	if(!name)
 		return
 	if(name in bank_accounts)
 		return
 	bank_accounts += name
-	if(initial_deposit)
-		bank_accounts[name] = initial_deposit
+	if(join_deposit)
+		bank_accounts[name] = join_deposit // player starting money is added to treasury value to not overdraw on players joining
+		treasury_value += join_deposit
+		log_to_steward("+[join_deposit] deposited by [name] (arrival)")
 	else
 		bank_accounts[name] = 0
 	return TRUE
@@ -151,28 +163,20 @@ SUBSYSTEM_DEF(treasury)
 	else
 		log_to_steward("+[amt] to treasury")
 
-//pays to account from treasury (payroll)
+/*
+WIP credit based banking. Bank run financial crash gaming.
+*/
+
+//credits an account with a claim on the treasury (payroll, bounties). Negative amt = fine.
 /datum/controller/subsystem/treasury/proc/give_money_account(amt, name, source)
 	if(!amt)
 		return
 	if(!name)
 		return
 	var/found_account
-	if (amt > treasury_value)  // Check if the amount exceeds the treasury balance
-		send_ooc_note("<b>The Bank:</b> Error: Insufficient funds in the treasury to complete the transaction.", name = name)
-		return FALSE  // Return early if the treasury balance is insufficient
 	for(var/X in bank_accounts)
 		if(X == name)
-			if(amt > 0)
-				bank_accounts[X] += amt  // Deposit the money into the player's account
-				treasury_value -= amt   // Deduct the given amount from the treasury
-			else
-				// Check if the amount to be fined exceeds the player's account balance
-				if(abs(amt) > bank_accounts[X])
-					send_ooc_note("<b>The Bank:</b> Error: Insufficient funds in the player's account to complete the fine.", name = name)
-					return FALSE  // Return early if the player has insufficient funds
-				bank_accounts[X] -= abs(amt)  // Deduct the fine amount from the player's account
-				treasury_value += abs(amt)  // Add the fined amount to the treasury
+			bank_accounts[X] += amt //fines may push an account into debt
 			found_account = TRUE
 			break
 	if(!found_account)
@@ -201,6 +205,7 @@ SUBSYSTEM_DEF(treasury)
 /datum/controller/subsystem/treasury/proc/generate_money_account(amt, name, source)
 	if(!amt)
 		return
+	treasury_value += amt //the coin physically enters the vault
 	var/found_account
 	for(var/X in bank_accounts)
 		if(X == name)
@@ -220,10 +225,13 @@ SUBSYSTEM_DEF(treasury)
 /datum/controller/subsystem/treasury/proc/withdraw_money_account(amt, name)
 	if(!amt)
 		return
+	if(treasury_value - amt < 0) //the vault doesn't hold enough coin to honor the claim
+		send_ooc_note("<b>The Bank:</b> Error: The treasury lacks the coin to honor your withdrawal.", name = name)
+		return
 	var/found_account
 	for(var/X in bank_accounts)
 		if(X == name)
-			if(bank_accounts[X] < amt)  // Check if the withdrawal amount exceeds the player's account balance
+			if(bank_accounts[X] < amt)
 				send_ooc_note("<b>The Bank:</b> Error: Insufficient funds in the player's account to complete the withdrawal.", name = name)
 				return  // Return without processing the transaction
 			bank_accounts[X] -= amt
@@ -231,6 +239,7 @@ SUBSYSTEM_DEF(treasury)
 			break
 	if(!found_account)
 		return
+	treasury_value -= amt //the coin physically leaves the vault
 	log_to_steward("-[amt] withdrawn by [name]")
 	return TRUE
 

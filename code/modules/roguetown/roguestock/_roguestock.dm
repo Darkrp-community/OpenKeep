@@ -20,7 +20,7 @@
 /datum/roguestock/New()
 	..()
 	if(!stable_price)
-		demand = rand(60,140)
+		demand = rand(40,160)
 	return
 
 /datum/roguestock/proc/get_payout_price(obj/item/I) //treasures modify this based on the price of the treasure
@@ -48,26 +48,42 @@
 /datum/roguestock/proc/lower_demand()
 	if(stable_price)
 		return
+	if(aspect_chosen(/datum/round_aspect/volatilemarket))
+		demand = max(demand - rand(3, 12), 10)
+		return
 	demand = max(demand-3,10)
 
 /datum/roguestock/proc/raise_demand()
 	if(stable_price)
 		return
+	if(aspect_chosen(/datum/round_aspect/volatilemarket))
+		demand = min(demand + rand(1, 8), 200)
+		return
 	demand = min(demand+1,200)
+
+/datum/roguestock/proc/market_shock()
+	if(stable_price || transport_item)
+		return
+	var/swing
+	if(prob(15))
+		swing = pick(-1, 1) * rand(40, 80) // boom or crash
+	else
+		swing = rand(-25, 25)
+	demand = clamp(demand + swing, 10, 200)
 
 /datum/roguestock/proc/demand2word()
 	switch(demand)
 		if(160 to 200)
-			return "Scarce"
+			return "<font color='boldnotice'>Scarce</font>"
 		if(130 to 160)
-			return "High"
+			return "<font color='green'>High</font>"
 		if(110 to 130)
-			return "Growing"
+			return "<font color='nicegreen'>Growing</font>"
 		if(90 to 110)
 			return "Normal"
 		if(70 to 90)
-			return "Falling"
+			return "<font color='rose'>Falling</font>"
 		if(40 to 70)
-			return "Low"
+			return "<font color='red'>Low</font>"
 		if(1 to 40)
-			return "Excess"
+			return "<font color='cult'>Excess</font>"
