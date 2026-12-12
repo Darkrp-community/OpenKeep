@@ -141,6 +141,14 @@
 	STOP_PROCESSING(SShumannpc, src)
 	QDEL_NULL(physiology)
 	GLOB.human_list -= src
+	if(family_datum || household_datum || spouse_mob)
+		SSfamilytree.ancestors.Cut()
+		for(var/datum/heritage/house in list(family_datum, household_datum))
+			house.family -= src
+		for(var/image/I in FamilyImages())
+			I.loc = null
+		if(spouse_mob?.spouse_mob == src)
+			spouse_mob.spouse_mob = null
 	return ..()
 
 /mob/living/carbon/human/Stat()

@@ -108,13 +108,21 @@
 
 	//Familytree datum
 	//I dont know how to do UI huds so this will have to do for now.
-	var/family_UI = FALSE
-	var/mob/living/carbon/spouse_mob
+	var/family_UI = TRUE
+	var/mob/living/carbon/human/spouse_mob
+	//Relation icon state -> this person's family icon in that state, made when first shown. See RelationIcon.
+	var/list/relation_icons
 	var/image/spouse_indicator
 	var/setspouse
+	//Never ask the Human supremecist the species of his wife.
+	var/cross_species_marriage = TRUE
 	var/familytree_pref = FAMILY_NONE
+	//House by blood.
 	var/datum/heritage/family_datum
-	var/list/temp_ui_list = list()
+	//House by marriage.
+	var/datum/heritage/household_datum
+	//G1 - Elders G2 Middleaged - G3 - Adults. Set only for G3: a weakref to their G2 parent, which outlasts that parent's body.
+	var/datum/weakref/family_parent
 
 	var/has_stubble = FALSE
 

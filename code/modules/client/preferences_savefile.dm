@@ -280,6 +280,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["randomise"]	>>  randomise
 	S["family"]			>> family
 	S["setspouse"]			>> setspouse
+	S["cross_species_marriage"]	>> cross_species_marriage  // Makes more or less matches available to those who want them.
 	S["feature_mcolor"]					>> features["mcolor"]
 	S["feature_ethcolor"]					>> features["ethcolor"]
 	S["feature_lizard_tail"]			>> features["tail_lizard"]
@@ -404,6 +405,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	skin_tone		= skin_tone
 	family = family
 	setspouse = setspouse
+	cross_species_marriage = sanitize_integer(cross_species_marriage, 0, 1, initial(cross_species_marriage))
 	features["mcolor2"]	= sanitize_hexcolor(features["mcolor2"], 6, 0)
 	features["mcolor3"]	= sanitize_hexcolor(features["mcolor3"], 6, 0)
 	features["ethcolor"]	= copytext(features["ethcolor"],1,7)
@@ -469,6 +471,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["charflaw"]			, charflaw.type)
 	WRITE_FILE(S["family"]			, 	family)
 	WRITE_FILE(S["setspouse"]			, 	setspouse)
+	WRITE_FILE(S["cross_species_marriage"]	, 	cross_species_marriage)
 	WRITE_FILE(S["feature_mcolor"]					, features["mcolor"])
 	WRITE_FILE(S["feature_ethcolor"]					, features["ethcolor"])
 	WRITE_FILE(S["feature_lizard_tail"]			, features["tail_lizard"])

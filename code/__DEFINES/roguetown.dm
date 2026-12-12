@@ -21,16 +21,24 @@ GLOBAL_LIST_INIT(wolf_prefixes, list("Red", "Moon", "Bloody", "Hairy", "Eager", 
 GLOBAL_LIST_INIT(wolf_suffixes, list("Fang", "Claw", "Stalker", "Prowler", "Roar", "Ripper"))
 //preference stuff
 #define FAMILY_NONE "None"
-#define FAMILY_PARTIAL "Siblings"
+#define FAMILY_SINGLE "Single"
 #define FAMILY_NEWLYWED "Newlywed"
-#define FAMILY_FULL "Parent"
+#define FAMILY_FULL "Full"
 
 #define FAMILY_FATHER "Father"
 #define FAMILY_MOTHER "Mother"
 #define FAMILY_PROGENY "Progeny"
 #define FAMILY_ADOPTED "Adoptive Progeny"
-#define FAMILY_OMMER "Parents Sibling"
+#define FAMILY_SIBLING "Parents Sibling"
 #define FAMILY_INLAW "In Law"
+
+/*
+* The generations each age can hold in a house. G1 grandparents, G2 parents, G3 adult children.
+* The highest is the 'oldest' generation they can be a blood parent from. an Adult can't be a blood grandparent.
+* The lowest is the youngest generation they can be placed in: the Old are never anyone's child.
+*/
+#define FAMILY_HIGHEST_GENERATION(age) ((age) == AGE_ADULT ? 2 : 1)
+#define FAMILY_LOWEST_GENERATION(age) ((age) == AGE_OLD ? 1 : ((age) == AGE_MIDDLEAGED ? 2 : 3))
 
 GLOBAL_LIST_EMPTY(sunlights)
 GLOBAL_LIST_EMPTY(job_respawn_delays)

@@ -131,6 +131,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	//Family system
 	var/family = FAMILY_NONE
 	var/setspouse = ""
+	var/cross_species_marriage = TRUE
 
 	var/crt = FALSE
 
@@ -330,6 +331,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 			dat += "<b>Family:</b> <a href='?_src_=prefs;preference=family'>[family ? family : "None"]</a><BR>"
 			if(family == FAMILY_FULL || family == FAMILY_NEWLYWED)
 				dat += "<b>Preferred Spouse:</b> <a href='?_src_=prefs;preference=setspouse'>[setspouse ? setspouse : "None"]</a><BR>"
+				dat += "<b>Cross-Species Marriage:</b> <a href='?_src_=prefs;preference=cross_species_marriage'>[cross_species_marriage ? "Allowed" : "Forbidden"]</a><BR>"
 			dat += "<b>Dominance:</b> <a href='?_src_=prefs;preference=domhand'>[domhand == 1 ? "Left-handed" : "Right-handed"]</a><BR>"
 
 /*
@@ -2022,25 +2024,27 @@ Slots: [job.spawn_positions]</span>
 					else
 						domhand = 1
 				if("family")
-					var/list/famtree_options_list = list(FAMILY_NONE, FAMILY_PARTIAL, FAMILY_NEWLYWED, FAMILY_FULL, "EXPLAIN THIS TO ME")
+					var/list/famtree_options_list = list(FAMILY_NONE, FAMILY_SINGLE, FAMILY_NEWLYWED, FAMILY_FULL, "EXPLAIN THIS TO ME")
 					var/new_family = input(user, "Do you have relatives in rockhill?", "The Major Houses of Rockhill") as null|anything in famtree_options_list
 					if(new_family == "EXPLAIN THIS TO ME")
 						to_chat(user, span_purple("\
 						--[FAMILY_NONE] will disable this feature.<br>\
-						--[FAMILY_PARTIAL] will assign you as a progeny of a local house based on your species. This feature will instead assign you as a aunt or uncle to a local family if your older than ADULT.<br>\
-						--[FAMILY_NEWLYWED] assigns you a spouse without adding you to a family. Setspouse will prioritize pairing you with another newlywed with the same name as your setspouse.<br>\
-						--[FAMILY_FULL] will attempt to assign you as matriarch or patriarch of one of the local houses of rockhill. Setspouse will will prevent \
-						players with the setspouse = None from matching with you unless their name equals your setspouse."))
+						--[FAMILY_SINGLE] assigns you as an unmarried member of a local house based on your age and species.<br>\
+						--[FAMILY_NEWLYWED] assigns you a spouse without adding you to a family. Setspouse prioritizes the player you named.<br>\
+						--[FAMILY_FULL] may assign you a spouse and children as a parent or grandparent of a local house, based on your age and species. Setspouse prioritizes the player you named, including 'Full' players.<br>\
+						--Forbidding cross-species marriage means you are only paired with your own species, unless you named your spouse yourself."))
 
 					else if(new_family)
 						family = new_family
-				//Setspouse is part of the family subsystem. It will check existing families for this character and attempt to place you in this family.
 				if("setspouse")
 					var/newspouse = input(user, "Input the name of another player:","Rememberin your spouse") as text|null
 					if(newspouse)
 						setspouse = newspouse
 					else
 						setspouse = null
+				//Nearly identical to setspouse, but True/Flase flag instead of string
+				if("cross_species_marriage")
+					cross_species_marriage = !cross_species_marriage
 				if("alignment")
 ///					to_chat(user, "<font color='puple'>Alignment is how you communicate to the Game Masters if your character follows a certain set of behavior restrictions. This allows you to </font>")
 					var/new_alignment = input(user, "Alignment is how you communicate to the Game Masters and other players the intent of your character. Your character will be under less administrative scrutiny for evil actions if you choose evil alignments, but you will experience subtle disadvantages. Alignment is overwritten for antagonists.", "Alignment") as null|anything in ALL_ALIGNMENTS_LIST
@@ -2404,6 +2408,7 @@ Slots: [job.spawn_positions]</span>
 
 	character.familytree_pref = family
 	character.setspouse = setspouse
+	character.cross_species_marriage = cross_species_marriage
 
 /datum/preferences/proc/get_default_name(name_id)
 	switch(name_id)
