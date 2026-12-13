@@ -20,7 +20,7 @@
 	reqs = list(/obj/item/grown/log/tree/small = 1)
 
 /datum/crafting_recipe/roguetown/carpentry/rollingpin
-	name = "wooden rollingpin"
+	name = "wooden rolling pin"
 	result = /obj/item/rogueweapon/mace/woodclub/rollingpin
 	reqs = list(/obj/item/grown/log/tree/small = 1)
 
@@ -136,7 +136,7 @@
 	craftdiff = 3
 
 /datum/crafting_recipe/roguetown/carpentry/woodflail
-	name = "wooden flail x2"
+	name = "wooden flail (x2)"
 	reqs = list(/obj/item/rope/chain = 1,
 			/obj/item/grown/log/tree/stick = 1, /obj/item/grown/log/tree/small = 1)
 	tools = list(/obj/item/rogueweapon/hammer)
@@ -144,28 +144,13 @@
 	result = list(/obj/item/rogueweapon/flail/towner, /obj/item/rogueweapon/flail/towner)
 	craftdiff = 3
 
-/datum/crafting_recipe/roguetown/carpentry/woodengreatflail
-	name = "great wooden flail"
+/datum/crafting_recipe/roguetown/carpentry/thresher
+	name = "thresher"
 	reqs = list(/obj/item/rope = 1,
 			/obj/item/grown/log/tree/stick = 1, /obj/item/grown/log/tree/small = 1)
 	tools = list(/obj/item/rogueweapon/hammer)
 	req_table = TRUE
 	result = list(/obj/item/rogueweapon/thresher)
-	craftdiff = 3
-
-// These are so these items don't receive the smithing modifiers.
-
-/datum/crafting_recipe/roguetown/carpentry/steelstaff
-	name = "steel quarterstaff"
-	reqs = list(/obj/item/rogueweapon/polearm/woodstaff/quarterstaff = 1, /obj/item/ingot/steel = 2)
-	result = list(/obj/item/rogueweapon/polearm/woodstaff/quarterstaff/steel)
-	craftdiff = 3
-
-/datum/crafting_recipe/roguetown/carpentry/ironstaff
-	name = "iron quarterstaff"
-	reqs = list(/obj/item/rogueweapon/polearm/woodstaff/quarterstaff = 1, /obj/item/ingot/iron = 1)
-	tools = list(/obj/item/rogueweapon/hammer)
-	result = list(/obj/item/rogueweapon/polearm/woodstaff/quarterstaff/iron)
 	craftdiff = 3
 
 /datum/crafting_recipe/roguetown/carpentry/militia_flail
@@ -176,8 +161,8 @@
 	result = list(/obj/item/rogueweapon/flail/militia)
 	craftdiff = 3
 
-/datum/crafting_recipe/roguetown/carpentry/bigflail
-	name = "great militia flail"
+/datum/crafting_recipe/roguetown/carpentry/milita_thresher
+	name = "militia thresher"
 	reqs = list(/obj/item/rope/chain = 1,
 			/obj/item/rogueweapon/thresher = 1, /obj/item/ingot/iron = 1)
 	tools = list(/obj/item/rogueweapon/hammer)
@@ -186,9 +171,9 @@
 	craftdiff = 3
 
 /datum/crafting_recipe/roguetown/carpentry/ironcudgel
-	name = "peasant cudgels x2"
+	name = "peasant cudgels (x2)"
 	reqs = list(/obj/item/grown/log/tree/small = 1, /obj/item/ingot/iron = 1)
 	tools = list(/obj/item/rogueweapon/hammer)
 	req_table = TRUE
-	result = list(/obj/item/rogueweapon/mace/cudgel/carpenter, /obj/item/rogueweapon/mace/cudgel/carpenter)
+	result = list(/obj/item/rogueweapon/mace/cudgel/bludgeon, /obj/item/rogueweapon/mace/cudgel/bludgeon)
 	craftdiff = 3

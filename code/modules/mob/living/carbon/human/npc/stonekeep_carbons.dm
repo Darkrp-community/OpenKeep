@@ -452,7 +452,7 @@
 		if(1)
 			r_hand = /obj/item/rogueweapon/axe/iron
 		if(2)
-			r_hand = /obj/item/rogueweapon/polearm/halberd/bardiche/woodcutter/neu
+			r_hand = /obj/item/rogueweapon/polearm/halberd/bardiche/woodcutter
 		if(3)
 			r_hand = /obj/item/rogueweapon/mace/cudgel/bludgeon
 		if(4)

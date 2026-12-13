@@ -940,7 +940,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/exposed/manorgarri)
 "aWR" = (
-/obj/structure/closet/crate/chest/neu{
+/obj/structure/closet/crate/chest{
 	name = "salt chest"
 	},
 /obj/item/reagent_containers/powder/salt,
@@ -1357,13 +1357,13 @@
 /area/rogue/outdoors/exposed/town/hamlet)
 "bsE" = (
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/hoe/neu,
-/obj/item/rogueweapon/hoe/neu,
+/obj/item/rogueweapon/hoe,
+/obj/item/rogueweapon/hoe,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/town/basement)
 "bsU" = (
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/polearm/spear/billhook/neu,
+/obj/item/rogueweapon/polearm/spear/billhook,
 /turf/open/floor/rogue/cobble/alt,
 /area/rogue/indoors/town/garrison)
 "bsZ" = (
@@ -1569,7 +1569,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town)
 "bES" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/paper/scroll,
 /obj/item/paper/scroll,
 /obj/item/paper/scroll,
@@ -1584,7 +1584,7 @@
 /area/rogue/indoors/town/church)
 "bFC" = (
 /obj/item/reagent_containers/glass/bottle/rogue/strongpoison,
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/reagent_containers/glass/bottle/rogue/poison,
 /obj/item/reagent_containers/glass/bottle/spewium,
 /turf/open/floor/rogue/hexstone,
@@ -1976,17 +1976,17 @@
 	first_time_text = "STONEHILL CASTLE"
 	})
 "bUr" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/effect/decal/cleanable/dirt/cobweb,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town)
 "bUx" = (
 /obj/item/trash/applecore,
-/obj/item/neuFarm/seed/apple,
+/obj/item/farming/seed/apple,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/rtfield)
 "bVo" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/rope/chain,
 /obj/item/rope/chain,
 /obj/item/rope/chain,
@@ -2369,7 +2369,7 @@
 /turf/closed/mineral/rogue,
 /area/rogue/under/town/caverogue/saltmine)
 "cqo" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/glass/cup/wooden,
 /obj/item/reagent_containers/glass/cup/wooden,
 /obj/item/reagent_containers/glass/cup/wooden,
@@ -2388,7 +2388,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield/hamlet/unsafe)
 "crc" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/food/snacks/rogue/meat/bacon,
 /obj/item/reagent_containers/food/snacks/egg,
 /obj/item/reagent_containers/powder/salt,
@@ -2719,7 +2719,7 @@
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/powder/salt,
 /obj/item/reagent_containers/powder/salt,
 /turf/open/floor/rogue/blocks,
@@ -2748,7 +2748,7 @@
 /area/rogue/under/town/basement)
 "cKT" = (
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/mace/goden/neu,
+/obj/item/rogueweapon/mace/goden,
 /turf/open/floor/rogue/cobble/alt,
 /area/rogue/indoors/town/garrison)
 "cLh" = (
@@ -2795,7 +2795,7 @@
 /area/rogue/indoors/town/church/chapel)
 "cOe" = (
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/polearm/halberd/neu,
+/obj/item/rogueweapon/polearm/halberd,
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town/manor{
 	first_time_text = "STONEHILL CASTLE"
@@ -2832,7 +2832,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/church)
 "cRp" = (
-/obj/structure/closet/crate/chest/neu_fancy,
+/obj/structure/closet/crate/chest/gold,
 /obj/structure/rogue/trophy/deer,
 /obj/item/paper/scroll,
 /obj/item/paper/scroll,
@@ -3317,13 +3317,13 @@
 /turf/open/floor/rogue/cobble/mossy/alt,
 /area/rogue/outdoors/exposed/manorgarri)
 "dsM" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/food/snacks/rogue/fryfish/eel,
 /obj/item/reagent_containers/food/snacks/rogue/fryfish/eel,
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/shelter/bog)
 "dsO" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/town)
 "dsW" = (
@@ -3865,7 +3865,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/exposed/town/hamlet)
 "dUz" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/paper,
 /obj/item/paper,
 /obj/item/paper,
@@ -4082,7 +4082,7 @@
 /obj/item/paper/confession,
 /obj/item/paper/confession,
 /obj/item/paper/confession,
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/natural/feather,
 /turf/open/floor/rogue/church,
 /area/rogue/under/town/basement)
@@ -4328,7 +4328,7 @@
 /turf/open/floor/rogue/rooftop,
 /area/rogue/outdoors/town/roofs)
 "eob" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /turf/open/floor/rogue/wood/saiga,
 /area/rogue/indoors/shelter/town/dwarf)
 "eoj" = (
@@ -4367,7 +4367,7 @@
 /turf/open/transparent/openspace,
 /area/rogue/outdoors)
 "epm" = (
-/obj/structure/closet/crate/chest/neu{
+/obj/structure/closet/crate/chest{
 	lockid = "tavern";
 	name = "cooks chest"
 	},
@@ -4386,7 +4386,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield/hamlet)
 "epZ" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /turf/open/floor/rogue/cobble/alt,
 /area/rogue/indoors/town/garrison)
 "eqm" = (
@@ -4509,7 +4509,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/rtfield/plague_district)
 "ewn" = (
-/obj/item/rogueweapon/shovel/neu,
+/obj/item/rogueweapon/shovel,
 /obj/structure/rack/rogue,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/town/basement)
@@ -4821,7 +4821,7 @@
 /turf/open/floor/rogue/church,
 /area/rogue/under/town/basement)
 "eGm" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/rope,
 /obj/item/book/rogue/sword,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -5486,7 +5486,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/indoors/shelter/mountains)
 "fmG" = (
-/obj/structure/closet/crate/chest/neu{
+/obj/structure/closet/crate/chest{
 	name = "food storage";
 	pixel_x = 3
 	},
@@ -5526,7 +5526,7 @@
 /turf/open/floor/rogue/wood/saiga,
 /area/rogue/indoors/town/tavern/saiga)
 "fnU" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/clothing/mask/cigarette/rollie/nicotine,
 /obj/item/clothing/mask/cigarette/rollie/nicotine,
 /obj/item/paper/scroll,
@@ -5693,7 +5693,7 @@
 /area/rogue/outdoors/exposed/under/basement)
 "fsl" = (
 /obj/item/rogueweapon/knife/dagger/steel/special,
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/rogueweapon/mace/cudgel,
 /obj/machinery/light/rogue/torchholder/c{
 	pixel_y = -32
@@ -5831,7 +5831,7 @@
 /area/rogue/indoors)
 "fzE" = (
 /obj/structure/closet/crate/chest/crate,
-/obj/item/neuFarm/seed/apple,
+/obj/item/farming/seed/apple,
 /obj/item/reagent_containers/food/snacks/produce/apple,
 /obj/item/reagent_containers/food/snacks/produce/apple,
 /obj/item/reagent_containers/food/snacks/produce/apple,
@@ -5859,7 +5859,7 @@
 /turf/open/floor/rogue/woodturned/saiga,
 /area/rogue/indoors/town)
 "fCr" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/candle/yellow,
 /obj/item/reagent_containers/glass/bottle/rogue/wine{
 	pixel_x = -11;
@@ -6148,7 +6148,7 @@
 /obj/item/roguekey/walls,
 /obj/item/roguekey/walls,
 /obj/item/roguekey/walls,
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /turf/open/floor/rogue/wood/saiga,
 /area/rogue/indoors/town/garrison)
 "fVf" = (
@@ -6159,7 +6159,7 @@
 /turf/open/floor/rogue/rooftop,
 /area/rogue/outdoors/exposed/manorgarri)
 "fVg" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/clothing/cloak/stabard/guard,
 /turf/open/floor/rogue/wood/saiga,
 /area/rogue/indoors/town/garrison)
@@ -6223,9 +6223,9 @@
 "fXC" = (
 /obj/item/clothing/mask/cigarette/pipe/westman,
 /obj/structure/closet/crate/chest/wicker,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/soilsons)
 "fXS" = (
@@ -6259,7 +6259,7 @@
 	first_time_text = "STONEHILL CASTLE"
 	})
 "fYO" = (
-/obj/item/rogueweapon/sword/scimitar/messer/neu{
+/obj/item/rogueweapon/sword/scimitar/messer{
 	anchored = 1;
 	pixel_y = 3
 	},
@@ -6889,7 +6889,7 @@
 	dir = 4;
 	pixel_x = -10
 	},
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/grown/log/tree/small,
 /obj/item/grown/log/tree/small,
 /obj/item/grown/log/tree/small,
@@ -7096,7 +7096,7 @@
 /area/rogue/outdoors/town/roofs)
 "gSH" = (
 /obj/item/clothing/cloak/cape/archivist,
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /turf/open/floor/carpet/red,
 /area/rogue/outdoors/exposed/under/basement)
 "gSS" = (
@@ -7509,7 +7509,7 @@
 "hsE" = (
 /obj/item/reagent_containers/food/snacks/produce/jacksberry/poison,
 /obj/item/reagent_containers/glass/bottle/rogue/poison,
-/obj/structure/closet/crate/chest/neu_fancy,
+/obj/structure/closet/crate/chest/gold,
 /turf/open/floor/carpet/red,
 /area/rogue/indoors/town/bath/redhouse)
 "hsL" = (
@@ -7614,7 +7614,7 @@
 /turf/open/floor/rogue/woodturned/nosmooth,
 /area/rogue/indoors/town)
 "hyO" = (
-/obj/structure/closet/crate/chest/neu_fancy,
+/obj/structure/closet/crate/chest/gold,
 /obj/item/paper{
 	pixel_x = -5;
 	pixel_y = 5
@@ -8006,7 +8006,7 @@
 /turf/open/floor/rogue/ruinedwood/spiralfade,
 /area/rogue/indoors/town/shop)
 "hPp" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/alch/airdust,
 /obj/item/alch/airdust,
 /obj/item/alch/earthdust,
@@ -8096,7 +8096,7 @@
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
 /obj/item/reagent_containers/food/snacks/rogue/meat/steak,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/powder/salt,
 /obj/item/reagent_containers/powder/salt,
 /turf/open/floor/rogue/blocks,
@@ -9622,7 +9622,7 @@
 	first_time_text = "STONEHILL CASTLE"
 	})
 "jrk" = (
-/obj/structure/closet/crate/chest/neu_fancy,
+/obj/structure/closet/crate/chest/gold,
 /obj/item/reagent_containers/powder/spice,
 /obj/item/reagent_containers/powder/ozium,
 /obj/item/reagent_containers/powder/moondust,
@@ -9691,7 +9691,7 @@
 	})
 "jvY" = (
 /obj/item/reagent_containers/food/snacks/fat/salo,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/blocks,
 /area/rogue/outdoors/exposed/under/basement)
 "jwk" = (
@@ -10586,7 +10586,7 @@
 /obj/structure/fluff/walldeco/masonflag{
 	pixel_x = -32
 	},
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/clothing/mask/cigarette/pipe/westman,
 /obj/item/reagent_containers/food/snacks/produce/dry_westleach,
 /turf/open/floor/rogue/concrete,
@@ -10605,7 +10605,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/rtfield/hamlet)
 "klW" = (
-/obj/structure/closet/crate/chest/neu_fancy{
+/obj/structure/closet/crate/chest/gold{
 	name = "coin chest"
 	},
 /turf/open/floor/rogue/ruinedwood/spiralfade,
@@ -10684,7 +10684,7 @@
 	first_time_text = "Rockhamlet"
 	})
 "kpt" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/reagent_containers/powder/ozium,
 /obj/item/natural/cloth,
 /obj/item/needle,
@@ -10934,7 +10934,7 @@
 /turf/closed/wall/mineral/rogue/decowood,
 /area/rogue/outdoors/rtfield/woodish)
 "kCq" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/paper/scroll,
 /obj/item/paper/scroll,
 /obj/item/paper/scroll,
@@ -11278,7 +11278,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield/plague_district)
 "kXe" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/item/alch/waterdust,
 /obj/item/alch/earthdust,
@@ -11697,7 +11697,7 @@
 /turf/open/floor/rogue/grass/peril,
 /area/rogue/outdoors/rtfield/hamlet/unsafe)
 "lsL" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/reagent_containers/food/snacks/produce/swampweed_dried,
 /obj/item/reagent_containers/food/snacks/produce/dry_westleach,
 /obj/item/reagent_containers/food/snacks/produce/dry_westleach,
@@ -11706,7 +11706,7 @@
 /obj/item/clothing/mask/cigarette/pipe/crafted,
 /obj/item/reagent_containers/powder/spice,
 /obj/item/reagent_containers/powder/spice,
-/obj/item/neuFarm/seed/poppy,
+/obj/item/farming/seed/poppy,
 /turf/open/floor/rogue/tile{
 	icon_state = "greenstone"
 	},
@@ -11885,7 +11885,7 @@
 /obj/item/reagent_containers/food/snacks/egg,
 /obj/item/reagent_containers/food/snacks/egg,
 /obj/item/reagent_containers/food/snacks/egg,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/powder/salt,
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town/manor{
@@ -12020,7 +12020,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/shop)
 "lIB" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/clothing/cloak/raincloak/blue,
 /obj/item/reagent_containers/food/snacks/rogue/breadslice/toast,
 /obj/item/reagent_containers/glass/bottle/rogue/water,
@@ -12516,7 +12516,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield/hamlet)
 "mhc" = (
-/obj/structure/closet/crate/chest/neu_fancy,
+/obj/structure/closet/crate/chest/gold,
 /obj/item/paper/scroll,
 /obj/item/paper/scroll,
 /obj/item/paper/scroll,
@@ -12538,7 +12538,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield/outlaw)
 "mhH" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/effect/spawner/roguemap/loot/random_gem,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/catacombs)
@@ -12585,7 +12585,7 @@
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/town)
 "mln" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/oak,
 /area/rogue/indoors)
 "mlS" = (
@@ -12703,7 +12703,7 @@
 /turf/open/floor/rogue/ruinedwood/spiralfade,
 /area/rogue/indoors/town/shop)
 "mrL" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/rope/chain,
 /obj/item/rope/chain,
 /turf/open/floor/rogue/concrete,
@@ -12811,7 +12811,7 @@
 /turf/open/floor/rogue/ruinedwood/spiralfade,
 /area/rogue/indoors/town/shop)
 "mxq" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/paper/scroll,
 /obj/item/paper/scroll,
 /obj/item/paper/scroll,
@@ -13144,7 +13144,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/exposed/town/hamlet)
 "mPw" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/clothing/mask/cigarette/pipe,
 /obj/item/clothing/mask/cigarette/pipe,
 /obj/item/reagent_containers/food/snacks/produce/dry_westleach,
@@ -14283,7 +14283,7 @@
 /turf/open/floor/rogue/ruinedwood/spiralfade,
 /area/rogue/indoors/town/shop)
 "nTd" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/manor{
 	first_time_text = "STONEHILL CASTLE"
@@ -14701,11 +14701,11 @@
 /area/rogue/outdoors/exposed/manorgarri)
 "omH" = (
 /obj/structure/closet/crate/chest/wicker,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
 /obj/machinery/light/rogue/torchholder/c{
 	pixel_y = -32
 	},
@@ -15078,7 +15078,7 @@
 /area/rogue/outdoors/exposed/town/hamlet)
 "oDe" = (
 /obj/item/roguegem/green,
-/obj/structure/closet/crate/chest/neu{
+/obj/structure/closet/crate/chest{
 	locked = 1;
 	lockid = "mercator";
 	max_integrity = 20000
@@ -15513,7 +15513,7 @@
 /turf/closed/wall/mineral/rogue/stone,
 /area/rogue/indoors/soilsons)
 "oRy" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/paper/scroll,
 /obj/item/paper/scroll,
 /obj/item/paper/scroll,
@@ -15579,7 +15579,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/exposed/town/hamlet)
 "oUu" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/rope/chain,
 /obj/item/rope/chain,
 /obj/item/rope/chain,
@@ -16111,7 +16111,7 @@
 /turf/open/water/sewer,
 /area/rogue/under/town/sewer)
 "ppO" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/rogueweapon/knife/dagger,
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town/manor{
@@ -16154,7 +16154,7 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town)
 "prj" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/food/snacks/rogue/pastry,
 /obj/item/reagent_containers/food/snacks/rogue/frybread,
 /obj/item/reagent_containers/food/snacks/rogue/biscuit,
@@ -16285,7 +16285,7 @@
 	pixel_x = 32;
 	redstone_id = "balloon_shutter"
 	},
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/indoors/town/shop)
 "pxU" = (
@@ -16480,7 +16480,7 @@
 /area/rogue/outdoors/rtfield/spooky)
 "pHV" = (
 /obj/machinery/light/rogue/wallfire/candle,
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /turf/open/floor/rogue/wood/saiga,
 /area/rogue/indoors/town)
 "pHY" = (
@@ -17014,7 +17014,7 @@
 /obj/structure/table/wood/treestump{
 	pixel_x = -7
 	},
-/obj/item/rogueweapon/polearm/halberd/bardiche/woodcutter/neu,
+/obj/item/rogueweapon/polearm/halberd/bardiche/woodcutter,
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/exposed/town/hamlet)
 "qko" = (
@@ -17083,7 +17083,7 @@
 /turf/open/transparent/openspace,
 /area/rogue/indoors/town/tavern/saiga)
 "qmE" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/oak,
 /area/rogue/indoors/town/cell)
 "qno" = (
@@ -17156,7 +17156,7 @@
 /turf/open/floor/rogue/carpet/green,
 /area/rogue/indoors/town/tavern/saiga)
 "qqn" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/ingot/copper,
 /obj/item/ingot/copper,
 /obj/item/ingot/copper,
@@ -17511,7 +17511,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town)
 "qJI" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/storage/belt/rogue/pouch,
 /obj/item/storage/belt/rogue/pouch,
 /obj/item/storage/backpack/rogue/satchel,
@@ -17903,7 +17903,7 @@
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/rtfield/boggish)
 "raA" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/clothing/cloak/raincloak/blue,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
 /obj/item/reagent_containers/glass/bottle/rogue/water,
@@ -18177,7 +18177,7 @@
 	name = "vulf cave"
 	})
 "rmP" = (
-/obj/structure/closet/crate/chest/neu_iron{
+/obj/structure/closet/crate/chest/iron{
 	name = "contraband"
 	},
 /obj/item/storage/fancy/cigarettes/zig,
@@ -18384,7 +18384,7 @@
 /turf/open/floor/rogue/wood/saiga,
 /area/rogue/indoors/town/bath/redhouse)
 "rxp" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/ruinedwood/spiralfade,
 /area/rogue/indoors/town/manor{
 	first_time_text = "STONEHILL CASTLE"
@@ -18572,7 +18572,7 @@
 /obj/item/reagent_containers/food/snacks/egg,
 /obj/item/reagent_containers/food/snacks/egg,
 /obj/item/reagent_containers/food/snacks/egg,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/powder/salt,
 /obj/item/reagent_containers/powder/salt,
 /turf/open/floor/rogue/blocks,
@@ -19074,9 +19074,9 @@
 /area/rogue/outdoors/rtfield/hamlet)
 "sjm" = (
 /obj/structure/closet/crate/chest/wicker,
-/obj/item/neuFarm/seed/onion,
-/obj/item/neuFarm/seed/cabbage,
-/obj/item/neuFarm/seed/potato,
+/obj/item/farming/seed/onion,
+/obj/item/farming/seed/cabbage,
+/obj/item/farming/seed/potato,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/soilsons)
 "sjG" = (
@@ -19312,16 +19312,16 @@
 /obj/structure/closet/crate/chest/wicker{
 	name = "fruit seeds"
 	},
-/obj/item/neuFarm/seed/berryrogue,
-/obj/item/neuFarm/seed/berryrogue,
-/obj/item/neuFarm/seed/berryrogue,
-/obj/item/neuFarm/seed/berryrogue,
-/obj/item/neuFarm/seed/berryrogue,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/apple,
+/obj/item/farming/seed/berryrogue,
+/obj/item/farming/seed/berryrogue,
+/obj/item/farming/seed/berryrogue,
+/obj/item/farming/seed/berryrogue,
+/obj/item/farming/seed/berryrogue,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/apple,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/soilsons)
 "suZ" = (
@@ -20020,7 +20020,7 @@
 /turf/open/floor/rogue/oak,
 /area/rogue/indoors)
 "tfA" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/rogue/instrument/flute,
 /obj/item/rogueweapon/mace/woodclub/train_sword,
 /obj/item/rogueweapon/sickle,
@@ -20427,7 +20427,7 @@
 /turf/open/floor/carpet/royalblack,
 /area/rogue/under/town/basement)
 "tCf" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/roguekey/warehouse,
 /turf/open/floor/carpet/royalblack,
 /area/rogue/indoors/town/shop)
@@ -21192,7 +21192,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/exposed/under/basement)
 "ukH" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/town/basement)
 "ulx" = (
@@ -21274,7 +21274,7 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/abandoned_mine)
 "uqn" = (
-/obj/structure/closet/crate/chest/neu_iron{
+/obj/structure/closet/crate/chest/iron{
 	locked = 1;
 	lockid = "nightmaiden"
 	},
@@ -21309,11 +21309,11 @@
 /area/rogue/outdoors/rtfield/hamlet)
 "urw" = (
 /obj/structure/closet/crate/chest/wicker,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/oat,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/oat,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/soilsons)
 "urM" = (
@@ -21469,7 +21469,7 @@
 /turf/open/floor/rogue/ruinedwood/spiralfade,
 /area/rogue/indoors/town/tavern/saiga)
 "uxm" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/natural/cloth,
 /obj/item/flashlight/flare/torch/metal,
 /obj/item/flashlight/flare/torch/metal,
@@ -21550,7 +21550,7 @@
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/dwarfin)
 "uAH" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/paper/scroll,
 /obj/item/paper/scroll,
 /obj/item/paper/scroll,
@@ -21720,7 +21720,7 @@
 /turf/open/floor/rogue/blocks/paving,
 /area/rogue/indoors/town/bath/redhouse)
 "uGG" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/clothing/cloak/stabard/guard,
 /obj/item/clothing/wrists/roguetown/bracers/leather,
 /turf/open/floor/rogue/wood/saiga,
@@ -22096,7 +22096,7 @@
 /obj/item/roguekey/roomi/duchess,
 /obj/item/roguekey/roomii/wanderer,
 /obj/item/roguekey/roomiii/yeoman,
-/obj/structure/closet/crate/chest/neu_iron{
+/obj/structure/closet/crate/chest/iron{
 	locked = 1;
 	lockid = "tavern";
 	name = "key chest"
@@ -22803,7 +22803,7 @@
 /turf/open/floor/rogue/ruinedwood/spiralfade,
 /area/rogue/indoors/town/tavern/saiga)
 "vHk" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/alch/bone,
 /obj/item/alch/sinew,
 /obj/item/alch/sinew,
@@ -23336,7 +23336,7 @@
 "wgz" = (
 /obj/item/paper/confession,
 /obj/item/paper/confession,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/under/town/basement)
 "wgQ" = (
@@ -23907,7 +23907,7 @@
 	first_time_text = "STONEHILL CASTLE"
 	})
 "wKh" = (
-/obj/item/rogueweapon/polearm/woodstaff/neu,
+/obj/item/rogueweapon/polearm/woodstaff,
 /obj/effect/decal/cleanable/blood_neu/random,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors/shelter/rtfield)
@@ -23915,7 +23915,7 @@
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/outdoors/rtfield/hamlet)
 "wLa" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/powder/moondust,
 /obj/item/reagent_containers/powder/ozium,
 /obj/item/reagent_containers/powder/ozium,
@@ -24809,7 +24809,7 @@
 /turf/open/floor/rogue/oak,
 /area/rogue/indoors)
 "xyF" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/carpet,
 /area/rogue/indoors/town/manor{
 	first_time_text = "STONEHILL CASTLE"

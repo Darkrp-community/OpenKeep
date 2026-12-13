@@ -155,45 +155,45 @@
 	color = "#06b606"
 	probby = 100
 	spawned = list(
-		/obj/item/neuFarm/seed/wheat = 20,
-		/obj/item/neuFarm/seed/cabbage = 10,
-		/obj/item/neuFarm/seed/oat = 10,
-		/obj/item/neuFarm/seed/potato = 10,
-		/obj/item/neuFarm/seed/turnip = 10,
-		/obj/item/neuFarm/seed/apple = 10,
-		/obj/item/neuFarm/seed/onion = 10,
-		/obj/item/neuFarm/seed/berryrogue = 15,
-		/obj/item/neuFarm/seed/westleach = 10,
-		/obj/item/neuFarm/seed/sunflower = 10,
-		/obj/item/neuFarm/seed/swampleaf = 5,
-		/obj/item/neuFarm/seed/pear = 5,
-		/obj/item/neuFarm/seed/poppy = 5,
-		/obj/item/neuFarm/seed/poison_berries = 5,
-		/obj/item/neuFarm/seed/fyritius = 5 )
+		/obj/item/farming/seed/wheat = 20,
+		/obj/item/farming/seed/cabbage = 10,
+		/obj/item/farming/seed/oat = 10,
+		/obj/item/farming/seed/potato = 10,
+		/obj/item/farming/seed/turnip = 10,
+		/obj/item/farming/seed/apple = 10,
+		/obj/item/farming/seed/onion = 10,
+		/obj/item/farming/seed/berryrogue = 15,
+		/obj/item/farming/seed/westleach = 10,
+		/obj/item/farming/seed/sunflower = 10,
+		/obj/item/farming/seed/swampleaf = 5,
+		/obj/item/farming/seed/pear = 5,
+		/obj/item/farming/seed/poppy = 5,
+		/obj/item/farming/seed/poison_berries = 5,
+		/obj/item/farming/seed/fyritius = 5 )
 
 /obj/effect/spawner/roguemap/seeds/common
 	spawned = list(
-		/obj/item/neuFarm/seed/wheat = 25,
-		/obj/item/neuFarm/seed/cabbage = 15,
-		/obj/item/neuFarm/seed/oat = 10,
-		/obj/item/neuFarm/seed/potato = 10,
-		/obj/item/neuFarm/seed/turnip = 10,
-		/obj/item/neuFarm/seed/apple = 10,
-		/obj/item/neuFarm/seed/onion = 10 )
+		/obj/item/farming/seed/wheat = 25,
+		/obj/item/farming/seed/cabbage = 15,
+		/obj/item/farming/seed/oat = 10,
+		/obj/item/farming/seed/potato = 10,
+		/obj/item/farming/seed/turnip = 10,
+		/obj/item/farming/seed/apple = 10,
+		/obj/item/farming/seed/onion = 10 )
 
 /obj/effect/spawner/roguemap/seeds/uncommon
 	spawned = list(
-		/obj/item/neuFarm/seed/berryrogue = 40,
-		/obj/item/neuFarm/seed/westleach = 25,
-		/obj/item/neuFarm/seed/swampleaf = 15,
-		/obj/item/neuFarm/seed/pear = 15,
-		/obj/item/neuFarm/seed/poison_berries = 5 )
+		/obj/item/farming/seed/berryrogue = 40,
+		/obj/item/farming/seed/westleach = 25,
+		/obj/item/farming/seed/swampleaf = 15,
+		/obj/item/farming/seed/pear = 15,
+		/obj/item/farming/seed/poison_berries = 5 )
 
 /obj/effect/spawner/roguemap/seeds/flowers
 	spawned = list(
-		/obj/item/neuFarm/seed/sunflower = 70,
-		/obj/item/neuFarm/seed/fyritius = 10,
-		/obj/item/neuFarm/seed/poppy = 20 )
+		/obj/item/farming/seed/sunflower = 70,
+		/obj/item/farming/seed/fyritius = 10,
+		/obj/item/farming/seed/poppy = 20 )
 
 
 /*	..................   Loot spawners   ................... */
@@ -620,7 +620,7 @@
 	. = ..()
 	AddComponent(/datum/component/spawner/hairy_spider)
 /datum/component/spawner/hairy_spider
-	mob_types = list(/mob/living/simple_animal/hostile/retaliate/rogue/spider/colony)
+	mob_types = list(/mob/living/simple_animal/hostile/retaliate/rogue/spider)
 	spawn_time = 0
 	spawn_delay = 0
 	max_mobs = 1

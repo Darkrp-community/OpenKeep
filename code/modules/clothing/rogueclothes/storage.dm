@@ -163,6 +163,26 @@
 	bloody_icon_state = "bodyblood"
 	component_type = /datum/component/storage/concrete/roguetown/coin_pouch
 
+/obj/item/storage/belt/rogue/pouch/Initialize(mapload)
+	. = ..()
+	update_icon_state()
+
+/obj/item/storage/belt/rogue/pouch/update_icon_state()
+	. = ..()
+	switch(initial(icon_state))
+		if("pouch")
+			icon_state = length(contents) ? "pouch" : "pouch_e"
+		if("shotpouch")
+			icon_state = length(contents) ? "shotpouch" : "shotpouch_e"
+
+/obj/item/storage/belt/rogue/pouch/Entered(atom/movable/arrived, atom/old_loc)
+	. = ..()
+	update_icon_state()
+
+/obj/item/storage/belt/rogue/pouch/Exited(atom/movable/gone, direction)
+	. = ..()
+	update_icon_state()
+
 /obj/item/storage/belt/rogue/pouch/coins
 	grid_height = 64
 	grid_width = 32
@@ -223,6 +243,10 @@
 				qdel(H)
 
 /obj/item/storage/belt/rogue/pouch/bullets
+	name = "shotpouch"
+	desc = "A curious variant of the common pouch, intended to cradle smoother surprises."
+	icon_state = "shotpouch"
+	item_state = "shotpouch"
 	populate_contents = list(
 		/obj/item/ammo_casing/caseless/rogue/bullet,
 		/obj/item/ammo_casing/caseless/rogue/bullet,

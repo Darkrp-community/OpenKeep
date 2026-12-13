@@ -4,37 +4,36 @@
 	craftdiff = 1
 
 // --------- COPPER -----------
-
 /datum/anvil_recipe/armor/cmask
-	name = "Copper mask"
+	name = "Copper Mask"
 	recipe_name = "a mask of copper"
 	req_bar = /obj/item/ingot/copper
 	created_item = /obj/item/clothing/mask/rogue/facemask/copper
 	craftdiff = 0
 
 /datum/anvil_recipe/armor/copperbracers
-	name = "Copper armbraces"
-	recipe_name = "a couple of copper Vambraces"
+	name = "Copper Armbraces"
+	recipe_name = "a couple of copper vambraces"
 	req_bar = /obj/item/ingot/copper
 	created_item = /obj/item/clothing/wrists/roguetown/bracers/copper
 	craftdiff = 0
 
 /datum/anvil_recipe/armor/coppercap
-	name = "Copper cap"
+	name = "Copper Cap"
 	recipe_name = "a copper cap"
 	req_bar = /obj/item/ingot/copper
 	created_item = /obj/item/clothing/head/roguetown/helmet/coppercap
 	craftdiff = 0
 
 /datum/anvil_recipe/armor/gorgetcopper
-	name = "Copper neck protector"
+	name = "Copper Neck Protector"
 	recipe_name = "a neck protector"
 	req_bar = /obj/item/ingot/copper
 	created_item = /obj/item/clothing/neck/roguetown/gorget/copper
 	craftdiff = 0
 
 /datum/anvil_recipe/armor/copperchest
-	name = "Copper heart protector"
+	name = "Copper Heart Protector"
 	recipe_name = "a very simple armor piece for the chest"
 	req_bar = /obj/item/ingot/copper
 	created_item = /obj/item/clothing/suit/roguetown/armor/cuirass/copperchest
@@ -47,20 +46,20 @@
 	craftdiff = 0
 
 /datum/anvil_recipe/armor/ichainleg
-	name = "Chain chausses"
-	recipe_name = "a pair of Chain Chausses"
+	name = "Chain Chausses"
+	recipe_name = "a pair of chain chausses"
 	req_bar = /obj/item/ingot/iron
 	created_item = /obj/item/clothing/under/roguetown/chainlegs/iron
 	craftdiff = 0
 
 /datum/anvil_recipe/armor/iron/chaincoif
-	name = "Chain coif"
-	recipe_name = "a Chain Coif"
+	name = "Chain Coif"
+	recipe_name = "a coif of chain"
 	created_item = /obj/item/clothing/neck/roguetown/chaincoif/iron
 
 /datum/anvil_recipe/armor/ichainglove
-	name = "Chain gauntlets (x2)"
-	recipe_name = "two pairs of Chain Gauntlets"
+	name = "Chain Gauntlets (x2)"
+	recipe_name = "two pairs of chain gauntlets"
 	req_bar = /obj/item/ingot/iron
 	created_item = /obj/item/clothing/gloves/roguetown/chain/iron
 	createmultiple = TRUE
@@ -73,9 +72,8 @@
 	req_bar = /obj/item/ingot/iron
 	created_item = /obj/item/clothing/suit/roguetown/armor/chainmail/iron
 
-
 /datum/anvil_recipe/armor/iplate
-	name = "Plate armor (3)"
+	name = "Plate Armor (+I)"
 	recipe_name = "heavy armor made of iron plates"
 	req_bar = /obj/item/ingot/iron
 	additional_items = list(/obj/item/ingot/iron,/obj/item/ingot/iron)
@@ -83,21 +81,21 @@
 	craftdiff = 1
 
 /datum/anvil_recipe/armor/iron/platehelmet
-	name = "Plate helmet (2)"
+	name = "Plate Helmet (+I)"
 	recipe_name = "a heavy iron helmet"
 	additional_items = list(/obj/item/ingot/iron)
 	created_item = /obj/item/clothing/head/roguetown/helmet/heavy/ironplate
 	craftdiff = 1
 
 /datum/anvil_recipe/armor/iron/pothelmet
-	name = "Pot helmet"
+	name = "Pot Helmet"
 	recipe_name = "a sturdy iron helmet"
 	created_item = /obj/item/clothing/head/roguetown/helmet/ironpot
 	craftdiff = 1
 
 /datum/anvil_recipe/armor/platemask
-	name = "Face mask"
-	recipe_name = "a Face Mask"
+	name = "Face Mask"
+	recipe_name = "a mask of iron"
 	req_bar = /obj/item/ingot/iron
 	created_item = /obj/item/clothing/mask/rogue/facemask
 	createmultiple = TRUE
@@ -112,14 +110,14 @@
 	craftdiff = 0
 
 /datum/anvil_recipe/armor/platebootlight
-	name = "Light plate boots"
-	recipe_name = "a pair of Light Plate Boots"
+	name = "Light Plate Boots"
+	recipe_name = "a pair of light plate boots"
 	req_bar = /obj/item/ingot/iron
 	created_item = /obj/item/clothing/shoes/roguetown/boots/armor/light
 
 /datum/anvil_recipe/armor/iron/nasal_helmet
 	name = "Nasal helmet"
-	recipe_name = "a Nasal helmet"
+	recipe_name = "a nasal helmet"
 	created_item = /obj/item/clothing/head/roguetown/helmet/nasal
 	craftdiff = 2
 
@@ -129,7 +127,7 @@
 	created_item = /obj/item/clothing/head/roguetown/helmet/skullcap
 
 /datum/anvil_recipe/armor/splint
-	name = "Splint Armor (2h)"
+	name = "Splint Armor (+2H)"
 	recipe_name = "durable light armor"
 	req_bar = /obj/item/ingot/iron
 	additional_items = list(/obj/item/natural/hide, /obj/item/natural/hide)
@@ -137,46 +135,45 @@
 	craftdiff = 1
 
 // --------- STEEL -----------
-
 /datum/anvil_recipe/armor/bevor
 	name = "Bevor"
-	recipe_name = "a Bevor"
+	recipe_name = "a bevor"
 	req_bar = /obj/item/ingot/steel
 	created_item = /obj/item/clothing/neck/roguetown/bevor
 	craftdiff = 2
 
 /datum/anvil_recipe/armor/brigadine
-	name = "Brigandine (3) (c)"
-	recipe_name = "a Brigandine"
+	name = "Brigandine (+2S, +C)"
+	recipe_name = "a set of brigandine"
 	req_bar = /obj/item/ingot/steel
 	additional_items = list(/obj/item/ingot/steel, /obj/item/ingot/steel, /obj/item/natural/cloth)
 	created_item = /obj/item/clothing/suit/roguetown/armor/brigandine
 	craftdiff = 3
 
 /datum/anvil_recipe/armor/helmetbuc
-	name = "Bucket helmet"
-	recipe_name = "a Bucket Helmet"
+	name = "Bucket Helmet"
+	recipe_name = "a bucket helmet"
 	req_bar = /obj/item/ingot/steel
 	created_item = (/obj/item/clothing/head/roguetown/helmet/heavy/bucket)
 	craftdiff = 2
 
 /datum/anvil_recipe/armor/chainleg
-	name = "Chain chausses"
-	recipe_name = "a pair of Chain Chausses"
+	name = "Chain Chausses"
+	recipe_name = "a pair of chain chausses"
 	req_bar = /obj/item/ingot/steel
 	created_item = /obj/item/clothing/under/roguetown/chainlegs
 	craftdiff = 2
 
 /datum/anvil_recipe/armor/chaincoif
-	name = "Chain coif"
-	recipe_name = "a Chain Coif"
+	name = "Chain Coif"
+	recipe_name = "a coif of maille"
 	req_bar = /obj/item/ingot/steel
 	created_item = /obj/item/clothing/neck/roguetown/chaincoif
 	craftdiff = 2
 
 /datum/anvil_recipe/armor/chainglove
-	name = "Chain gauntlets x2"
-	recipe_name = "two pairs of Chain Gauntlets"
+	name = "Chain Gauntlets (x2)"
+	recipe_name = "two pairs of chain gauntlets"
 	req_bar = /obj/item/ingot/steel
 	created_item = /obj/item/clothing/gloves/roguetown/chain
 	createmultiple = TRUE
@@ -185,97 +182,96 @@
 
 /datum/anvil_recipe/armor/cuirass
 	name = "Cuirass"
-	recipe_name = "a Cuirass"
+	recipe_name = "a cuirass"
 	req_bar = /obj/item/ingot/steel
 	created_item = /obj/item/clothing/suit/roguetown/armor/cuirass
 	craftdiff = 2
 
 /datum/anvil_recipe/armor/platemask/steel
-	name = "Face mask"
-	recipe_name = "a Face Mask"
+	name = "Steel Mask"
+	recipe_name = "a mask of steel"
 	req_bar = /obj/item/ingot/steel
 	created_item = (/obj/item/clothing/mask/rogue/facemask/steel)
 	craftdiff = 2
 
 /datum/anvil_recipe/armor/halfplate
-	name = "Half-plate armor (3)"
-	recipe_name = "a Half-Plate Armor"
+	name = "Half-Plate Armor (+2S)"
+	recipe_name = "a partial set of plate armor"
 	req_bar = /obj/item/ingot/steel
-	additional_items = list(/obj/item/ingot/steel,/obj/item/ingot/steel)
+	additional_items = list(/obj/item/ingot/steel, /obj/item/ingot/steel)
 	created_item = /obj/item/clothing/suit/roguetown/armor/plate
 	craftdiff = 3
 
 /datum/anvil_recipe/armor/haubergeon
 	name = "Haubergeon"
-	recipe_name = "a Haubergeon"
+	recipe_name = "a haubergeon"
 	req_bar = /obj/item/ingot/steel
 	created_item = /obj/item/clothing/suit/roguetown/armor/chainmail
 	craftdiff = 2
 
 /datum/anvil_recipe/armor/hauberk
-	name = "Hauberk (2)"
-	recipe_name = "a Hauberk"
+	name = "Hauberk (+S)"
+	recipe_name = "a hauberk"
 	req_bar = /obj/item/ingot/steel
 	additional_items = list(/obj/item/ingot/steel)
 	created_item = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk
 	craftdiff = 3
 
 /datum/anvil_recipe/armor/helmetkettle
-	name = "Kettle helmet"
-	recipe_name = "a Kettle Helmet"
+	name = "Kettle Helmet"
+	recipe_name = "a kettle helmet"
 	req_bar = /obj/item/ingot/steel
 	created_item = /obj/item/clothing/head/roguetown/helmet/kettle
 	craftdiff = 2
 
 /datum/anvil_recipe/armor/helmetslitkettle
-	name = "Slitted Kettle helmet"
+	name = "Slitted Kettle Helmet"
 	recipe_name = "a slitted kettle helmets"
 	req_bar = /obj/item/ingot/steel
 	created_item = /obj/item/clothing/head/roguetown/helmet/kettle/slit
 	craftdiff = 2
 
 /datum/anvil_recipe/armor/froghelmet
-	name = "Frog helmet"
-	recipe_name = "a frog helmet"
+	name = "Frog Helmet"
+	recipe_name = "a froggemund helmet"
 	req_bar = /obj/item/ingot/steel
 	created_item = (/obj/item/clothing/head/roguetown/helmet/heavy/frog)
 	craftdiff = 2
 
 /datum/anvil_recipe/armor/helmetknight
-	name = "Knight's helmet (2)"
-	recipe_name = "a Knight's Helmet"
+	name = "Knight's Helmet (+S)"
+	recipe_name = "a knight's helmet"
 	req_bar = /obj/item/ingot/steel
 	additional_items = list(/obj/item/ingot/steel)
 	created_item = (/obj/item/clothing/head/roguetown/helmet/visored/knight)
 	craftdiff = 3
 
-
 /datum/anvil_recipe/armor/hounskull
-	name = "Hounskull helmet (3)"
-	recipe_name = "a Hounskull Helmet"
+	name = "Hounskull Helmet (+2S)"
+	recipe_name = "a hounskull Hhlmet"
 	req_bar = /obj/item/ingot/steel
 	additional_items = list(/obj/item/ingot/steel, /obj/item/ingot/steel)
 	created_item = (/obj/item/clothing/head/roguetown/helmet/visored/hounskull)
 	craftdiff = 4
 
 /datum/anvil_recipe/armor/platefull
-	name = "Plate armor (4)"
-	recipe_name = "a Full-Plate Armor"
+	name = "Plate Armor (+3S)"
+	recipe_name = "a complete set of plate armor"
 	req_bar = /obj/item/ingot/steel
 	additional_items = list(/obj/item/ingot/steel,/obj/item/ingot/steel,/obj/item/ingot/steel)
 	created_item = /obj/item/clothing/suit/roguetown/armor/plate/full
 	craftdiff = 4
 
 /datum/anvil_recipe/armor/platebracer
-	name = "Plate vambraces"
-	recipe_name = "Plate Vambraces"
+	name = "Plate Vambraces"
+	recipe_name = "plated vambraces"
 	req_bar = /obj/item/ingot/steel
 	created_item = /obj/item/clothing/wrists/roguetown/bracers
 	craftdiff = 3
 
 /datum/anvil_recipe/armor/plateleg
-	name = "Plate chausses x2"
-	recipe_name = "a couple of Plate Chausses"
+	name = "Plate Chausses (x2)"
+	recipe_name = "a pair of plated chausses"
 	req_bar = /obj/item/ingot/steel
 	created_item = /obj/item/clothing/under/roguetown/platelegs
 	createmultiple = TRUE
@@ -283,22 +279,22 @@
 	craftdiff = 3
 
 /datum/anvil_recipe/armor/plateglove
-	name = "Plate gauntlets"
-	recipe_name = "a pair of Plate Gauntlets"
+	name = "Plate Gauntlets"
+	recipe_name = "a pair of plated gauntlets"
 	req_bar = /obj/item/ingot/steel
 	created_item = /obj/item/clothing/gloves/roguetown/plate
 	craftdiff = 3
 
 /datum/anvil_recipe/armor/plateboot
-	name = "Plated boots"
-	recipe_name = "some Plated Boots"
+	name = "Plated Boots"
+	recipe_name = "some plated boots"
 	req_bar = /obj/item/ingot/steel
 	created_item = /obj/item/clothing/shoes/roguetown/boots/armor
 	craftdiff = 3
 
 /datum/anvil_recipe/armor/helmetsall
 	name = "Sallet"
-	recipe_name = "a Sallet"
+	recipe_name = "a sallet"
 	req_bar = /obj/item/ingot/steel
 	created_item = /obj/item/clothing/head/roguetown/helmet/sallet
 	craftdiff = 2
@@ -312,50 +308,50 @@
 
 /datum/anvil_recipe/armor/scalemail
 	name = "Scalemail"
-	recipe_name = "a Scalemail"
+	recipe_name = "a set of scalemail"
 	req_bar = /obj/item/ingot/steel
 	additional_items = list(/obj/item/ingot/steel)
 	created_item = /obj/item/clothing/suit/roguetown/armor/medium/scale
 	craftdiff = 3
 
 /datum/anvil_recipe/armor/helmetsallv
-	name = "Visored sallet (2)"
-	recipe_name = "a Visored Sallet"
+	name = "Visored Sallet (+S)"
+	recipe_name = "a visored sallet"
 	req_bar = /obj/item/ingot/steel
 	additional_items = list(/obj/item/ingot/steel)
 	created_item = (/obj/item/clothing/head/roguetown/helmet/visored/sallet)
 	craftdiff = 3
 
 /datum/anvil_recipe/armor/decoratedhelmetknight
-	name = "Decorated Knight's Helmet (2) (c)"
+	name = "Decorated Knight's Helmet (+S, +C)"
 	req_bar = /obj/item/ingot/steel
-	additional_items = list(/obj/item/ingot/steel,/obj/item/natural/cloth)
+	additional_items = list(/obj/item/ingot/steel, /obj/item/natural/cloth)
 	created_item = /obj/item/clothing/head/roguetown/helmet/heavy/decorated/knight
 	craftdiff = 4
 
 /datum/anvil_recipe/armor/decoratedhelmetpig
-	name = "Decorated Pigface Helmet (2) (c)"
+	name = "Decorated Pigface Helmet (+S, +C)"
 	req_bar = /obj/item/ingot/steel
-	additional_items = list(/obj/item/ingot/steel,/obj/item/natural/cloth)
+	additional_items = list(/obj/item/ingot/steel, /obj/item/natural/cloth)
 	created_item = /obj/item/clothing/head/roguetown/helmet/heavy/decorated/hounskull
 	craftdiff = 3
 
 /datum/anvil_recipe/armor/decoratedhelmetbuc
-	name = "Decorated Bucket Helmet (2) (c)"
+	name = "Decorated Bucket Helmet (+S, +C)"
 	req_bar = /obj/item/ingot/steel
-	additional_items = list(/obj/item/ingot/steel,/obj/item/natural/cloth)
+	additional_items = list(/obj/item/ingot/steel, /obj/item/natural/cloth)
 	created_item = /obj/item/clothing/head/roguetown/helmet/heavy/decorated/bucket
 	craftdiff = 3
 
 /datum/anvil_recipe/armor/decoratedhelmetbucgold
-	name = "Decorated Gold-Trimmed Bucket Helmet (3) (c)"
+	name = "Decorated Gold-Trimmed Bucket Helmet (+S, +G, +C)"
 	req_bar = /obj/item/ingot/steel
-	additional_items = list(/obj/item/ingot/steel,/obj/item/ingot/gold,/obj/item/natural/cloth)
+	additional_items = list(/obj/item/ingot/steel, /obj/item/ingot/gold, /obj/item/natural/cloth)
 	created_item = /obj/item/clothing/head/roguetown/helmet/heavy/decorated/golden
 	craftdiff = 3
 
 /datum/anvil_recipe/armor/decoratedbascinet
-	name = "Decorated Bascinet (c)"
+	name = "Decorated Bascinet (+C)"
 	recipe_name = "a decorated bascinet"
 	req_bar = /obj/item/ingot/steel
 	additional_items = list(/obj/item/ingot/steel,/obj/item/natural/cloth)
@@ -363,9 +359,9 @@
 	craftdiff = 2
 	i_type = "Armor"
 
-//Kaizoku Smithing content. I humbly ask for help; A way in which only people with the trait "Kaizoku", being the ones able to make Kaizoku weapons and armor. In another hand,
-//they cannot make most (exceptions; the objects that have no abyssariad alternative) armors and weapons.
 
+//Kaizoku Smithing content. I humbly ask for help; A way in which only people with the trait "Kaizoku", being the ones able to make Kaizoku weapons and armor. In another hand,
+	//they cannot make most (exceptions; the objects that have no abyssariad alternative) armors and weapons.
 //'armor'
 /datum/anvil_recipe/armor/nanbando
 	name = "Barbarian half-plate (3)"

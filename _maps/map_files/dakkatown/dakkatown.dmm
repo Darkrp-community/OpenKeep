@@ -16,7 +16,7 @@
 	name = "Chaos Gemerald";
 	desc = "It feels warm to the touch."
 	},
-/obj/structure/closet/crate/chest/neu_fancy{
+/obj/structure/closet/crate/chest/gold{
 	locked = 1;
 	lockid = "sheriff"
 	},
@@ -449,7 +449,7 @@
 /area/rogue/indoors/town/apothecary)
 "bD" = (
 /obj/item/clothing/wrists/roguetown/bracers/leather,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/indoors/shelter/town/sargoth)
 "bE" = (
@@ -563,7 +563,7 @@
 /obj/item/needle,
 /obj/item/needle,
 /obj/item/needle,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church)
 "cb" = (
@@ -1179,8 +1179,8 @@
 "ey" = (
 /obj/item/rogueweapon/hoe,
 /obj/item/rogueweapon/sickle,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/apple,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/apple,
 /obj/item/rogueweapon/thresher,
 /obj/structure/closet/crate/chest/old_crate,
 /turf/open/floor/rogue/wood,
@@ -1451,7 +1451,7 @@
 /obj/structure/table/wood/plain,
 /obj/item/reagent_containers/food/snacks/produce/dry_westleach,
 /obj/item/reagent_containers/food/snacks/produce/dry_westleach,
-/obj/item/neuFarm/seed/westleach,
+/obj/item/farming/seed/westleach,
 /obj/item/reagent_containers/food/snacks/grown/nettle,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/apothecary)
@@ -1818,7 +1818,7 @@
 /area/rogue/outdoors/town)
 "gO" = (
 /obj/effect/decal/cleanable/dirt/cobweb/cobweb2,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/greenstone,
 /area/rogue/under/town/ruin)
 "gQ" = (
@@ -1925,7 +1925,7 @@
 /obj/item/roguekey/apartments/apartment2,
 /obj/item/roguekey/apartments/apartment3,
 /obj/item/roguekey/apartments/apartment4,
-/obj/structure/closet/crate/chest/neu_fancy{
+/obj/structure/closet/crate/chest/gold{
 	lockid = "archive";
 	locked = 1
 	},
@@ -2615,7 +2615,7 @@
 /area/rogue/indoors/town)
 "jV" = (
 /obj/item/soap,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/town/sewer)
 "jW" = (
@@ -3412,7 +3412,7 @@
 /area/rogue/indoors/town/manor)
 "mY" = (
 /obj/machinery/light/rogue/wallfire/candle/l,
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /turf/open/floor/rogue/ruinedwood{
 	icon_state = "horzw"
 	},
@@ -3691,7 +3691,7 @@
 /area/rogue/outdoors/town/roofs)
 "oc" = (
 /obj/item/reagent_containers/glass/cup/silver,
-/obj/structure/closet/crate/chest/neu_fancy{
+/obj/structure/closet/crate/chest/gold{
 	lockid = "steward";
 	locked = 1
 	},
@@ -4026,7 +4026,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town/church/chapel)
 "pn" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
@@ -5153,7 +5153,7 @@
 /turf/open/floor/rogue/ruinedwood/chevron,
 /area/rogue/indoors/town/manor)
 "tG" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/tile,
 /area/rogue/indoors/town/garrison)
 "tH" = (
@@ -5316,7 +5316,7 @@
 /area/rogue/under/town/basement)
 "un" = (
 /obj/item/storage/keyring,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/town/sewer)
 "up" = (
@@ -5575,7 +5575,7 @@
 /obj/item/storage/keyring,
 /obj/item/roguekey/garrison,
 /obj/item/roguekey/dungeon,
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/indoors/town/cell)
 "vq" = (
@@ -5738,7 +5738,7 @@
 	pixel_x = -3
 	},
 /obj/item/reagent_containers/glass/bottle/rogue/redwine,
-/obj/structure/closet/crate/chest/neu_fancy{
+/obj/structure/closet/crate/chest/gold{
 	lockid = "doctor";
 	locked = 1
 	},
@@ -5997,7 +5997,7 @@
 /area/rogue/indoors/town/church)
 "wQ" = (
 /obj/item/book/rogue/bibble,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/ruinedwood/chevron,
 /area/rogue/indoors/town/church)
 "wR" = (
@@ -6524,7 +6524,7 @@
 "yX" = (
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town/church)
 "yY" = (
@@ -6621,7 +6621,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/under/town/sewer)
 "zu" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/indoors/town/dwarfin)
 "zv" = (
@@ -6662,7 +6662,7 @@
 /obj/item/natural/cloth,
 /obj/item/natural/cloth,
 /obj/item/reagent_containers/powder/ozium,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/church)
 "zD" = (
@@ -6790,7 +6790,7 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/manor)
 "Af" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/powder/ozium,
 /obj/item/reagent_containers/powder/ozium,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -7235,7 +7235,7 @@
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/town/sewer)
 "BS" = (
-/obj/structure/closet/crate/chest/neu_fancy{
+/obj/structure/closet/crate/chest/gold{
 	lockid = "elder";
 	locked = 1
 	},
@@ -7758,7 +7758,7 @@
 /obj/item/candle/yellow,
 /obj/item/candle/yellow,
 /obj/item/candle/yellow,
-/obj/structure/closet/crate/chest/neu_fancy{
+/obj/structure/closet/crate/chest/gold{
 	locked = 1;
 	lockid = "hpriest"
 	},
@@ -7925,7 +7925,7 @@
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town/dwarfin)
 "Et" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/roguecoin/silver/pile,
 /turf/open/floor/rogue/blocks/newstone/alt,
 /area/rogue/indoors/town)
@@ -7961,7 +7961,7 @@
 /area/rogue/indoors/town/manor)
 "EA" = (
 /obj/item/ingot/iron,
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /turf/open/floor/rogue/blocks/stonered/tiny,
 /area/rogue/indoors/town/dwarfin)
 "EB" = (
@@ -8272,7 +8272,7 @@
 /turf/open/floor/rogue/tile/masonic/inverted,
 /area/rogue/indoors/town/manor)
 "FI" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
 /obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
@@ -8376,7 +8376,7 @@
 /area/rogue/indoors/town/church/chapel)
 "FZ" = (
 /obj/item/reagent_containers/glass/bottle/rogue/water,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/town/sewer)
 "Ga" = (
@@ -8643,7 +8643,7 @@
 	name = "Chaos Gemerald";
 	desc = "It feels warm to the touch."
 	},
-/obj/structure/closet/crate/chest/neu_fancy{
+/obj/structure/closet/crate/chest/gold{
 	lockid = "lord";
 	locked = 1
 	},
@@ -9037,7 +9037,7 @@
 /turf/open/floor/rogue/ruinedwood/chevron,
 /area/rogue/indoors/town)
 "IF" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/roguecoin/copper/pile,
 /obj/machinery/light/rogue/wallfire/candle/blue,
 /turf/open/floor/rogue/blocks/newstone/alt,
@@ -9564,7 +9564,7 @@
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave)
 "Kz" = (
-/obj/structure/closet/crate/chest/neu_fancy{
+/obj/structure/closet/crate/chest/gold{
 	lockid = "nightman";
 	locked = 1
 	},
@@ -9614,7 +9614,7 @@
 /area/rogue/indoors/town/tavern)
 "KJ" = (
 /obj/item/clothing/mask/cigarette/rollie/nicotine,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/ruinedwood/turned,
 /area/rogue/indoors/shelter/town/sargoth)
 "KK" = (
@@ -9793,7 +9793,7 @@
 /obj/item/natural/cloth,
 /obj/item/natural/cloth,
 /obj/item/natural/cloth,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/herringbone,
 /area/rogue/indoors/town/bath)
 "Ly" = (
@@ -9814,7 +9814,7 @@
 /area/rogue/indoors/town/bath)
 "LA" = (
 /obj/item/reagent_containers/glass/cup/golden,
-/obj/structure/closet/crate/chest/neu_fancy{
+/obj/structure/closet/crate/chest/gold{
 	lockid = "manor";
 	locked = 1
 	},
@@ -10105,7 +10105,7 @@
 "MJ" = (
 /obj/item/natural/cloth,
 /obj/item/natural/cloth,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town/church)
 "MK" = (
@@ -10513,7 +10513,7 @@
 /turf/open/floor/rogue/plank/h,
 /area/rogue/outdoors/town)
 "Ol" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town)
 "Om" = (
@@ -11217,7 +11217,7 @@
 /area/rogue/under/town/basement)
 "QP" = (
 /obj/item/reagent_containers/glass/cup/golden,
-/obj/structure/closet/crate/chest/neu_fancy{
+/obj/structure/closet/crate/chest/gold{
 	lockid = "hand";
 	locked = 1
 	},
@@ -11382,7 +11382,7 @@
 /obj/item/natural/cloth,
 /obj/item/natural/cloth,
 /obj/item/needle/thorn,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/town/sewer)
 "Ru" = (
@@ -12188,7 +12188,7 @@
 /area/rogue/outdoors/town)
 "Ut" = (
 /obj/item/roguekey/blacksmith,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/dwarfin)
 "Uu" = (
@@ -12269,7 +12269,7 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/manor)
 "UO" = (
-/obj/structure/closet/crate/chest/neu_fancy,
+/obj/structure/closet/crate/chest/gold,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/manor)
 "UP" = (
@@ -13002,7 +13002,7 @@
 "XE" = (
 /obj/machinery/light/rogue/wallfire/candle/blue,
 /obj/item/reagent_containers/powder,
-/obj/structure/closet/crate/chest/neu_fancy{
+/obj/structure/closet/crate/chest/gold{
 	lockid = "tower";
 	locked = 1
 	},
@@ -13147,7 +13147,7 @@
 "Ye" = (
 /obj/item/rogueweapon/knife/dagger/steel/special,
 /obj/item/clothing/mask/rogue/facemask,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/town/theatre)
 "Yf" = (
@@ -13341,7 +13341,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/town)
 "YS" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /turf/open/floor/rogue/ruinedwood,
 /area/rogue/indoors/town)
 "YT" = (
@@ -13365,7 +13365,7 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/manor)
 "YW" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/glass/cup/wooden,
 /turf/open/floor/rogue/blocks,
 /area/rogue/indoors/town/shop)
@@ -13554,7 +13554,7 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/outdoors/town)
 "ZD" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/roguekey/houses/house1,
 /obj/item/roguekey/houses/house2,
 /obj/item/roguekey/houses/house3,
@@ -13673,7 +13673,7 @@
 /turf/open/floor/rogue/wood/nosmooth,
 /area/rogue/indoors/town/manor)
 "ZY" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /turf/open/floor/rogue/ruinedwood{
 	icon_state = "horzw"
 	},

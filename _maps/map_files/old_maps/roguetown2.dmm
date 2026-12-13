@@ -2392,9 +2392,9 @@
 /area/rogue/indoors/town/manor)
 "iv" = (
 /obj/structure/closet/crate/chest,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/wheat,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
 "iw" = (
@@ -2403,13 +2403,13 @@
 /area/rogue/indoors)
 "ix" = (
 /obj/structure/closet/crate/chest,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/wheat,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
 "iy" = (
@@ -2421,11 +2421,11 @@
 /area/rogue/indoors/town/manor)
 "iz" = (
 /obj/structure/closet/crate/chest,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
 "iA" = (
@@ -2627,10 +2627,10 @@
 /area/rogue/indoors/town/manor)
 "jh" = (
 /obj/structure/closet/crate/chest,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/westleach,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/westleach,
 /obj/item/clothing/mask/cigarette/pipe/westman,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/indoors)
@@ -4659,7 +4659,7 @@
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/garrison)
 "pE" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/roguekey/roomhunt,
 /obj/item/roguekey/roomiv{
 	lockid = "roomvi";
@@ -11635,7 +11635,7 @@
 	},
 /area/rogue/indoors/town/tavern)
 "Pj" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/candle/yellow,
 /obj/item/candle/yellow,
 /obj/item/candle/yellow,

@@ -5793,10 +5793,10 @@
 /area/rogue)
 "asb" = (
 /obj/structure/closet/crate/chest,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/westleach,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/westleach,
 /obj/item/clothing/mask/cigarette/pipe/westman,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/rtfield)
@@ -11841,9 +11841,9 @@
 /area/rogue/indoors)
 "dLz" = (
 /obj/structure/closet/crate/chest,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/wheat,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/rtfield)
 "dOQ" = (
@@ -13292,13 +13292,13 @@
 /area/rogue/indoors)
 "qFN" = (
 /obj/structure/closet/crate/chest,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/oat,
-/obj/item/neuFarm/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/oat,
+/obj/item/farming/seed/wheat,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/rtfield)
 "qGb" = (
@@ -13866,11 +13866,11 @@
 /area/rogue/outdoors/woods)
 "ver" = (
 /obj/structure/closet/crate/chest,
-/obj/item/neuFarm/seed/wheat,
-/obj/item/neuFarm/seed/apple,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
-/obj/item/neuFarm/seed/westleach,
+/obj/item/farming/seed/wheat,
+/obj/item/farming/seed/apple,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
+/obj/item/farming/seed/westleach,
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/rtfield)
 "vga" = (

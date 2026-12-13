@@ -175,7 +175,7 @@
 /area/rogue/outdoors/spidercave)
 "sg" = (
 /obj/item/reagent_containers/glass/bottle/rogue/poison,
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/bog)
 "sP" = (

@@ -111,7 +111,7 @@
 /area/rogue/under/catacombs/dwarfoutpost/orcy)
 "hz" = (
 /obj/structure/rack/rogue,
-/obj/item/rogueweapon/pick/paxe/neu,
+/obj/item/rogueweapon/pick/paxe,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/catacombs/dwarfoutpost/orcy)
 "hJ" = (
@@ -373,7 +373,7 @@
 /turf/open/floor/rogue/herringbone,
 /area/rogue/under/catacombs/dwarfoutpost/orcy)
 "zg" = (
-/obj/structure/closet/crate/chest/neu,
+/obj/structure/closet/crate/chest,
 /obj/item/reagent_containers/powder/salt,
 /obj/item/reagent_containers/powder/salt,
 /turf/open/floor/rogue/concrete,
@@ -524,7 +524,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/catacombs/dwarfoutpost/orcy)
 "La" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/effect/spawner/roguemap/loot/jewelry,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/under/catacombs/dwarfoutpost/orcy)
@@ -574,7 +574,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/catacombs/dwarfoutpost/orcy)
 "Pp" = (
-/obj/item/rogueweapon/pick/paxe/neu,
+/obj/item/rogueweapon/pick/paxe,
 /turf/open/floor/rogue/metal,
 /area/rogue/under/catacombs/dwarfoutpost/orcy)
 "Pw" = (
@@ -648,7 +648,7 @@
 	},
 /area/rogue/under/catacombs/dwarfoutpost/orcy)
 "SX" = (
-/obj/structure/closet/crate/chest/neu_iron,
+/obj/structure/closet/crate/chest/iron,
 /obj/item/riddleofsteel,
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/catacombs/dwarfoutpost/orcy)

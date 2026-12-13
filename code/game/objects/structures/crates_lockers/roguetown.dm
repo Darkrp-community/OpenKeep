@@ -2,8 +2,8 @@
 	name = "chest"
 	desc = ""
 	icon = 'icons/roguetown/misc/structure.dmi'
-	icon_state = "chestweird2"
-	base_icon_state = "chestweird2"
+	icon_state = "chest2s"
+	base_icon_state = "chest2s"
 	drag_slowdown = 2
 	open_sound = 'sound/misc/chestopen.ogg'
 	close_sound = 'sound/misc/chestclose.ogg'
@@ -24,6 +24,11 @@
 /obj/structure/closet/crate/chest/gold
 	icon_state = "chestweird1"
 	base_icon_state = "chestweird1"
+
+/obj/structure/closet/crate/chest/iron
+	name = "reinforced chest"
+	icon_state = "chestweird2"
+	base_icon_state = "chestweird2"
 
 //obj/structure/closet/crate/chest/Initialize(mapload)
 //	. = ..()
@@ -138,7 +143,6 @@
 	dir = SOUTH
 	pixel_y = 16
 
-// When players exit the round via boat, their items get transported here
 /obj/structure/closet/crate/chest/lostandfound
 	desc = "An incredibly sturdy chest; the Guild can afford the best materials after all."
 	anchored = 1
@@ -152,21 +156,6 @@
 	open_sound = 'sound/items/book_open.ogg'
 	open_sound = 'sound/items/book_close.ogg'
 	close_sound = 'sound/items/book_close.ogg'
-
-/obj/structure/closet/crate/chest/neu
-	name = "sturdy oak chest"
-	icon_state = "chest_neu"
-	base_icon_state = "chest_neu"
-
-/obj/structure/closet/crate/chest/neu_iron
-	name = "reinforced chest"
-	icon_state = "chestiron_neu"
-	base_icon_state = "chestiron_neu"
-
-/obj/structure/closet/crate/chest/neu_fancy
-	name = "fancy chest"
-	icon_state = "chestfancy_neu"
-	base_icon_state = "chestfancy_neu"
 
 /obj/structure/closet/crate/chest/old_crate
 	name = "old crate"

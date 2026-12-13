@@ -1,4 +1,4 @@
-/obj/item/neuFarm/seed
+/obj/item/farming/seed
 	name = "seeds"
 	icon = 'modular/Neu_Farming/icons/produce.dmi'
 	icon_state = "seeds"
@@ -9,7 +9,7 @@
 	var/plant_def_type
 	var/seed_identity = "some seed"
 
-/obj/item/neuFarm/seed/Initialize()
+/obj/item/farming/seed/Initialize()
 	. = ..()
 	if(plant_def_type)
 		var/datum/plant_def/def = GLOB.plant_defs[plant_def_type]
@@ -17,14 +17,14 @@
 	if(icon_state == "seeds")
 		icon_state = "seeds[rand(1,3)]"
 
-/obj/item/neuFarm/seed/Crossed(mob/living/L)
+/obj/item/farming/seed/Crossed(mob/living/L)
 	. = ..()
 	// Chance to destroy the seed as it's being stepped on
 	if(prob(10) && istype(L))
 		playsound(loc,"plantcross", 40, FALSE)
 		qdel(src)
 
-/obj/item/neuFarm/seed/examine(mob/user)
+/obj/item/farming/seed/examine(mob/user)
 	. = ..()
 	var/show_real_identity = FALSE
 	if(isliving(user))
@@ -40,7 +40,7 @@
 	if(show_real_identity)
 		. += span_info("I can tell these are [seed_identity]")
 
-/obj/item/neuFarm/seed/attack_turf(turf/T, mob/living/user)
+/obj/item/farming/seed/attack_turf(turf/T, mob/living/user)
 	var/obj/structure/soil/soil = get_soil_on_turf(T)
 	if(soil)
 		try_plant_seed(user, soil)
@@ -55,7 +55,7 @@
 		return
 	. = ..()
 
-/obj/item/neuFarm/seed/proc/try_plant_seed(mob/living/user, obj/structure/soil/soil)
+/obj/item/farming/seed/proc/try_plant_seed(mob/living/user, obj/structure/soil/soil)
 	if(soil.plant)
 		to_chat(user, span_warning("There is already something planted in \the [soil]!"))
 		return
@@ -65,89 +65,89 @@
 	soil.insert_plant(GLOB.plant_defs[plant_def_type])
 	qdel(src)
 
-/obj/item/neuFarm/seed/wheat
+/obj/item/farming/seed/wheat
 	seed_identity = "wheat seeds"
 	plant_def_type = /datum/plant_def/wheat
 
-/obj/item/neuFarm/seed/oat
+/obj/item/farming/seed/oat
 	seed_identity = "oat seeds"
 	plant_def_type = /datum/plant_def/oat
 	color = "#a3eca3"
 
-/obj/item/neuFarm/seed/apple
+/obj/item/farming/seed/apple
 	seed_identity = "apple seeds"
 	plant_def_type = /datum/plant_def/apple
 
-/obj/item/neuFarm/seed/westleach
+/obj/item/farming/seed/westleach
 	seed_identity = "westleach leaf seeds"
 	plant_def_type = /datum/plant_def/pipeweed
 
-/obj/item/neuFarm/seed/swampleaf
+/obj/item/farming/seed/swampleaf
 	seed_identity = "swampweed seeds"
 	plant_def_type = /datum/plant_def/sweetleaf
 
-/obj/item/neuFarm/seed/berryrogue
+/obj/item/farming/seed/berryrogue
 	seed_identity = "berry seeds"
 	plant_def_type = /datum/plant_def/berry
 
-/obj/item/neuFarm/seed/poison_berries
+/obj/item/farming/seed/poison_berries
 	seed_identity = "berry seeds"
 	plant_def_type = /datum/plant_def/berry_poison
 
-/obj/item/neuFarm/seed/cabbage
+/obj/item/farming/seed/cabbage
 	seed_identity = "cabbage seeds"
 	plant_def_type = /datum/plant_def/cabbage
 
-/obj/item/neuFarm/seed/onion
+/obj/item/farming/seed/onion
 	seed_identity = "onion seeds"
 	color = "#fff2ca"
 	plant_def_type = /datum/plant_def/onion
-/obj/item/neuFarm/seed/potato
+/obj/item/farming/seed/potato
 	seed_identity = "potato seedlings"
 	plant_def_type = /datum/plant_def/potato
-/obj/item/neuFarm/seed/sunflower
+/obj/item/farming/seed/sunflower
 	seed_identity = "sunflower seeds"
 	plant_def_type = /datum/plant_def/sunflower
 
-/obj/item/neuFarm/seed/pear
+/obj/item/farming/seed/pear
 	seed_identity = "pear seeds"
 	plant_def_type = /datum/plant_def/pear
 
-/obj/item/neuFarm/seed/turnip
+/obj/item/farming/seed/turnip
 	seed_identity = "turnip seedlings"
 	plant_def_type = /datum/plant_def/turnip
 
-/obj/item/neuFarm/seed/fyritius
+/obj/item/farming/seed/fyritius
 	seed_identity = "fyritius seeds"
 	plant_def_type = /datum/plant_def/fyritiusflower
 
-/obj/item/neuFarm/seed/poppy
+/obj/item/farming/seed/poppy
 	seed_identity = "poppy seeds"
 	plant_def_type = /datum/plant_def/poppy
 
 /*
-/obj/item/neuFarm/seed/nut
+/obj/item/farming/seed/nut
 	seed_identity = "rocknut seeds"
 	plant_def_type = /datum/plant_def/nut
 
-/obj/item/neuFarm/seed/garlic
+/obj/item/farming/seed/garlic
 	seed_identity = "garlic seeds"
 	plant_def_type = /datum/plant_def/garlic
 
-/obj/item/neuFarm/seed/rice
+/obj/item/farming/seed/rice
 	seed_identity = "rice seeds"
 	plant_def_type = /datum/plant_def/rice
 
-/obj/item/neuFarm/seed/tea
+/obj/item/farming/seed/tea
 	seed_identity = "tea seeds"
 	plant_def_type = /datum/plant_def/tea
 
-/obj/item/neuFarm/seed/mycelium/amanita
+/obj/item/farming/seed/mycelium/amanita
 	seed_identity = "red mushroom spores"
 	plant_def_type = /datum/plant_def/amanita
 */
 
 
-/obj/item/neuFarm/seed/rice
+/obj/item/farming/seed/rice
 	seed_identity = "weeperstears seeds"
 	plant_def_type = /datum/plant_def/rice

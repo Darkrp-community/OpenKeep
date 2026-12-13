@@ -316,7 +316,7 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/cavelava)
 "hJ" = (
-/obj/structure/closet/crate/chest/neu_fancy,
+/obj/structure/closet/crate/chest/gold,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/item/roguestatue/gold/loot,
 /turf/open/floor/rogue/tile/kitchen,
@@ -469,7 +469,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/caves)
 "lZ" = (
-/obj/structure/closet/crate/chest/neu_fancy,
+/obj/structure/closet/crate/chest/gold,
 /obj/item/roguecoin/silver/pile,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/rogue/tile/kitchen,
@@ -647,7 +647,7 @@
 /turf/open/floor/rogue/dirt/road,
 /area/rogue/outdoors/caves)
 "qe" = (
-/obj/structure/closet/crate/chest/neu_fancy,
+/obj/structure/closet/crate/chest/gold,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/item/roguestatue/iron,
 /turf/open/floor/rogue/tile/kitchen,
@@ -819,7 +819,7 @@
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cavelava)
 "vV" = (
-/obj/structure/closet/crate/chest/neu_fancy,
+/obj/structure/closet/crate/chest/gold,
 /obj/item/roguecoin/copper/pile,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/rogue/tile/kitchen,
@@ -842,7 +842,7 @@
 /turf/open/floor/rogue/ruinedwood/turned/darker,
 /area/rogue/outdoors/caves)
 "wR" = (
-/obj/structure/closet/crate/chest/neu_fancy,
+/obj/structure/closet/crate/chest/gold,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/item/roguestatue/gold,
 /turf/open/floor/rogue/tile/kitchen,
@@ -1202,7 +1202,7 @@
 /turf/open/transparent/openspace,
 /area/rogue/outdoors/mountains)
 "HJ" = (
-/obj/structure/closet/crate/chest/neu_fancy,
+/obj/structure/closet/crate/chest/gold,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/item/roguecoin/copper/pile,
 /turf/open/floor/rogue/tile/kitchen,

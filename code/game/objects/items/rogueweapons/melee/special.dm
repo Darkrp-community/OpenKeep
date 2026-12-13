@@ -1,14 +1,15 @@
+// Lord's Sceptor.
+	// The King's answer to disobedience. Mind the shock.
 /obj/item/rogueweapon/lordscepter
-	force = 20
-	force_wielded = 20
-	possible_item_intents = list(/datum/intent/lordbash, /datum/intent/lord_electrocute, /datum/intent/lord_silence)
-	gripped_intents = list(/datum/intent/lordbash)
 	name = "master's rod"
 	desc = "Bend the knee."
 	icon_state = "scepter"
 	icon = 'icons/roguetown/weapons/32.dmi'
 	sharpness = IS_BLUNT
-	//dropshrink = 0.75
+	force = 20
+	force_wielded = 20
+	possible_item_intents = list(/datum/intent/lordbash, /datum/intent/lord_electrocute, /datum/intent/lord_silence)
+	gripped_intents = list(/datum/intent/lordbash)
 	wlength = WLENGTH_NORMAL
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_HIP
@@ -93,12 +94,14 @@
 				to_chat(H, "<span class='danger'>I feel a ringing in my ears as I'm silenced by the scepter!</span>")
 				return
 
+// Stunmace.
+	// Like a Stunbaton, but somehow more brutal.
 /obj/item/rogueweapon/mace/stunmace
-	force = 15
-	force_wielded = 15
 	name = "stunmace"
 	icon_state = "stunmace0"
-	desc = "A dwarven invention, a mace that bears tiny soul-gems that imbue the crown of the mace with lightning mana."
+	desc = "A dwarven mace whose crown - courtesy of enchanted soul-gems - crackles with lightning."
+	force = 15
+	force_wielded = 15
 	gripped_intents = null
 	w_class = WEIGHT_CLASS_NORMAL
 	possible_item_intents = list(/datum/intent/mace/strike/stunner, /datum/intent/mace/smash/stunner)
@@ -199,103 +202,3 @@
 		charge = 0
 		update_icon()
 		playsound(src, pick('sound/items/stunmace_toggle (1).ogg','sound/items/stunmace_toggle (2).ogg','sound/items/stunmace_toggle (3).ogg'), 100, TRUE)
-
-/obj/item/rogueweapon/tetsubishi //I humbly request someone to cook the 'jump' not causing damage.
-	name = "tetsubishi"
-	desc = "a sharp spike object used to slow down pursuer, often used by abyssariad shinobis, it has been massproduced and shipped to Heartfell."
-	icon_state = "tetsubishi"
-	icon = 'icons/roguetown/kaizoku/weapons/32.dmi'
-	force = 5
-	throwforce = 10
-	w_class = WEIGHT_CLASS_SMALL
-	block_chance = 0
-	armor_penetration = 5
-	sharpness = IS_SHARP
-	can_parry = FALSE
-	wlength = 6
-	sellprice = 1
-	has_inspect_verb = TRUE
-	parrysound = list('sound/combat/parry/parrygen.ogg')
-	anvilrepair = /datum/skill/craft/weaponsmithing
-	obj_flags = CAN_BE_HIT
-	blade_dulling = DULLING_BASH
-	max_integrity = 60
-	wdefense = 3
-	experimental_onhip = TRUE
-	experimental_onback = TRUE
-	embedding = list(
-		"embed_chance" = 60,
-		"embedded_pain_multiplier" = 1,
-		"embedded_fall_chance" = 0,
-	)
-	attack_verb = list("stabbed", "slashed", "sliced", "cut")
-	hitsound = 'sound/blank.ogg'
-	var/icon_prefix
-
-/obj/item/rogueweapon/tetsubishi/Initialize()
-	. = ..()
-	AddComponent(/datum/component/kaizoku/caltrop, 20, 30, 100, CALTROP_BYPASS_SHOES)
-
-/obj/item/rogueweapon/tetsubishi/Crossed(mob/living/L)
-	playsound(loc, 'sound/foley/flesh_rem2.ogg', TRUE)
-	return ..()
-
-/datum/component/kaizoku/caltrop //Less laggy alternative for the server-destroying OG caltrops.
-	var/min_damage
-	var/max_damage
-	var/probability
-	var/flags
-
-	var/cooldown = 0
-
-/datum/component/kaizoku/caltrop/Initialize(_min_damage = 0, _max_damage = 0, _probability = 100,  _flags = NONE)
-	min_damage = _min_damage
-	max_damage = max(_min_damage, _max_damage)
-	probability = _probability
-	flags = _flags
-
-	RegisterSignal(parent, list(COMSIG_MOVABLE_CROSSED), PROC_REF(Crossed))
-
-/datum/component/kaizoku/caltrop/proc/Crossed(datum/source, atom/movable/AM)
-	var/atom/A = parent
-	if(!prob(probability))
-		return
-
-	if(ishuman(AM))
-		var/mob/living/carbon/human/H = AM
-		if((flags & CALTROP_IGNORE_WALKERS) && H.m_intent == MOVE_INTENT_WALK)
-			return
-
-		var/picked_def_zone = pick(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
-		var/obj/item/bodypart/O = H.get_bodypart(picked_def_zone)
-		if(!istype(O))
-			return
-
-		var/feetCover = (H.wear_armor && (H.wear_armor.body_parts_covered & FEET)) || (H.wear_pants && (H.wear_pants.body_parts_covered & FEET))
-
-		if(!(flags & CALTROP_BYPASS_SHOES) && (H.shoes || feetCover))
-			return
-
-		if((H.movement_type & FLYING) || H.buckled)
-			return
-
-		var/damage = rand(min_damage, max_damage)
-		H.apply_damage(damage, BRUTE, picked_def_zone)
-
-
-		if(cooldown < world.time - 10) //cooldown to avoid message spam.
-			if(!H.incapacitated(ignore_restraints = TRUE))
-				H.visible_message("<span class='danger'>[H] steps on [A] as it pierces skin.</span>", \
-						"<span class='danger'>I feel my feet being pierced as I step on [A]!</span>")
-			else
-				H.visible_message("<span class='danger'>[H] slides their bodies on [A]!</span>", \
-						"<span class='danger'>I slide on [A]!</span>")
-
-			cooldown = world.time
-		H.Stun(60)
-
-/obj/item/throwing_star/ninja
-	name = "throwing star"
-	desc = "a simple distracting tool used to cause a commotion and bleeding so its user can scramble."
-	icon_state = "shuriken"
-	icon = 'icons/roguetown/kaizoku/weapons/32.dmi'

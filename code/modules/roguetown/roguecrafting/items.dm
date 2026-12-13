@@ -215,14 +215,14 @@
 	subtype_reqs = TRUE
 
 /datum/crafting_recipe/roguetown/sbaita
-	name = "sweetbait (a)"
+	name = "sweetbait (apple)"
 	result = /obj/item/bait/sweet
 	reqs = list(/obj/item/storage/roguebag = 1,
 				/obj/item/reagent_containers/food/snacks/produce/apple = 2)
 	subtype_reqs = TRUE
 
 /datum/crafting_recipe/roguetown/sbait
-	name = "sweetbait (b)"
+	name = "sweetbait (berry)"
 	result = /obj/item/bait/sweet
 	reqs = list(/obj/item/storage/roguebag = 1,
 				/obj/item/reagent_containers/food/snacks/produce/jacksberry = 2)
@@ -462,7 +462,7 @@
 /*========= LITERATURE CRAFTING ==========*/
 
 /datum/crafting_recipe/roguetown/paperscroll
-	name = "parchment scroll x5"
+	name = "parchment scroll (x5)"
 	result = list(/obj/item/paper/scroll,
 				/obj/item/paper/scroll,
 				/obj/item/paper/scroll,
@@ -513,7 +513,7 @@
 	craftdiff = 1
 
 /datum/crafting_recipe/roguetown/shinobiarrow
-	name = "shinobi arrow(5)"
+	name = "shinobi arrow (x5)"
 	result = list(/obj/item/ammo_casing/caseless/rogue/arrow/poison/fog,
 			/obj/item/ammo_casing/caseless/rogue/arrow/poison/fog,
 			/obj/item/ammo_casing/caseless/rogue/arrow/poison/fog,
@@ -526,7 +526,7 @@
 	req_islander = TRUE
 
 /datum/crafting_recipe/roguetown/shinobibolt
-	name = "sedative bolt(5)"
+	name = "sedative bolt (x5)"
 	result = list(/obj/item/ammo_casing/caseless/rogue/bolt/poison/fog,
 			/obj/item/ammo_casing/caseless/rogue/bolt/poison/fog,
 			/obj/item/ammo_casing/caseless/rogue/bolt/poison/fog,
