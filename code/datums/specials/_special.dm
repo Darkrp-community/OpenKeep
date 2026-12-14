@@ -34,6 +34,6 @@
 
 // debug verb TODO: REMOVE THIS
 /mob/new_player/verb/pick_special()
-	client.pref.picked_special = SSspecials.pick_special()
-	var/datum/special/S = SSspecials[client.pref.picked_special] // need to do this for spacemandmm to shut up
-	to_chat(user, "<span><b>Your character is now special!</b><br>[S.get_description()]</span>")
+	client.prefs.picked_special = SSspecials.pick_special()
+	var/datum/special/S = SSspecials[client.prefs.picked_special] // need to do this for spacemandmm to shut up
+	to_chat(src, "<span><b>Your character is now special!</b><br>[S.get_description()]</span>")
