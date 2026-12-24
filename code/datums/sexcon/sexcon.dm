@@ -125,6 +125,7 @@ Admin logging is provided for orgasms and if you try to initiate sex with corpse
 	playsound(target, 'sound/misc/mat/endout.ogg', 50, TRUE, ignore_walls = FALSE)
 	add_cum_floor(get_turf(target))
 	after_ejaculation()
+	user.add_stress(/datum/stressevent/cumok)
 
 /datum/sex_controller/proc/cum_into(oral = FALSE)
 	log_combat(user, target, "came inside the target")
@@ -135,29 +136,39 @@ Admin logging is provided for orgasms and if you try to initiate sex with corpse
 	after_ejaculation()
 	if(!oral)
 		after_intimate_climax()
+	else
+		user.add_stress(/datum/stressevent/cumgood)
 
 /datum/sex_controller/proc/ejaculate()
 	log_combat(user, user, "orgasmed")
 	if(user.gender == FEMALE)
 		user.visible_message(span_love("[user] tightens in ecstasy!"))
 		after_ejaculation()
+		user.add_stress(/datum/stressevent/cumok)
 	if(user.gender == MALE)
 		user.visible_message(span_love("[user] spills on the floor!"))
 		playsound(user, 'sound/misc/mat/endout.ogg', 50, TRUE, ignore_walls = FALSE)
 		add_cum_floor(get_turf(user))
 		after_ejaculation()
+		user.add_stress(/datum/stressevent/cumok)
 
 /datum/sex_controller/proc/after_ejaculation()
-	set_arousal(40)
+	set_arousal(10)
 	adjust_charge(-CHARGE_FOR_CLIMAX)
 	user.emote("sexmoanhvy", forced = TRUE)
 	user.playsound_local(user, 'sound/misc/mat/end.ogg', 100)
 	last_ejaculation_time = world.time
 	SSticker.cums++
+	if(target != user && user.has_flaw(/datum/charflaw/addiction/lovefiend))
+		user.sate_addiction()
 
 /datum/sex_controller/proc/after_intimate_climax()
 	if(user == target)
 		return
+	if(user.RomanticPartner(target))
+		user.add_stress(/datum/stressevent/cumlove)
+	else
+		user.add_stress(/datum/stressevent/cummax)
 	if(HAS_TRAIT(target, TRAIT_GOODLOVER))
 		if(!user.mob_timers["cumtri"])
 			user.mob_timers["cumtri"] = world.time
@@ -202,7 +213,7 @@ Admin logging is provided for orgasms and if you try to initiate sex with corpse
 /datum/sex_controller/proc/adjust_arousal(amount)
 	set_arousal(arousal + amount)
 
-/datum/sex_controller/proc/perform_sex_action(mob/living/carbon/human/action_target, arousal_amt, giving)
+/datum/sex_controller/proc/perform_sex_action(mob/living/carbon/human/action_target, arousal_amt, pain_amt, giving)
 	action_target.sexcon.receive_sex_action(arousal_amt, giving, force, speed)
 
 /datum/sex_controller/proc/receive_sex_action(arousal_amt, giving, applied_force, applied_speed)
@@ -456,32 +467,24 @@ Admin logging is provided for orgasms and if you try to initiate sex with corpse
 
 /mob/living/carbon/human/proc/on_virgin_loss()
 	var/mob/living/carbon/human/P = src
+	if(!virginity)
+		return FALSE
 	virginity = FALSE
-	if((P.patron != /datum/patron/divine/astrata) || (P.patron != /datum/patron/divine/noc) || (P.patron != /datum/patron/divine/malum) || (P.patron != /datum/patron/forgotten))
+	if(!istype(P.patron, /datum/patron/divine/astrata) && !istype(P.patron, /datum/patron/divine/noc) && !istype(P.patron, /datum/patron/divine/malum) && !istype(P.patron, /datum/patron/forgotten))
 		return FALSE
 	if(P.IsWedded())
 		return FALSE
-	if(mind)
-		switch(mind.assigned_role)
-			if("Priest")
-				P.add_stress(/datum/stressevent/virginchurch)
-			if("Acolyte")
-				P.add_stress(/datum/stressevent/virginchurch)
-			if("Templar")
-				P.add_stress(/datum/stressevent/virginchurch)
-			if("Cleric")
-				P.add_stress(/datum/stressevent/virginchurch)
-			if("Paladin")
-				P.add_stress(/datum/stressevent/virginchurch)
+	if(P.cleric)
+		P.add_stress(/datum/stressevent/virginchurch)
 
 /datum/sex_controller/proc/get_speed_multiplier()
 	switch(speed)
 		if(SEX_SPEED_LOW)
-			return 1.0
+			return 3.0
 		if(SEX_SPEED_MID)
-			return 1.5
+			return 3.5
 		if(SEX_SPEED_HIGH)
-			return 2.0
+			return 4.0
 
 /datum/sex_controller/proc/get_stamina_cost_multiplier()
 	switch(force)

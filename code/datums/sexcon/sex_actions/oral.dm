@@ -46,7 +46,8 @@
 	user.sexcon.perform_sex_action(target, 2, 3, TRUE)
 	if(target.sexcon.check_active_ejaculation())
 		target.visible_message(span_love("[target] tightens in ectasy!"))
-		target.sexcon.cum_into()
+		target.sexcon.set_target(user)
+		target.sexcon.cum_into(oral = TRUE)
 
 /datum/sex_action/cunnilingus/on_finish(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	user.visible_message(span_warning("[user] stops eating [target]."))
@@ -105,7 +106,8 @@
 	user.sexcon.perform_sex_action(target, 2, 0, TRUE)
 	if(target.sexcon.check_active_ejaculation())
 		target.visible_message(span_love("[target] tightens in ectasy!"))
-		target.sexcon.cum_into()
+		target.sexcon.set_target(user)
+		target.sexcon.cum_into(oral = TRUE)
 
 /datum/sex_action/blowjob/on_finish(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	user.visible_message(span_warning("[user] stops sucking off [target]."))
