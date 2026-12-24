@@ -48,8 +48,6 @@
 	if(!sated)
 		var/mob/living/carbon/V = user
 		switch(world.time - unsate_time)
-			if(0 to 5 MINUTES)
-				V.add_stress(/datum/stressevent/vice)
 			if(5 MINUTES to 15 MINUTES)
 				V.remove_stress(list(/datum/stressevent/vice2, /datum/stressevent/vice3))
 				V.add_stress(/datum/stressevent/vice1)

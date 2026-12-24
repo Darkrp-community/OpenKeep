@@ -15,7 +15,7 @@
 
 /mob/living/carbon
 	var/stress = 1
-	var/list/stress_timers = list()
+	//var/list/stress_timers = list()
 	var/oldstress = 1
 	var/stressbuffer = 0
 	var/list/negative_stressors = list()
@@ -93,33 +93,18 @@
 /mob/living/carbon/add_stress(event)
 	if(HAS_TRAIT(src, TRAIT_NOMOOD))
 		return FALSE
-	var/datum/stressevent/N = new event()
+	var/datum/stressevent/E = event
+	var/list/stressors = initial(E.stressadd) > 0 ? negative_stressors : positive_stressors
 	var/countofus = 0
-	if(N.stressadd > 0)
-		for(var/datum/stressevent/D in negative_stressors)
-			if(D.type == event)
-				countofus++
-				D.time_added = world.time
-				if(N.stressadd > D.stressadd)
-					D.stressadd = N.stressadd
-	else
-		for(var/datum/stressevent/D in positive_stressors)
-			if(D.type == event)
-				countofus++
-				D.time_added = world.time
-				if(N.stressadd < D.stressadd)
-					D.stressadd = N.stressadd
-	if(N.max_stacks) //we need to check if we should be added
-		if(countofus >= N.max_stacks)
-			return
-	else //we refreshed the timer
-		if(countofus >= 1)
-			return
+	for(var/datum/stressevent/D in stressors)
+		if(D.type == event)
+			countofus++
+			D.time_added = world.time
+	if(countofus >= max(initial(E.max_stacks), 1))
+		return
+	var/datum/stressevent/N = new event()
 	N.time_added = world.time
-	if(N.stressadd > 0)
-		negative_stressors += N
-	else
-		positive_stressors += N
+	stressors += N
 	adjust_stress(N.stressadd)
 	return TRUE
 
