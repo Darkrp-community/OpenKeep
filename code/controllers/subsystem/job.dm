@@ -650,6 +650,10 @@ SUBSYSTEM_DEF(job)
 
 	if(job && H)
 		job.after_spawn(H, M, joined_late) // note: this happens before the mob has a key! M will always have a client, H might not.
+		if(!joined_late && ishuman(H))
+			var/mob/living/carbon/human/HU = H
+			if(!HU.advsetup)
+				HU.charflaw?.on_mob_creation(HU)
 
 	return H
 

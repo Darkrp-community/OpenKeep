@@ -422,7 +422,7 @@
 								V.dropItemToGround(picked)
 								put_in_active_hand(picked)
 								to_chat(src, "<span class='green'>I stole [picked]!</span>")
-								exp_to_gain *= src.mind.get_learning_boon(thiefskill)
+								exp_to_gain *= src.mind.get_learning_boon(/datum/skill/misc/stealing)
 								if(has_flaw(/datum/charflaw/addiction/kleptomaniac))
 									sate_addiction()
 							else

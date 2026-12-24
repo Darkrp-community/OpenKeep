@@ -152,7 +152,7 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 	last_check = world.time
 	var/cnt = 0
 	for(var/mob/living/carbon/human/L in hearers(7, user))
-		if(L == src)
+		if(L == user)
 			continue
 		if(L.stat)
 			continue
@@ -169,7 +169,7 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 	cnt = 0
 	for(var/obj/effect/decal/cleanable/blood/B in view(7, user))
 		cnt++
-		if(cnt > 3)
+		if(cnt > 6)
 			break
 	if(cnt > 6)
 		P.add_stress(/datum/stressevent/parablood)
@@ -188,7 +188,7 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 	last_check = world.time
 	var/cnt = 0
 	for(var/mob/living/carbon/human/L in hearers(7, user))
-		if(L == src)
+		if(L == user)
 			continue
 		if(L.stat)
 			continue
@@ -197,7 +197,7 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 		if(cnt > 2)
 			break
 	var/mob/living/carbon/P = user
-	if(cnt > 2)
+	if(cnt > 1)
 		P.add_stress(/datum/stressevent/crowd)
 
 /datum/charflaw/clingy
@@ -214,7 +214,7 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 	last_check = world.time
 	var/cnt = 0
 	for(var/mob/living/carbon/human/L in hearers(7, user))
-		if(L == src)
+		if(L == user)
 			continue
 		if(L.stat)
 			continue
@@ -223,7 +223,7 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 		if(cnt > 2)
 			break
 	var/mob/living/carbon/P = user
-	if(cnt < 2)
+	if(cnt < 1)
 		P.add_stress(/datum/stressevent/nopeople)
 
 /datum/charflaw/noeyer

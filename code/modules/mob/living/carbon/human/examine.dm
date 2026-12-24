@@ -384,13 +384,11 @@
 						msg += "[m1] extremely stressed."
 					if(10 to 19)
 						msg += "[m1] very stressed."
-					if(1 to 9)
+					if(3 to 9)
 						msg += "[m1] a little stressed."
-					if(-9 to 0)
+					if(1 to 2)
 						msg += "[m1] not stressed."
-					if(-19 to -10)
-						msg += "[m1] somewhat at peace."
-					if(-20 to INFINITY)
+					if(0)
 						msg += "[m1] at peace inside."
 			else if(stress > 10)
 				msg += "[m3] stress all over [m2] face."

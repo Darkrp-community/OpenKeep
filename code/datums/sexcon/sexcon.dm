@@ -159,7 +159,7 @@ Admin logging is provided for orgasms and if you try to initiate sex with corpse
 	user.playsound_local(user, 'sound/misc/mat/end.ogg', 100)
 	last_ejaculation_time = world.time
 	SSticker.cums++
-	if(target != user && user.has_flaw(/datum/charflaw/addiction/lovefiend))
+	if((target != user || world.time < user.mob_timers[MT_MADELOVE] + 5 SECONDS) && user.has_flaw(/datum/charflaw/addiction/lovefiend))
 		user.sate_addiction()
 
 /datum/sex_controller/proc/after_intimate_climax()
@@ -214,6 +214,8 @@ Admin logging is provided for orgasms and if you try to initiate sex with corpse
 	set_arousal(arousal + amount)
 
 /datum/sex_controller/proc/perform_sex_action(mob/living/carbon/human/action_target, arousal_amt, pain_amt, giving)
+	if(action_target != user)
+		action_target.mob_timers[MT_MADELOVE] = world.time
 	action_target.sexcon.receive_sex_action(arousal_amt, giving, force, speed)
 
 /datum/sex_controller/proc/receive_sex_action(arousal_amt, giving, applied_force, applied_speed)

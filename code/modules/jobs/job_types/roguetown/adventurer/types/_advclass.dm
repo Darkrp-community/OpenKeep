@@ -41,6 +41,7 @@
 
 	if(outfit)
 		H.equipOutfit(outfit)
+		H.charflaw?.on_mob_creation(H)
 
 	H.advjob = "Adventurer"
 

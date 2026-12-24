@@ -485,6 +485,8 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/Lore_Primer.txt"))
 	var/mob/living/carbon/human/humanc
 	if(ishuman(character))
 		humanc = character	//Let's retypecast the var to be human,
+		if(!humanc.advsetup)
+			humanc.charflaw?.on_mob_creation(humanc)
 
 	GLOB.joined_player_list += character.ckey
 	if(humanc)

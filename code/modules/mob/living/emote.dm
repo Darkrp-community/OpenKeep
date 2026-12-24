@@ -935,7 +935,7 @@
 	emote_type = EMOTE_AUDIBLE
 	only_forced_audio = TRUE
 
-/datum/emote/living/screan/agony/run_emote(mob/user, params, type_override, intentional, targetted)
+/datum/emote/living/scream/agony/run_emote(mob/user, params, type_override, intentional, targetted)
 	. = ..()
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user

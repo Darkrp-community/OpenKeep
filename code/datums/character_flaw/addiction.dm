@@ -8,7 +8,7 @@
 /mob/living/carbon/human/sate_addiction()
 	if(istype(charflaw, /datum/charflaw/addiction))
 		var/datum/charflaw/addiction/A = charflaw
-//		remove_stress(list(/datum/stressevent/vice1,/datum/stressevent/vice2,/datum/stressevent/vice3))
+		remove_stress(list(/datum/stressevent/vice,/datum/stressevent/vice1,/datum/stressevent/vice2,/datum/stressevent/vice3))
 		A.sated = TRUE
 		A.time = initial(A.time) //reset roundstart sate offset to standard
 		A.next_sate = world.time + A.time
@@ -49,12 +49,17 @@
 		var/mob/living/carbon/V = user
 		switch(world.time - unsate_time)
 			if(0 to 5 MINUTES)
-				V.add_stress(/datum/stressevent/vice1)
+				V.add_stress(/datum/stressevent/vice)
 			if(5 MINUTES to 15 MINUTES)
+				V.remove_stress(list(/datum/stressevent/vice2, /datum/stressevent/vice3))
+				V.add_stress(/datum/stressevent/vice1)
+			if(15 MINUTES to 20 MINUTES)
+				V.remove_stress(list(/datum/stressevent/vice1, /datum/stressevent/vice3))
 				V.add_stress(/datum/stressevent/vice2)
-			if(15 MINUTES to INFINITY)
+			if(20 MINUTES to INFINITY)
+				V.remove_stress(list(/datum/stressevent/vice1, /datum/stressevent/vice2))
 				V.add_stress(/datum/stressevent/vice3)
-		// V.add_stress(/datum/stressevent/vice)
+		V.add_stress(/datum/stressevent/vice)
 		if(debuff)
 			H.apply_status_effect(debuff)
 
@@ -96,6 +101,12 @@
 	desc = "As a child I had to rely on theft to survive. Whether that changed or not, I just can't get over it."
 	time = 30 MINUTES
 	needsate_text = "I need to STEAL something! I'll die if I don't!"
+
+/datum/charflaw/addiction/kleptomaniac/on_mob_creation(mob/user)
+	. = ..()
+	var/mob/living/carbon/human/H = user
+	if(H.mind && H.mind.get_skill_level(/datum/skill/misc/stealing) < 2)
+		H.mind.adjust_skillrank(/datum/skill/misc/stealing, 2 - H.mind.get_skill_level(/datum/skill/misc/stealing), TRUE)
 
 /// PAIN FREEK
 

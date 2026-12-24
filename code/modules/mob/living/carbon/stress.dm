@@ -14,10 +14,10 @@
 	return TRUE
 
 /mob/living/carbon
-	var/stress = 0
+	var/stress = 1
 	var/list/stress_timers = list()
 	var/oldstress = 1
-	var/stressbuffer = 1
+	var/stressbuffer = 0
 	var/list/negative_stressors = list()
 	var/list/positive_stressors = list()
 
@@ -26,7 +26,7 @@
 	stress = stress + stressbuffer
 	stressbuffer = 0
 	if(stress > STRESS_MAX)
-		stressbuffer = STRESS_MAX - stress
+		stressbuffer = stress - STRESS_MAX
 		stress = STRESS_MAX
 	if(stress < 0)
 		stressbuffer = stress
@@ -34,7 +34,13 @@
 
 /mob/living/carbon/update_stress()
 	if(HAS_TRAIT(src, TRAIT_NOMOOD))
-		stress = 0
+		QDEL_LIST(negative_stressors)
+		QDEL_LIST(positive_stressors)
+		stressbuffer = 0
+		stress = initial(stress)
+		oldstress = stress
+		for(var/datum/status_effect/stress/i in status_effects)
+			remove_status_effect(i)
 		if(hud_used)
 			if(hud_used.stressies)
 				hud_used.stressies.update_icon(stress)
@@ -60,14 +66,14 @@
 		for(var/datum/status_effect/stress/i in status_effects)
 			remove_status_effect(i)
 		switch(stress)
-			if(STRESS_VGOOD)
-				apply_status_effect(/datum/status_effect/stress/stressvgood)
-			if(STRESS_BAD to STRESS_VBAD)
-				apply_status_effect(/datum/status_effect/stress/stressbad)
-			if(STRESS_VBAD to STRESS_INSANE)
-				apply_status_effect(/datum/status_effect/stress/stressvbad)
 			if(STRESS_INSANE to STRESS_MAX)
 				apply_status_effect(/datum/status_effect/stress/stressinsane)
+			if(STRESS_VBAD to STRESS_INSANE)
+				apply_status_effect(/datum/status_effect/stress/stressvbad)
+			if(STRESS_BAD to STRESS_VBAD)
+				apply_status_effect(/datum/status_effect/stress/stressbad)
+			if(STRESS_VGOOD)
+				apply_status_effect(/datum/status_effect/stress/stressvgood)
 
 		if(hud_used)
 			if(hud_used.stressies)
@@ -109,6 +115,7 @@
 	else //we refreshed the timer
 		if(countofus >= 1)
 			return
+	N.time_added = world.time
 	if(N.stressadd > 0)
 		negative_stressors += N
 	else
