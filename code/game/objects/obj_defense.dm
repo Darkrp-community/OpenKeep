@@ -177,6 +177,9 @@ GLOBAL_DATUM_INIT(acid_overlay, /mutable_appearance, mutable_appearance('icons/e
 		SSfire_burning.processing[src] = src
 		add_overlay(GLOB.fire_overlay, TRUE)
 		playsound(src, 'sound/misc/enflame.ogg', 100, TRUE)
+		for(var/mob/living/carbon/human/H in view(1, get_turf(src)))
+			if(H.has_flaw(/datum/charflaw/addiction/pyromaniac))
+				H.sate_addiction()
 		return 1
 
 ///called when the obj is destroyed by fire

@@ -11,7 +11,7 @@
 		remove_stress(list(/datum/stressevent/vice,/datum/stressevent/vice1,/datum/stressevent/vice2,/datum/stressevent/vice3))
 		A.sated = TRUE
 		A.time = initial(A.time) //reset roundstart sate offset to standard
-		A.next_sate = world.time + A.time
+		A.next_sate = world.time + rand(A.time * 0.5, A.time * 1.5)
 
 /datum/charflaw/addiction
 	var/next_sate = 0
@@ -25,7 +25,7 @@
 
 /datum/charflaw/addiction/New()
 	..()
-	time = rand(6 MINUTES, 30 MINUTES)
+	time = rand(time / 2, time)
 	next_sate = world.time + time
 
 /datum/charflaw/addiction/flaw_on_life(mob/user)
@@ -83,7 +83,7 @@
 /datum/charflaw/addiction/alcoholic
 	name = "Alcoholic"
 	desc = "Drinking alcohol is my favorite thing."
-	time = 40 MINUTES
+	time = 20 MINUTES
 	needsate_text = "Time for a drink."
 
 /// PYROMANIAC
@@ -91,7 +91,7 @@
 /datum/charflaw/addiction/pyromaniac // from tf2?
 	name = "Servant of Fire"
 	desc = "The warmth and just seeing something turn to ash is so much fun!"
-	time = 10 MINUTES
+	time = 25 MINUTES
 	needsate_text = "I need to see something turn to ash, or be on fire. Anything!"
 
 /// KLEPTOMANIAC
@@ -99,7 +99,7 @@
 /datum/charflaw/addiction/kleptomaniac
 	name = "Thief-borne"
 	desc = "As a child I had to rely on theft to survive. Whether that changed or not, I just can't get over it."
-	time = 30 MINUTES
+	time = 25 MINUTES
 	needsate_text = "I need to STEAL something! I'll die if I don't!"
 
 /datum/charflaw/addiction/kleptomaniac/on_mob_creation(mob/user)
@@ -129,7 +129,7 @@
 /datum/charflaw/addiction/junkie
 	name = "Junkie"
 	desc = "I need a real high to take the pain of this rotten world away."
-	time = 50 MINUTES
+	time = 40 MINUTES
 	needsate_text = "Time to reach a new high."
 
 /// Smoker
@@ -137,7 +137,7 @@
 /datum/charflaw/addiction/smoker
 	name = "Smoker"
 	desc = "I need to smoke something to take the edge off."
-	time = 40 MINUTES
+	time = 10 MINUTES
 	needsate_text = "Time for a flavorful smoke."
 
 /// GOD-FEARING
@@ -145,7 +145,7 @@
 /datum/charflaw/addiction/godfearing
 	name = "Devout Follower"
 	desc = "I need to pray to my Patron, their blessings are stronger."
-	time = 40 MINUTES
+	time = 30 MINUTES
 	needsate_text = "Time to pray."
 
 /// LOVE-FIEND

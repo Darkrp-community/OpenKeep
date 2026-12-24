@@ -144,6 +144,13 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 	desc = "I'm even more anxious than most towners. I'm extra paranoid of other races, the price of higher intelligence."
 	var/last_check = 0
 
+/datum/charflaw/paranoid/on_mob_creation(mob/user)
+	..()
+	if(!ishuman(user))
+		return
+	var/mob/living/carbon/human/H = user
+	H.change_stat(STATKEY_INT, 1)
+
 /datum/charflaw/paranoid/flaw_on_life(mob/user)
 	if(world.time < last_check + 10 SECONDS)
 		return
@@ -240,6 +247,7 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 	var/obj/item/bodypart/head/head = H.get_bodypart(BODY_ZONE_HEAD)
 	head?.add_wound(/datum/wound/facial/eyes/right/permanent)
 	H.update_fov_angles()
+	H.change_stat(STATKEY_PER, 1)
 
 /datum/charflaw/noeyel
 	name = "Cyclops (L)"
@@ -255,6 +263,7 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 	var/obj/item/bodypart/head/head = H.get_bodypart(BODY_ZONE_HEAD)
 	head?.add_wound(/datum/wound/facial/eyes/left/permanent)
 	H.update_fov_angles()
+	H.change_stat(STATKEY_PER, 1)
 
 /datum/charflaw/hunted
 	name = "Hunted"

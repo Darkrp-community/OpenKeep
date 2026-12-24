@@ -101,7 +101,10 @@
 			return FALSE
 		else
 			L.playsound_local(L, 'sound/misc/notice (2).ogg', 100, FALSE)
-			V.add_stress(/datum/stressevent/psyprayer)
+			if(L.has_flaw(/datum/charflaw/addiction/godfearing))
+				V.add_stress(/datum/stressevent/psyprayer/devout)
+			else
+				V.add_stress(/datum/stressevent/psyprayer)
 			return TRUE
 	else to_chat(L, "<span class='danger'>My prayer was kinda short...</span>")
 
@@ -922,38 +925,17 @@
 	emote_type = EMOTE_AUDIBLE
 	only_forced_audio = TRUE
 
-/datum/emote/living/scream/painscream/run_emote(mob/user, params, type_override, intentional, targetted)
-	. = ..()
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		if(H.has_flaw(/datum/charflaw/addiction/masochist))
-			H.sate_addiction()
-
 /datum/emote/living/scream/agony
 	key = "agony"
 	message = "screams in agony!"
 	emote_type = EMOTE_AUDIBLE
 	only_forced_audio = TRUE
 
-/datum/emote/living/scream/agony/run_emote(mob/user, params, type_override, intentional, targetted)
-	. = ..()
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		if(H.has_flaw(/datum/charflaw/addiction/masochist))
-			H.sate_addiction()
-
 /datum/emote/living/scream/firescream
 	key = "firescream"
 	nomsg = TRUE
 	emote_type = EMOTE_AUDIBLE
 	only_forced_audio = TRUE
-
-/datum/emote/living/scream/firescream/run_emote(mob/user, params, type_override, intentional, targetted)
-	. = ..()
-	if(ishuman(user))
-		var/mob/living/carbon/human/H = user
-		if(H.has_flaw(/datum/charflaw/addiction/masochist))
-			H.sate_addiction()
 
 /datum/emote/living/aggro
 	key = "aggro"

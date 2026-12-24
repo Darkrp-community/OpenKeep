@@ -33,6 +33,9 @@
 	stressadd = -2
 	desc = span_green("The Gods smiles upon me.")
 
+/datum/stressevent/psyprayer/devout
+	stressadd = -5
+
 /datum/stressevent/cumok
 	timer = 8 MINUTES
 	stressadd = -1

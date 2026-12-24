@@ -1534,17 +1534,13 @@
 	if(ishuman(hud.mymob))
 		var/mob/living/carbon/H = hud.mymob
 		state2use = "stress1"
-		if(H.stress == STRESS_VGOOD)
-			state2use = "stress1"
-		if(H.stress >= STRESS_GOOD)
-			state2use = "stress1"
 		if(H.stress >= STRESS_BAD)
 			state2use = "stress2"
 		if(H.stress >= STRESS_VBAD)
 			state2use = "stress3"
-		if(H.stress == STRESS_INSANE)
+		if(H.stress >= STRESS_INSANE)
 			state2use = "stress4"
-		if(H.stress > STRESS_INSANE)
+		if(H.stress >= STRESS_MAX)
 			state2use = "stress5"
 		if(H.has_status_effect(/datum/status_effect/buff/drunk))
 			state2use = "mood_drunk"
