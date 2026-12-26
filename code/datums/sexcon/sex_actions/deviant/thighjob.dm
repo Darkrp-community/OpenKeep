@@ -15,6 +15,8 @@
 		return FALSE
 	if(user.gender == FEMALE)
 		return FALSE
+	if(!user.sexcon.can_use_penis())
+		return FALSE
 	return TRUE
 
 /datum/sex_action/thighjob/on_start(mob/living/carbon/human/user, mob/living/carbon/human/target)
@@ -48,6 +50,8 @@
 	if(!get_location_accessible(target, BODY_ZONE_PRECISE_GROIN))
 		return FALSE
 	if(target.gender == FEMALE)
+		return FALSE
+	if(!target.sexcon.can_use_penis())
 		return FALSE
 	return TRUE
 

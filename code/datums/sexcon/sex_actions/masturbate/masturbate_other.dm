@@ -56,6 +56,8 @@
 		return FALSE
 	if(target.gender == FEMALE)
 		return FALSE
+	if(!target.sexcon.can_use_penis())
+		return FALSE
 	return TRUE
 
 /datum/sex_action/masturbate_penis_other/on_start(mob/living/carbon/human/user, mob/living/carbon/human/target)

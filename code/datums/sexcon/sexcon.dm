@@ -449,6 +449,11 @@ Admin logging is provided for orgasms and if you try to initiate sex with corpse
 		return FALSE
 	if(user.stat != CONSCIOUS)
 		return FALSE
+	if(target != user)
+		if(target.stat != CONSCIOUS)
+			return FALSE
+		if(target.cmode)
+			return FALSE
 	if(!user.Adjacent(target))
 		return FALSE
 	if(action.check_incapacitated && user.incapacitated())
@@ -545,8 +550,8 @@ Admin logging is provided for orgasms and if you try to initiate sex with corpse
 /datum/sex_controller/proc/spanify_force(string)
 	switch(force)
 		if(SEX_FORCE_LOW)
-			return "<span class='love_low'>[string]</span>"
+			return "<span class='love'><font color='#eac8de'>[string]</font></span>"
 		if(SEX_FORCE_MID)
-			return "<span class='love_mid'>[string]</span>"
+			return "<span class='love'><font color='#e9a8d1'>[string]</font></span>"
 		if(SEX_FORCE_HIGH)
-			return "<span class='love_high'>[string]</span>"
+			return "<span class='love'><font color='#f05ee1'>[string]</font></span>"

@@ -45,19 +45,19 @@
 	if(target != user)
 		return
 	if(!user.can_do_sex())
-		user.visible_message(span_warning("I can't do this."))
-		return
-	if(stat != CONSCIOUS)
-		log_combat(user, target, "tried to initiate sex with unconscious mob")
-		user.visible_message(span_warning("They're asleep."))
+		to_chat(user, span_warning("I can't do this."))
 		return
 	if(stat == DEAD)
-		log_combat(user, target, "tried to initiate sex with dead mob")
-		user.visible_message(span_warning("That's a corpse..."))
+		log_combat(user, src, "tried to initiate sex with dead mob")
+		to_chat(user, span_warning("That's a corpse..."))
 		return
-	if(target.cmode)
-		log_combat(user, target, "tried to initiate sex with mob in combat mode")
-		user.visible_message(span_warning("They're unwilling."))
+	if(stat != CONSCIOUS)
+		log_combat(user, src, "tried to initiate sex with unconscious mob")
+		to_chat(user, span_warning("They're asleep."))
+		return
+	if(cmode)
+		log_combat(user, src, "tried to initiate sex with mob in combat mode")
+		to_chat(user, span_warning("They're unwilling."))
 		return FALSE
 	user.sexcon.start(src)
 
@@ -84,3 +84,22 @@
 	if(!turfu || !isturf(turfu))
 		return
 	new /obj/effect/decal/cleanable/coom(turfu)
+
+/// Yep, dick-biting code if you're a Kaizoku changeling. From Mono.
+/proc/try_changeling_bite(mob/living/carbon/human/biter, mob/living/carbon/human/victim)
+	if(biter.dna?.species?.name != "Changeling")
+		return FALSE
+	if(HAS_TRAIT(victim, TRAIT_MINCED))
+		return FALSE
+	if(!prob(15))
+		to_chat(biter, span_info("You suppress the primal instinct, though this strain feels unnatural to your biology."))
+		return FALSE
+	victim.visible_message(span_danger("OH GODS! THAT FREEK TORE IT APART!"))
+	to_chat(biter, span_danger("The fleshy taste drives you into a trance, involuntary, carnivorous hunger! Your jaws loosen!"))
+	playsound(victim, 'sound/combat/dismemberment/dismem (1).ogg', 100, TRUE, ignore_walls = FALSE)
+	log_combat(biter, victim, "bit the target's groin (Changeling bite)")
+	ADD_TRAIT(victim, TRAIT_MINCED, TRAIT_GENERIC)
+	victim.emote("scream")
+	victim.apply_damage(80, BRUTE, BODY_ZONE_PRECISE_GROIN)
+	victim.Stun(60)
+	return TRUE

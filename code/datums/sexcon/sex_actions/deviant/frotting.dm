@@ -21,6 +21,10 @@
 		return FALSE
 	if(target.gender == FEMALE)
 		return FALSE
+	if(!user.sexcon.can_use_penis())
+		return FALSE
+	if(!target.sexcon.can_use_penis())
+		return FALSE
 	return TRUE
 
 /datum/sex_action/frotting/on_start(mob/living/carbon/human/user, mob/living/carbon/human/target)

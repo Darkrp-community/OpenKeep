@@ -22,6 +22,8 @@
 		return FALSE
 	if(user.gender == FEMALE)
 		return
+	if(!user.sexcon.can_use_penis())
+		return FALSE
 	return TRUE
 
 /datum/sex_action/vaginal_sex/on_start(mob/living/carbon/human/user, mob/living/carbon/human/target)
@@ -79,6 +81,8 @@
 	if(user.gender == MALE)
 		return FALSE
 	if(target.gender == FEMALE)
+		return FALSE
+	if(!target.sexcon.can_use_penis())
 		return FALSE
 	return TRUE
 

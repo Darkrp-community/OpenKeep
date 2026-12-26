@@ -105,7 +105,7 @@
 	name = get_visible_name()
 
 	if(sexcon)
-		sexcon.process_sexcon(1 SECONDS)
+		sexcon.process_sexcon(SSmobs.wait)
 
 	if(stat != DEAD)
 		return 1

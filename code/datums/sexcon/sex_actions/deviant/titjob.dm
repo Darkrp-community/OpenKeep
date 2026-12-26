@@ -21,6 +21,8 @@
 		return FALSE
 	if(target.gender == MALE)
 		return FALSE
+	if(!user.sexcon.can_use_penis())
+		return FALSE
 	return TRUE
 
 /datum/sex_action/titjob/on_start(mob/living/carbon/human/user, mob/living/carbon/human/target)

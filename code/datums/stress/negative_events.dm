@@ -159,7 +159,6 @@
 	desc = "<span class='red'>I puked on myself!</span>"
 
 /datum/stressevent/blueb
-	timer = 1 MINUTES
 	stressadd = 2
 	desc = "<span class='red'>My loins ache!</span>"
 

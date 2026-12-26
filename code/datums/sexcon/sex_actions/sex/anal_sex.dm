@@ -73,6 +73,8 @@
 		return FALSE
 	if(target.gender == FEMALE)
 		return FALSE
+	if(!target.sexcon.can_use_penis())
+		return FALSE
 	return TRUE
 
 /datum/sex_action/anal_ride_sex/on_start(mob/living/carbon/human/user, mob/living/carbon/human/target)
@@ -86,9 +88,9 @@
 	do_thrust_animate(user, target)
 	user.on_virgin_loss()
 	if(target.sexcon.considered_limp())
-		user.sexcon.perform_sex_action(target, 1.2, 4, TRUE)
+		user.sexcon.perform_sex_action(user, 1.2, 4, TRUE)
 	else
-		user.sexcon.perform_sex_action(target, 2.4, 9, TRUE)
+		user.sexcon.perform_sex_action(user, 2.4, 9, TRUE)
 	user.sexcon.handle_passive_ejaculation()
 
 	user.sexcon.perform_sex_action(target, 2, 4, FALSE)

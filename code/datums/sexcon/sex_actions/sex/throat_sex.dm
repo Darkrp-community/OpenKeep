@@ -18,6 +18,8 @@
 		return FALSE
 	if(user.gender == FEMALE)
 		return
+	if(!user.sexcon.can_use_penis())
+		return FALSE
 	return TRUE
 
 /datum/sex_action/throat_sex/on_start(mob/living/carbon/human/user, mob/living/carbon/human/target)
