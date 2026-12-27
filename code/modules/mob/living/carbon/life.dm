@@ -156,6 +156,9 @@
 		if(painpercent >= 100)
 			add_stress(/datum/stressevent/painmax)
 
+		if(painpercent >= 40 && has_flaw(/datum/charflaw/addiction/masochist) && lastattacker && lastattacker != real_name && mind && mind.attackedme[lastattacker] > world.time - 5 MINUTES)
+			sate_addiction()
+
 /mob/living/carbon/proc/handle_roguebreath()
 	return
 

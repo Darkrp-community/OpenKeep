@@ -121,6 +121,9 @@
 	update_fire()
 	var/turf/location = get_turf(src)
 	location.hotspot_expose(700, 50, 1)
+	for(var/mob/living/carbon/human/H in viewers(7, src))
+		if(H.has_flaw(/datum/charflaw/addiction/pyromaniac) && !H.stat && !is_blind(H))
+			H.sate_addiction()
 
 /mob/living/proc/handle_wounds()
 	if(stat >= DEAD)

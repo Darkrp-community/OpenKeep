@@ -14,10 +14,7 @@
 	var/ambushable = TRUE
 	var/soundpack_m
 	var/soundpack_f
-	var/STASTR
-	var/STASPD
-	var/STAINT
-	var/STACON
+	var/list/languages
 	var/cmode_music
 	var/list/base_intents
 	/// Whether or not we have been turned
@@ -80,24 +77,12 @@
 	if(zombie.dna?.species)
 		soundpack_m = zombie.dna.species.soundpack_m
 		soundpack_f = zombie.dna.species.soundpack_f
-		var/mutable_appearance/rotflies = mutable_appearance('icons/roguetown/mob/rotten.dmi', "deadite")
-		zombie.add_overlay(rotflies)
 	base_intents = zombie.base_intents
-//	STASTR = zombie.STASTR-1
-//	STASPD = zombie.STASPD-5
-//	STAINT = zombie.STAINT-5
-//	zombie.STACON = 5
-	zombie.STASPD = 2
-	zombie.STAINT = 1
 	cmode_music = zombie.cmode_music
-	zombie.silent = TRUE		// makes them unable to audible emote or speak, no more sexy moan zombies
 //	cmode_music ='sound/music/combat_weird.ogg'
-	zombie.vitae_pool = 0 // Deadites have no vitae to drain from
-	zombie.remove_all_languages()
 //	zombie.remove_language(/datum/language/common)
 //	zombie.remove_language(/datum/language/dwarvish)
 //	zombie.remove_language(/datum/language/elvish)
-	zombie.grant_language(/datum/language/hellspeak)
 
 	return ..()
 
@@ -117,17 +102,19 @@
 		if(zombie.charflaw)
 			zombie.charflaw.ephemeral = FALSE
 		zombie.update_body()
-		zombie.STASTR = STASTR
-		zombie.STASPD = STASPD
-		zombie.STAINT = STAINT
+		zombie.STASPD = CLAMP(zombie.TOTALSPD, 1, 20)
+		zombie.STAINT = CLAMP(zombie.TOTALINT, 1, 20)
+		if(languages)
+			var/datum/language_holder/holder = zombie.get_language_holder()
+			holder.languages = languages
 		zombie.cmode_music = cmode_music
 		for(var/trait in traits_zombie)
 			REMOVE_TRAIT(zombie, trait, "[type]")
 		zombie.remove_client_colour(/datum/client_colour/monochrome)
 		if(has_turned && become_rotman)
-			zombie.STACON = max(zombie.STACON - 5, 1) //ur rotting bro
-			zombie.STASPD = max(zombie.STASPD - 5, 1)
-			zombie.STAINT = max(zombie.STAINT - 3, 1)
+			zombie.change_stat(STATKEY_CON, -5) //ur rotting bro
+			zombie.change_stat(STATKEY_SPD, -5)
+			zombie.change_stat(STATKEY_INT, -3)
 			for(var/trait in traits_rotman)
 				ADD_TRAIT(zombie, trait, "[type]")
 			to_chat(zombie, "<span class='green'>I no longer crave for flesh... <i>But I still feel ill.</i></span>")
@@ -138,6 +125,7 @@
 			zombie.faction += "station"
 			zombie.faction += "neutral"
 			zombie.regenerate_organs()
+			zombie.cut_overlay(mutable_appearance('icons/roguetown/mob/rotten.dmi', "deadite"))
 			if(has_turned)
 				to_chat(zombie, "<span class='green'>I no longer crave for flesh...</span>")
 		for(var/obj/item/bodypart/zombie_part as anything in zombie.bodyparts)
@@ -172,6 +160,7 @@
 		soundpack_f = zombie.dna.species.soundpack_f
 		zombie.dna.species.soundpack_m = new /datum/voicepack/zombie/m()
 		zombie.dna.species.soundpack_f = new /datum/voicepack/zombie/f()
+		zombie.add_overlay(mutable_appearance('icons/roguetown/mob/rotten.dmi', "deadite"))
 	base_intents = zombie.base_intents
 	zombie.base_intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, /datum/intent/unarmed/claw)
 	zombie.update_a_intents()
@@ -199,6 +188,11 @@
 
 	zombie.STASPD = 2
 	zombie.STAINT = 1
+
+	var/datum/language_holder/holder = zombie.get_language_holder()
+	languages = holder.languages.Copy()
+	zombie.remove_all_languages()
+	zombie.grant_language(/datum/language/hellspeak)
 
 	zombie.vitae_pool = 0 // Again, just in case.
 
@@ -251,7 +245,7 @@
 	transform_zombie()
 	if(zombie.stat >= DEAD)
 		//could not revive
-		qdel(src)
+		owner?.remove_antag_datum(type)
 
 /mob/living/carbon/human/proc/zombie_seek()
 	set name = "Seek Brains"
@@ -306,6 +300,8 @@
 /mob/living/carbon/human/proc/wake_zombie()
 	var/datum/antagonist/zombie/zombie_antag = mind?.has_antag_datum(/datum/antagonist/zombie)
 	if(!zombie_antag)
+		return FALSE
+	if(stat == DEAD)
 		return FALSE
 	flash_fullscreen("redflash3")
 	to_chat(src, "<span class='danger'>It hurts... Is this really the end for me?</span>")

@@ -31,32 +31,26 @@
 	desc = "<span class='red'>Smells like death here.</span>"
 
 /datum/stressevent/peckish
-	timer = 10 MINUTES
 	stressadd = 1
 	desc = "<span class='red'>I'm peckish.</span>"
 
 /datum/stressevent/hungry
-	timer = 10 MINUTES
 	stressadd = 2
 	desc = "<span class='red'>I'm hungry.</span>"
 
 /datum/stressevent/starving
-	timer = 10 MINUTES
 	stressadd = 3
 	desc = "<span class='red'>I'm starving.</span>"
 
 /datum/stressevent/drym
-	timer = 10 MINUTES
 	stressadd = 1
 	desc = "<span class='red'>I'm a little thirsty.</span>"
 
 /datum/stressevent/thirst
-	timer = 10 MINUTES
 	stressadd = 2
 	desc = "<span class='red'>I'm thirsty.</span>"
 
 /datum/stressevent/parched
-	timer = 10 MINUTES
 	stressadd = 3
 	desc = "<span class='red'>I'm going to die of thirst.</span>"
 
@@ -144,7 +138,7 @@
 
 /datum/stressevent/virginchurch
 	timer = 999 MINUTES
-	stressadd = 10
+	stressadd = 15
 	desc = "<span class='red'>I have broken my oath of chastity to The Gods!</span>"
 
 /datum/stressevent/badmeal
@@ -165,7 +159,6 @@
 	desc = "<span class='red'>I puked on myself!</span>"
 
 /datum/stressevent/blueb
-	timer = 1 MINUTES
 	stressadd = 2
 	desc = "<span class='red'>My loins ache!</span>"
 

@@ -31,6 +31,13 @@
 	if(!proximity)
 		return
 	if(lit)
+		var/obj/structure/S = A
+		if(istype(S) && (S.resistance_flags & FLAMMABLE) && !(S.resistance_flags & (ON_FIRE|FIRE_PROOF)))
+			while(TRUE)
+				if(!do_after(user, 4 SECONDS, target = S) || !lit || (S.resistance_flags & ON_FIRE))
+					return
+				if(prob(20))
+					break
 		A.fire_act()
 
 /obj/item/candle/Crossed(H as mob|obj)

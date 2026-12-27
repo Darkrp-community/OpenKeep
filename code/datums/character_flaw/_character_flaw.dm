@@ -49,7 +49,7 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 		return
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		if(H.ckey)
+		if(H.ckey && !H.advsetup)
 			nochekk = FALSE
 			if(prob(50))
 				var/flawz = GLOB.character_flaws.Copy()
@@ -82,7 +82,7 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 		return
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		if(H.ckey)
+		if(H.ckey && !H.advsetup)
 			if(H.get_triumphs() < 3)
 				nochekk = FALSE
 				var/flawz = GLOB.character_flaws.Copy()
@@ -105,10 +105,15 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 	desc = "I need spectacles to see normally from my years spent reading books."
 
 /datum/charflaw/badsight/on_mob_creation(mob/user)
-	. = ..()
+	..()
+	if(!ishuman(user))
+		return
 	var/mob/living/carbon/human/H = user
-	if(H.mind)
-		H.mind.adjust_skillrank(/datum/skill/misc/reading, 1, TRUE)
+	H.mind?.adjust_skillrank(/datum/skill/misc/reading, 1, TRUE)
+	if(!H.wear_mask)
+		H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/spectacles(H), SLOT_WEAR_MASK)
+	else
+		new /obj/item/clothing/mask/rogue/spectacles(get_turf(H))
 
 /datum/charflaw/badsight/flaw_on_life(mob/user)
 	if(!ishuman(user))
@@ -129,50 +134,34 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 	effectedstats = list("perception" = -20, "speed" = -5,"fortune" = -20)
 	duration = 100
 
-/datum/charflaw/badsight/on_mob_creation(mob/user)
-	..()
-	if(!ishuman(user))
-		return
-	var/mob/living/carbon/human/H = user
-	if(!H.wear_mask)
-		H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/spectacles(H), SLOT_WEAR_MASK)
-	else
-		new /obj/item/clothing/mask/rogue/spectacles(get_turf(H))
-
 /datum/charflaw/paranoid
 	name = "Paranoid"
 	desc = "I'm even more anxious than most towners. I'm extra paranoid of other races, the price of higher intelligence."
 	var/last_check = 0
 
-/datum/charflaw/paranoid/flaw_on_life(mob/user)
-	if(world.time < last_check + 10 SECONDS)
+/datum/charflaw/paranoid/on_mob_creation(mob/user)
+	..()
+	if(!ishuman(user))
 		return
-	if(!user)
+	var/mob/living/carbon/human/H = user
+	H.change_stat(STATKEY_INT, 1)
+
+/datum/charflaw/paranoid/flaw_on_life(mob/living/carbon/human/user)
+	if(world.time < last_check + 10 SECONDS)
 		return
 	last_check = world.time
 	var/cnt = 0
 	for(var/mob/living/carbon/human/L in hearers(7, user))
-		if(L == src)
+		if(L == user || L.stat || !L.dna?.species)
 			continue
-		if(L.stat)
-			continue
-		if(L.dna?.species)
-			if(ishuman(user))
-				var/mob/living/carbon/human/H = user
-				if(L.dna.species.id != H.dna.species.id)
-					cnt++
-		if(cnt > 2)
+		if(L.dna.species.id != user.dna.species.id && ++cnt > 2)
+			user.add_stress(/datum/stressevent/paracrowd)
 			break
-	var/mob/living/carbon/P = user
-	if(cnt > 2)
-		P.add_stress(/datum/stressevent/paracrowd)
 	cnt = 0
 	for(var/obj/effect/decal/cleanable/blood/B in view(7, user))
-		cnt++
-		if(cnt > 3)
+		if(++cnt > 6)
+			user.add_stress(/datum/stressevent/parablood)
 			break
-	if(cnt > 6)
-		P.add_stress(/datum/stressevent/parablood)
 
 /datum/charflaw/isolationist
 	name = "Isolationist"
@@ -180,25 +169,16 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 	var/last_check = 0
 
 /datum/charflaw/isolationist/flaw_on_life(mob/user)
-	. = ..()
 	if(world.time < last_check + 10 SECONDS)
-		return
-	if(!user)
 		return
 	last_check = world.time
 	var/cnt = 0
 	for(var/mob/living/carbon/human/L in hearers(7, user))
-		if(L == src)
+		if(L == user || L.stat || L.mode != AI_OFF || !L.dna?.species)
 			continue
-		if(L.stat)
-			continue
-		if(L.dna.species)
-			cnt++
-		if(cnt > 2)
-			break
-	var/mob/living/carbon/P = user
-	if(cnt > 2)
-		P.add_stress(/datum/stressevent/crowd)
+		if(++cnt > 1)
+			user.add_stress(/datum/stressevent/crowd)
+			return
 
 /datum/charflaw/clingy
 	name = "Clingy"
@@ -206,25 +186,13 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 	var/last_check = 0
 
 /datum/charflaw/clingy/flaw_on_life(mob/user)
-	. = ..()
 	if(world.time < last_check + 10 SECONDS)
 		return
-	if(!user)
-		return
 	last_check = world.time
-	var/cnt = 0
 	for(var/mob/living/carbon/human/L in hearers(7, user))
-		if(L == src)
-			continue
-		if(L.stat)
-			continue
-		if(L.dna.species)
-			cnt++
-		if(cnt > 2)
-			break
-	var/mob/living/carbon/P = user
-	if(cnt < 2)
-		P.add_stress(/datum/stressevent/nopeople)
+		if(L != user && !L.stat && L.mode == AI_OFF && L.dna?.species)
+			return
+	user.add_stress(/datum/stressevent/nopeople)
 
 /datum/charflaw/noeyer
 	name = "Cyclops (R)"
@@ -238,8 +206,9 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 	if(!H.wear_mask)
 		H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/eyepatch(H), SLOT_WEAR_MASK)
 	var/obj/item/bodypart/head/head = H.get_bodypart(BODY_ZONE_HEAD)
-	head?.add_wound(/datum/wound/facial/eyes/right/permanent)
+	head?.add_wound(/datum/wound/facial/eyes/right/permanent, TRUE)
 	H.update_fov_angles()
+	H.change_stat(STATKEY_PER, 1)
 
 /datum/charflaw/noeyel
 	name = "Cyclops (L)"
@@ -253,8 +222,9 @@ GLOBAL_LIST_INIT(character_flaws, list("Alcoholic"=/datum/charflaw/addiction/alc
 	if(!H.wear_mask)
 		H.equip_to_slot_or_del(new /obj/item/clothing/mask/rogue/eyepatch/left(H), SLOT_WEAR_MASK)
 	var/obj/item/bodypart/head/head = H.get_bodypart(BODY_ZONE_HEAD)
-	head?.add_wound(/datum/wound/facial/eyes/left/permanent)
+	head?.add_wound(/datum/wound/facial/eyes/left/permanent, TRUE)
 	H.update_fov_angles()
+	H.change_stat(STATKEY_PER, 1)
 
 /datum/charflaw/hunted
 	name = "Hunted"

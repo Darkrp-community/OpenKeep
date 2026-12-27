@@ -1533,31 +1533,26 @@
 	var/state2use = "stress1"
 	if(ishuman(hud.mymob))
 		var/mob/living/carbon/H = hud.mymob
-		if(H.stress)
-			state2use = "stress1"
-			if(H.stress == STRESS_VGOOD)
-				state2use = "stress1"
-			if(H.stress >= STRESS_GOOD)
-				state2use = "stress1"
-			if(H.stress >= STRESS_BAD)
-				state2use = "stress2"
-			if(H.stress >= STRESS_VBAD)
-				state2use = "stress3"
-			if(H.stress == STRESS_INSANE)
-				state2use = "stress4"
-			if(H.stress > STRESS_INSANE)
-				state2use = "stress5"
-			if(H.has_status_effect(/datum/status_effect/buff/drunk))
-				state2use = "mood_drunk"
-			if(H.has_status_effect(/datum/status_effect/buff/druqks))
-				state2use = "mood_high"
-			if(H.InFullCritical())
+		state2use = "stress1"
+		if(H.stress >= STRESS_BAD)
+			state2use = "stress2"
+		if(H.stress >= STRESS_VBAD)
+			state2use = "stress3"
+		if(H.stress >= STRESS_INSANE)
+			state2use = "stress4"
+		if(H.stress >= STRESS_MAX)
+			state2use = "stress5"
+		if(H.has_status_effect(/datum/status_effect/buff/drunk))
+			state2use = "mood_drunk"
+		if(H.has_status_effect(/datum/status_effect/buff/druqks))
+			state2use = "mood_high"
+		if(H.InFullCritical())
+			state2use = "mood_fear"
+		if(H.mind)
+			if(H.mind.has_antag_datum(/datum/antagonist/zombie))
 				state2use = "mood_fear"
-			if(H.mind)
-				if(H.mind.has_antag_datum(/datum/antagonist/zombie))
-					state2use = "mood_fear"
-			if(H.stat == DEAD)
-				state2use = "mood_dead"
+		if(H.stat == DEAD)
+			state2use = "mood_dead"
 	add_overlay(state2use)
 
 /atom/movable/screen/stress/Click(location,control,params)
@@ -1581,9 +1576,9 @@
 					if(CS.type == S.type)
 						cnt++
 						already_printed += CS
-				var/ddesc = S.desc
-				if(islist(S.desc))
-					ddesc = pick(S.desc)
+				var/ddesc = S.get_desc(M)
+				if(islist(ddesc))
+					ddesc = pick(ddesc)
 				if(cnt > 1)
 					to_chat(M, "• [ddesc] (x[cnt])")
 				else
@@ -1598,9 +1593,9 @@
 					if(CS.type == S.type)
 						cnt++
 						already_printed += CS
-				var/ddesc = S.desc
-				if(islist(S.desc))
-					ddesc = pick(S.desc)
+				var/ddesc = S.get_desc(M)
+				if(islist(ddesc))
+					ddesc = pick(ddesc)
 				if(cnt > 1)
 					to_chat(M, "[ddesc] (x[cnt])")
 				else

@@ -135,6 +135,7 @@
 	slot_flags = ITEM_SLOT_HIP
 	var/datum/looping_sound/torchloop/soundloop
 	var/should_self_destruct = TRUE //added for torch burnout
+	var/max_uses = 8 //amount used before burning out
 	max_integrity = 40
 	fuel = 30 MINUTES
 	light_depth = 0
@@ -226,11 +227,18 @@
 		if (ismob(A))
 			A.spark_act()
 		else
+			var/obj/structure/S = A
+			if(istype(S) && (S.resistance_flags & FLAMMABLE) && !(S.resistance_flags & (ON_FIRE|FIRE_PROOF)))
+				while(TRUE)
+					if(!do_after(user, 2 SECONDS, target = S) || !on || (S.resistance_flags & ON_FIRE))
+						return
+					if(prob(40))
+						break
 			A.fire_act(3,3)
 
 		if (should_self_destruct)  // check if self-destruct
 			times_used += 1
-			if (times_used >= 8) //amount used before burning out
+			if (times_used >= max_uses)
 				user.visible_message("<span class='warning'>[src] has burnt out and falls apart!</span>")
 				qdel(src)
 
@@ -253,22 +261,7 @@
 	light_outer_range = 6
 	fuel = 120 MINUTES
 	should_self_destruct = TRUE
-
-/obj/item/flashlight/flare/torch/metal/afterattack(atom/movable/A, mob/user, proximity)
-	. = ..()
-	if(!proximity)
-		return
-	if(on && (prob(50) || (user.used_intent.type == /datum/intent/use)))
-		if(ismob(A))
-			A.spark_act()
-		else
-			A.fire_act(3,3)
-
-		if (should_self_destruct)  // check if self-destruct
-			times_used += 1
-			if (times_used >= 13) //amount used before burning out
-				user.visible_message("<span class='warning'>[src] has burnt out and falls apart!</span>")
-				qdel(src)
+	max_uses = 13
 
 /obj/item/flashlight/flare/torch/lantern
 	name = "lamptern"
@@ -282,16 +275,6 @@
 	on_damage = 5
 	fuel = 120 MINUTES
 	should_self_destruct = FALSE
-
-/obj/item/flashlight/flare/torch/lantern/afterattack(atom/movable/A, mob/user, proximity)
-	. = ..()
-	if(!proximity)
-		return
-	if(on && (prob(50) || (user.used_intent.type == /datum/intent/use)))
-		if(ismob(A))
-			A.spark_act()
-		else
-			A.fire_act(3,3)
 
 /obj/item/flashlight/flare/torch/lantern/process()
 	open_flame(heat)

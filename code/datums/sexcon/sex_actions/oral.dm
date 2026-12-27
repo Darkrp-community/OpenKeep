@@ -21,6 +21,8 @@
 
 /datum/sex_action/cunnilingus/on_start(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	user.visible_message(span_warning("[user] starts to eat [target]."))
+	if(try_changeling_bite(user, target))
+		user.sexcon.try_stop_current_action()
 
 /datum/sex_action/cunnilingus/on_perform(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	if(user.sexcon.do_message_signature("[type]"))
@@ -28,25 +30,11 @@
 	user.make_sucking_noise()
 	do_thrust_animate(user, target)
 
-	if(ishuman(target)) // Yep, dick-biting code if you're a Kaizoku changeling. From Mono.
-		var/mob/living/carbon/human/H = user
-		if(H.dna?.species?.name == "Changeling")
-			if(prob(15))
-				target.visible_message(span_danger("OH GODS! THAT FREEK TORE IT APART!"))
-				user.visible_message(span_danger("The fleshy taste drives you into a trance, involuntary, carnivorous hunger! Your jaws loosen!"))
-				playsound(target, 'sound/combat/dismemberment/dismem (1).ogg', 100, TRUE, ignore_walls = FALSE)
-				ADD_TRAIT(target, TRAIT_MINCED, TRAIT_GENERIC)
-				target.emote("scream")
-				target.apply_damage(80, BRUTE, BODY_ZONE_PRECISE_GROIN)
-				target.Stun(60)
-				return
-			else
-				user.visible_message(span_info("You suppress the primal instinct, though this strain feels unnatural to your biology."))
-
 	user.sexcon.perform_sex_action(target, 2, 3, TRUE)
 	if(target.sexcon.check_active_ejaculation())
 		target.visible_message(span_love("[target] tightens in ectasy!"))
-		target.sexcon.cum_into()
+		target.sexcon.set_target(user)
+		target.sexcon.cum_into(oral = TRUE)
 
 /datum/sex_action/cunnilingus/on_finish(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	user.visible_message(span_warning("[user] stops eating [target]."))
@@ -67,7 +55,7 @@
 		return FALSE
 	return TRUE
 
-/datum/sex_action/blowjob/can_perform(mob/living/user, mob/living/target)
+/datum/sex_action/blowjob/can_perform(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	if(user == target)
 		return FALSE
 	if(!get_location_accessible(target, BODY_ZONE_PRECISE_GROIN))
@@ -76,10 +64,14 @@
 		return FALSE
 	if(target.gender == FEMALE)
 		return FALSE
+	if(!target.sexcon.can_use_penis())
+		return FALSE
 	return TRUE
 
 /datum/sex_action/blowjob/on_start(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	user.visible_message(span_warning("[user] starts to suck off [target]."))
+	if(try_changeling_bite(user, target))
+		user.sexcon.try_stop_current_action()
 
 /datum/sex_action/blowjob/on_perform(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	if(user.sexcon.do_message_signature("[type]"))
@@ -87,25 +79,11 @@
 	user.make_sucking_noise()
 	do_thrust_animate(user, target)
 
-	if(ishuman(target)) // Yep, dick-biting code if you're a Kaizoku changeling. From Mono.
-		var/mob/living/carbon/human/H = user
-		if(H.dna?.species?.name == "Changeling")
-			if(prob(15))
-				target.visible_message(span_danger("OH GODS! THAT FREEK TORE IT APART!"))
-				user.visible_message(span_danger("The fleshy taste drives you into a trance, involuntary, carnivorous hunger! Your jaws loosen!"))
-				playsound(target, 'sound/combat/dismemberment/dismem (1).ogg', 100, TRUE, ignore_walls = FALSE)
-				ADD_TRAIT(target, TRAIT_MINCED, TRAIT_GENERIC)
-				target.emote("scream")
-				target.apply_damage(80, BRUTE, BODY_ZONE_PRECISE_GROIN)
-				target.Stun(60)
-				return
-			else
-				user.visible_message(span_info("You suppress the primal instinct, though this strain feels unnatural to your biology."))
-
 	user.sexcon.perform_sex_action(target, 2, 0, TRUE)
 	if(target.sexcon.check_active_ejaculation())
 		target.visible_message(span_love("[target] tightens in ectasy!"))
-		target.sexcon.cum_into()
+		target.sexcon.set_target(user)
+		target.sexcon.cum_into(oral = TRUE)
 
 /datum/sex_action/blowjob/on_finish(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	user.visible_message(span_warning("[user] stops sucking off [target]."))
@@ -134,27 +112,14 @@
 
 /datum/sex_action/rimming/on_start(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	user.visible_message(span_warning("[user] starts licking [target]'s whistler."))
+	if(try_changeling_bite(user, target))
+		user.sexcon.try_stop_current_action()
 
 /datum/sex_action/rimming/on_perform(mob/living/carbon/human/user, mob/living/carbon/human/target)
 	if(user.sexcon.do_message_signature("[type]"))
 		user.visible_message(user.sexcon.spanify_force("[user] [user.sexcon.get_generic_force_adjective()] licks [target]'s whistler."))
 	user.make_sucking_noise()
 	do_thrust_animate(user, target)
-
-	if(ishuman(target)) // Yep, dick-biting code if you're a Kaizoku changeling. From Mono.
-		var/mob/living/carbon/human/H = user
-		if(H.dna?.species?.name == "Changeling")
-			if(prob(15))
-				target.visible_message(span_danger("OH GODS! THAT FREEK TORE IT APART!"))
-				user.visible_message(span_danger("The fleshy taste drives you into a trance, involuntary, carnivorous hunger! Your jaws loosen!"))
-				playsound(target, 'sound/combat/dismemberment/dismem (1).ogg', 100, TRUE, ignore_walls = FALSE)
-				ADD_TRAIT(target, TRAIT_MINCED, TRAIT_GENERIC)
-				target.emote("scream")
-				target.apply_damage(80, BRUTE, BODY_ZONE_PRECISE_GROIN)
-				target.Stun(60)
-				return
-			else
-				user.visible_message(span_info("You suppress the primal instinct, though this strain feels unnatural to your biology."))
 
 	user.sexcon.perform_sex_action(target, 2, 0, TRUE)
 	target.sexcon.handle_passive_ejaculation()
