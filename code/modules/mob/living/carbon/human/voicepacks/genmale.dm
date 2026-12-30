@@ -18,7 +18,7 @@
 			if("choke")
 				used = 'sound/vo/male/gen/choke.ogg'
 			if("chuckle")
-				used = 'sound/vo/male/gen/chuckle.ogg'
+				used = list('sound/vo/male/gen/chuckle.ogg','sound/vo/male/gen/chuckle (1).ogg')
 			if("clearthroat")
 				used = list('sound/vo/male/gen/clearthroat (1).ogg','sound/vo/male/gen/clearthroat (2).ogg','sound/vo/male/gen/clearthroat (3).ogg')
 			if("cough")
@@ -57,7 +57,7 @@
 			if("hum")
 				used = list('sound/vo/male/gen/hum (1).ogg','sound/vo/male/gen/hum (2).ogg','sound/vo/male/gen/hum (3).ogg')
 			if("jump")
-				used = 'sound/vo/male/gen/jump.ogg'
+				used = list('sound/vo/male/gen/jump.ogg','sound/vo/male/gen/jump (1).ogg','sound/vo/male/gen/jump (2).ogg','sound/vo/male/gen/jump (3).ogg')
 			if("laugh")
 				used = list('sound/vo/male/gen/laugh (2).ogg','sound/vo/male/gen/laugh (3).ogg','sound/vo/male/gen/laugh (4).ogg','sound/vo/male/gen/laugh (5).ogg','sound/vo/male/gen/laugh (6).ogg')
 			if("leap")
