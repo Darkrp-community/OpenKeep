@@ -134,52 +134,52 @@
 * i can edit from here. -IP
 */
 /mob/living/carbon/human/proc/RomanticPartner(mob/living/carbon/human/H)
-	if(!ishuman(H))
-		return
-	if(spouse_mob == H)
-		return TRUE
+	return H && spouse_mob == H
 
-/mob/living/carbon/human/proc/IsWedded(mob/living/carbon/human/wedder)
-	if(spouse_mob)
-		return TRUE
+/mob/living/carbon/human/proc/IsWedded()
+	return !!spouse_mob
 
-//Instead of putting the spouse variable everywhere its all funneled through this proc.
-/mob/living/carbon/human/proc/MarryTo(mob/living/carbon/human/spouse)
+//Instead of putting the spouse variable everywhere its all funneled through this proc. Arranged means matched from their setup, not wed at an altar.
+/mob/living/carbon/human/proc/MarryTo(mob/living/carbon/human/spouse, arranged = FALSE)
 	if(!ishuman(spouse))
 		return
-	var/datum/heritage/brides_family = spouse.family_datum
-	var/groommale = FALSE
-	var/bridemale = FALSE
-	if(gender == MALE)
-		groommale = TRUE
-	if(spouse.gender == MALE)
-		bridemale = TRUE
 	spouse_mob = spouse
 	spouse.spouse_mob = src
-	//If the bride is male then we assign her status in the family as father.
-	//Im going to use this wacky tech to shorten the code. -IP
-	var/checkgender = bridemale
-	var/datum/heritage/checkfamdat = family_datum
-	var/mob/living/carbon/human/who_we_check1 = src
-	var/mob/living/carbon/human/who_we_transfer = spouse
-	for(var/cycle = 1 to 2)
-		//If cycle one is done then run again but with cycle 2 variables.
-		if(cycle == 2)
-			checkgender = groommale
-			checkfamdat = brides_family
-			who_we_check1 = spouse
-			who_we_transfer = src
-		//Do we have a family datum?
-		if(checkfamdat)
-			//Is the person being checked the patriarch or the matriarch? If not assign the person being transfered as a inlaw.
-			if(checkfamdat.patriarch == who_we_check1 || checkfamdat.matriarch == who_we_check1)
-				checkfamdat.TransferFamilies(who_we_transfer, checkgender ? FAMILY_FATHER : FAMILY_MOTHER)
-				break
-			else
-				checkfamdat.TransferFamilies(who_we_transfer, FAMILY_INLAW)
-				break
-	return checkfamdat
+	SSfamilytree.viable_spouses -= list(src, spouse)
+	//Everyone's ancestors are worked out again from here on.
+	SSfamilytree.ancestors.Cut()
+	// Household = Married house / Family = Blood related
+	var/mob/living/carbon/human/host = (household_datum || family_datum) ? src : spouse
+	var/mob/living/carbon/human/newcomer = host == src ? spouse : src
+	var/datum/heritage/house = host.household_datum || host.family_datum
+	if(house && !house.family[newcomer])
+		//In round marriages will always be 'step', unless arranged. No adult blood children are showing up the same day as their marriage...
+		if(!SSfamilytree.family_queue && !arranged)
+			newcomer.familytree_pref = FAMILY_NEWLYWED
+		var/host_head = house.family[host] == FAMILY_FATHER || house.family[host] == FAMILY_MOTHER
+		house.JoinByMarriage(newcomer, host_head ? (newcomer.gender == MALE ? FAMILY_FATHER : FAMILY_MOTHER) : FAMILY_INLAW)
+		//A late Full spouse is also a blood parent of their partner's children already here, where age and species allow.
+		if(house.CanBeBloodParent(newcomer))
+			for(var/mob/living/carbon/human/child in house.family)
+				if(SSfamilytree.IsBloodParent(WEAKREF(host), WEAKREF(child)))
+					SSfamilytree.blood_parents[WEAKREF(child)] |= house.BloodParentsOf(child.dna.species, child.family_parent)
+	if(!SSfamilytree.family_queue)
+		for(var/mob/living/carbon/human/H in ReturnRelatives() | spouse.ReturnRelatives() | list(src, spouse))
+			H.ShowFamilyUI()
 
-//Perspective stranger looks at --> src
-/mob/living/carbon/human/proc/ReturnRelation(mob/living/carbon/human/stranger)
-	return family_datum.ReturnRelation(src, stranger)
+/*
+* Everyone this person has a relation to, mapped to the icon this person sees on them.
+* Relations always go both ways, so these are also everyone who sees a relation to this person,
+* and so everyone whose icons change when this person joins a house or marries.
+* Every family member is checked: through married-in parents and spouses, a relative can be several houses away.
+*/
+/mob/living/carbon/human/proc/ReturnRelatives()
+	. = list()
+	for(var/datum/heritage/house in list(SSfamilytree.ruling_family) + SSfamilytree.families)
+		for(var/mob/living/carbon/human/relative in house.family)
+			//Someone in two houses is only worked out in their house by blood.
+			if(relative.family_datum != house && relative.family_datum?.family[relative])
+				continue
+			var/state = relative.ReturnRelation(src, TRUE)
+			if(state)
+				.[relative] = state

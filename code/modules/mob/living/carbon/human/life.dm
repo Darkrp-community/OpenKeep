@@ -102,7 +102,10 @@
 	if(!typing)
 		set_typing_indicator(FALSE)
 	//Update our name based on whether our face is obscured/disfigured
-	name = get_visible_name()
+	var/old_name = name
+	name = get_visible_name() 	//Family icons hide while our identity is hidden
+	if(name != old_name)
+		UpdateFamilyIcons()
 
 	if(sexcon)
 		sexcon.process_sexcon(1 SECONDS)
@@ -121,7 +124,10 @@
 			A.on_life(src)
 
 	. = ..()
+	var/old_name = name
 	name = get_visible_name()
+	if(name != old_name)
+		UpdateFamilyIcons()
 
 ///mob/living/carbon/human/proc/on_daypass()
 //	if(stat < 3) //not dead

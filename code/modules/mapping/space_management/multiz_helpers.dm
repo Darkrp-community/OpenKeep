@@ -11,13 +11,13 @@
 	. = list(center_z)
 	var/other_z = center_z
 	var/offset
-	while((offset = SSmapping.multiz_levels[other_z]["[Z_LEVEL_DOWN]"]))
+	while((offset = SSmapping.multiz_levels[other_z][Z_LEVEL_DOWN]))
 		other_z -= offset
 		if(other_z in .)
 			break	// no infinite loops
 		. += other_z
 	other_z = center_z
-	while((offset = SSmapping.multiz_levels[other_z]["[Z_LEVEL_UP]"]))
+	while((offset = SSmapping.multiz_levels[other_z][Z_LEVEL_UP]))
 		other_z += offset
 		if(other_z in .)
 			break	// no infinite loops
@@ -26,7 +26,6 @@
 /// A cache of stringified z-level zweb checks.
 /// GLOB.zweb_cache[num2text(my_z)][num2text(compare_z)] = TRUE/FALSE
 GLOBAL_LIST_EMPTY(zweb_cache)
-
 /proc/is_in_zweb(my_z, compare_z)
 	if(!my_z || !compare_z)
 		return FALSE

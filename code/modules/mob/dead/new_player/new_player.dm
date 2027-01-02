@@ -145,12 +145,19 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/Lore_Primer.txt"))
 		return 1
 
 	if(href_list["sethand"])
-		if(brohand == href_list["sethand"])
+		var/client/hand = GLOB.directory[href_list["sethand"]]
+		var/mob/dead/new_player/hand_player = hand?.mob
+		if(SSticker.current_state > GAME_STATE_PREGAME || ready != PLAYER_READY_TO_PLAY || client.prefs.job_preferences["King"] != JP_HIGH)
+			return 1
+		if(!istype(hand_player) || hand_player.ready != PLAYER_READY_TO_PLAY || hand.prefs.job_preferences["Hand"] != JP_HIGH)
+			return 1
+		if(brohand == hand.ckey)
 			brohand = null
 			to_chat(src, "<span class='boldwarning'>Your Hand is REJECTED, sire.</span>")
 			return 1
-		brohand = href_list["sethand"]
-		to_chat(src, "<span class='boldnotice'>Your Hand is selected, sire.</span>")
+		brohand = hand.ckey
+		to_chat(src, "<span class='greenannounce'>Your Hand is selected, sire.</span>")
+		to_chat(hand, "<span class='greenannounce'>[client.prefs.real_name] has chosen you as their Hand.</span>")
 		return 1
 
 	if(href_list["ready"])
@@ -164,6 +171,10 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/Lore_Primer.txt"))
 		if(SSticker.current_state <= GAME_STATE_PREGAME)
 			if(ready != tready)
 				ready = tready
+				if(ready == PLAYER_READY_TO_PLAY && client.prefs.job_preferences["Hand"] == JP_HIGH)
+					for(var/mob/dead/new_player/Lord in GLOB.player_list)
+						if(Lord.ready == PLAYER_READY_TO_PLAY && Lord.client.prefs.job_preferences["King"] == JP_HIGH)
+							to_chat(Lord, "<span class='notice'>[client.prefs.real_name] wishes to serve as hand.</span>")
 		//if it's post initialisation and they're trying to observe we do the needful
 		if(!SSticker.current_state < GAME_STATE_PREGAME && tready == PLAYER_READY_TO_OBSERVE)
 			ready = tready

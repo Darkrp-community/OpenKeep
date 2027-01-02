@@ -3,7 +3,7 @@
 	flag = HAND
 	department_flag = NOBLEMEN
 	faction = "Station"
-	total_positions = 1
+	total_positions = 0
 	spawn_positions = 1
 
 	allowed_races = list(
@@ -23,17 +23,13 @@
 	min_pq = 0
 	cmode_music = 'sound/music/combat_noble.ogg'
 
-/*
 /datum/job/roguetown/hand/special_job_check(mob/dead/new_player/player)
-	if(!player)
-		return
-	if(!player.ckey)
-		return
+	if(!player?.ckey)
+		return FALSE
 	for(var/mob/dead/new_player/Lord in GLOB.player_list)
-		if(Lord.mind.assigned_role == "King")
-			if(Lord.brohand == player.ckey)
-				return TRUE
-*/
+		if(Lord.mind?.assigned_role == "King")
+			return Lord.brohand == player.ckey
+	return FALSE
 
 /datum/outfit/job/roguetown/hand
 	shoes = /obj/item/clothing/shoes/roguetown/boots
@@ -154,6 +150,9 @@
 	ADD_TRAIT(H, TRAIT_NOBLE, TRAIT_GENERIC)
 	ADD_TRAIT(H, TRAIT_SEEPRICES, TRAIT_GENERIC)
 
+
+
+/* Disabling Regency for now
 /datum/job/roguetown/hand/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
 	..()
 	if(SSticker.rulertype == "Hand")
@@ -162,3 +161,4 @@
 			to_chat(world, "<b><span class='notice'><span class='big'>[L.real_name] is Regent of Rockhill.</span></span></b>")
 			to_chat(world, "<br>")
 			addtimer(CALLBACK(L, TYPE_PROC_REF(/mob, lord_color_choice)), 50)
+*/
