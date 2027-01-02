@@ -34,8 +34,12 @@ SUBSYSTEM_DEF(familytree)
 	var/list/families = list()
 
 	var/list/family_queue = list()
-	//Each family member's Ancestors(), kept until a family changes: someone joins or leaves a house, marries, or a member's body is deleted.
+	//Unmarried Newlywed and Full players, mapped to the name they spawned with. Kept after roundstart for late joiners.
+	var/list/viable_spouses = list()
+	//Each family member's Ancestors(), kept until a family changes: someone joins a house, marries, or a member's body is deleted.
 	var/list/ancestors = list()
+	//Child's weakref -> weakrefs of their blood parents, decided when the child joins. Only a late Full spouse is added afterwards. Adopted children have no entry. Weakrefs outlast deleted bodies.
+	var/list/blood_parents = list()
 	//These jobs are excluded from AddLocal()
 	var/excluded_jobs = list(
 		"Prince",
@@ -64,37 +68,35 @@ then queues them at roundstart or places them on arrival.
 		return
 	if(H.familytree_pref == FAMILY_FULL && H.virginity) // reroutes virgin jobs set 'full' to single
 		H.familytree_pref = FAMILY_SINGLE
+	//A late spouse has FAMILY_SPOUSE_WAIT from now to join them.
+	H.mob_timers["spouse_wait"] = world.time
 	if(family_queue)
 		family_queue[H] = H.real_name
 	else if(H.familytree_pref == FAMILY_SINGLE)
 		AssignToHouse(H)
-	else if(H.familytree_pref == FAMILY_FULL)
-		AssignToFamily(H)
+	else
+		viable_spouses[H] = H.real_name
+		MatchSpouse(H)
+		if(H.spouse_mob)
+			to_chat(H, span_nicegreen("<B>My spouse, [H.spouse_mob.real_name], is already here.</B>"))
+			to_chat(H.spouse_mob, span_nicegreen("<B>My spouse, [H.real_name], arrives from Kingsfield.</B>"))
+		//Anyone who moved in with their spouse already has a house.
+		if(H.familytree_pref == FAMILY_FULL && !H.household_datum)
+			AssignToFamily(H)
 
 // builds every roundstart family in one go once everyone has spawned in.
 
 /datum/controller/subsystem/familytree/proc/BuildRoundstartFamilies()
-	var/list/queue = family_queue
 	var/list/players = list()
-	var/list/royals = list()
-	var/list/fulls = list()
-	var/list/singles = list()
-	var/list/viable_spouses = list()
-	for(var/mob/living/carbon/human/H in queue)
+	for(var/mob/living/carbon/human/H in family_queue)
 		if(QDELETED(H) || !H.mind)
 			continue
 		players += H
-		if(H.job in excluded_jobs)
-			royals += H
-		else if(H.familytree_pref == FAMILY_SINGLE)
-			singles += H
-		else
-			if(H.familytree_pref == FAMILY_FULL)
-				fulls += H
-			viable_spouses[H] = queue[H]
+		if(H.familytree_pref != FAMILY_SINGLE && !(H.job in excluded_jobs))
+			viable_spouses[H] = family_queue[H]
 
 	for(var/title in list("King", "Consort", "Prince"))
-		for(var/mob/living/carbon/human/H in royals)
+		for(var/mob/living/carbon/human/H in players)
 			if(H.job != title)
 				continue
 			if(title == "Prince")
@@ -104,37 +106,41 @@ then queues them at roundstart or places them on arrival.
 			else
 				ruling_family.AddToHouse(H, H.gender == MALE ? FAMILY_FATHER : FAMILY_MOTHER)
 
-	//couples first: players who named a spouse pick before the others draw.
-	for(var/named in list(TRUE, FALSE))
-		for(var/mob/living/carbon/human/H in players)
-			if(!!H.setspouse == named && (H in viable_spouses))
-				MatchSpouse(H, viable_spouses)
+	//couples first: players who named a spouse pick (1) before the others draw (2). Full players who couldn't get theirs draw last (3).
+	for(var/pass in 1 to 3)
+		for(var/mob/living/carbon/human/H in viable_spouses)
+			if(!H.spouse_mob && !H.setspouse == (pass == 2) && (pass < 3 || H.familytree_pref == FAMILY_FULL))
+				MatchSpouse(H, pass == 3)
 
 	/*
-	Full players next, each couple once from its anchor: the older partner, or the husband on a tie.
-	The anchor names the house. Generates houses top-down starting with olds.
+	Full players next, each couple once from its anchor: the older partner, or on a tie the husband, or whoever is first in line in a same-sex couple. The anchor names the house.
+	Generates houses top-down: units with an Old member (1), units who head grandparents (2), then units who head parents (3).
+	Singles last, oldest first (4 to 6).
 	*/
 	var/list/units = list()
-	var/list/ages = ALL_AGES_LIST
-	for(var/mob/living/carbon/human/H in fulls)
-		var/mob/living/carbon/human/partner = H.spouse_mob
-		var/partner_age = partner?.familytree_pref == FAMILY_FULL ? partner.age : null
-		if(partner_age)
-			var/age_diff = ages.Find(H.age) - ages.Find(partner_age)
-			if(age_diff < 0 || (!age_diff && H.gender != MALE))
+	for(var/mob/living/carbon/human/H in players)
+		if(H.familytree_pref == FAMILY_NEWLYWED || (H.job in excluded_jobs))
+			continue
+		var/generation = FAMILY_LOWEST_GENERATION(H.age)
+		if(H.familytree_pref == FAMILY_SINGLE)
+			units[H] = generation + 3
+			continue
+		if(H.spouse_mob?.familytree_pref == FAMILY_FULL)
+			var/partner_generation = FAMILY_LOWEST_GENERATION(H.spouse_mob.age)
+			if(partner_generation < generation || (partner_generation == generation && (H.gender == H.spouse_mob.gender ? units[H.spouse_mob] : H.gender != MALE)))
 				continue
-		//Units with an Old member first, then units who head grandparents (G1), then units who head parents (G2). The anchor is the oldest, so an Old unit has an Old anchor.
-		units[H] = H.age == AGE_OLD ? 1 : UnitGeneration(H) + 1
-	for(var/tier in 1 to 3)
+			//An Adult partner makes them parents.
+			if(generation > 1)
+				generation = partner_generation
+		units[H] = generation
+	for(var/tier in 1 to 6)
 		for(var/mob/living/carbon/human/H in units)
-			if(units[H] == tier)
-				AssignToFamily(H)
-
-	//singles last, oldest first.
-	for(var/age in list(AGE_OLD, AGE_MIDDLEAGED, AGE_ADULT))
-		for(var/mob/living/carbon/human/H in singles)
-			if(H.age == age)
+			if(units[H] != tier)
+				continue
+			if(tier > 3)
 				AssignToHouse(H)
+			else
+				AssignToFamily(H)
 
 	for(var/mob/living/carbon/human/H in players)
 		H.TellFamily()
@@ -163,58 +169,47 @@ TODO: Old singles
 		AssignAuntUncle(H)
 		return
 	var/child_couple = H.familytree_pref == FAMILY_FULL && !H.spouse_mob?.family_datum
-	var/adopted = FALSE
-	var/list/chosen_parents = list()
-	var/fewest_children
-	var/list/children_of = list()
-	var/list/full_children = list()
-	for(var/pass in 1 to 4)
-		var/grandchild = pass % 2
-		if(pass == 3)
-			if(H.familytree_pref == FAMILY_FULL || (H.age == AGE_MIDDLEAGED && AssignAuntUncle(H)) || !prob(20))
-				return
-			adopted = TRUE
-		if(grandchild && (FAMILY_LOWEST_GENERATION(H.age) < 3 || H.familytree_pref == FAMILY_FULL))
-			continue
-		for(var/datum/heritage/I in families)
-			if(I == H.spouse_mob?.family_datum || (!grandchild && I.top_generation == 2) || (adopted && I.family.len <= 1))
+	for(var/status in list(FAMILY_PROGENY, FAMILY_ADOPTED))
+		if(status == FAMILY_ADOPTED && (H.familytree_pref == FAMILY_FULL || (H.age == AGE_MIDDLEAGED && AssignAuntUncle(H)) || !prob(20)))
+			return
+		//Adults go below the parents (G3) before they go among them (G2), where Full players always go.
+		for(var/generation in (H.familytree_pref == FAMILY_FULL ? 2 : FAMILY_LOWEST_GENERATION(H.age)) to 2 step -1)
+			var/list/chosen_parents = list()
+			var/fewest_children
+			for(var/datum/heritage/I in families)
+				if(I == H.spouse_mob?.family_datum || I.top_generation >= generation || (status == FAMILY_ADOPTED && I.family.len <= 1))
+					continue
+				//Children by parent: a family parent's weakref, or the house for its heads' own.
+				var/list/children_of = list()
+				var/list/full_children = list()
+				for(var/mob/living/carbon/human/M in I.family)
+					if(I.family[M] != FAMILY_PROGENY && I.family[M] != FAMILY_ADOPTED)
+						continue
+					children_of[M.family_parent || I] += 1
+					if(!M.family_parent && !M.household_datum && M.familytree_pref == FAMILY_FULL)
+						full_children += WEAKREF(M)
+				if(child_couple && full_children.len >= 2)
+					continue
+				for(var/parent in generation - I.top_generation == 2 ? full_children : list(I))
+					var/children = children_of[parent]
+					if(chosen_parents.len && children > fewest_children)
+						continue
+					if(status == FAMILY_PROGENY && !length(I.BloodParentsOf(H.dna.species, parent == I ? null : parent)))
+						continue
+					//Fewer children start a new list of chosen parents. A tie joins it.
+					if(!chosen_parents.len || children < fewest_children)
+						chosen_parents.Cut()
+						fewest_children = children
+					chosen_parents[parent] = I
+			if(!chosen_parents.len)
 				continue
-			children_of.Cut()
-			full_children.Cut()
-			for(var/mob/living/carbon/human/M in I.family)
-				if(I.family[M] != FAMILY_PROGENY && I.family[M] != FAMILY_ADOPTED)
-					continue
-				children_of[M.family_parent || I] += 1
-				if(!M.family_parent && !M.household_datum && M.familytree_pref == FAMILY_FULL)
-					full_children += M
-			if(child_couple && full_children.len >= 2)
-				continue
-			var/list/parents = (grandchild && I.top_generation == 1) ? full_children : list(I)
-			for(var/parent in parents)
-				var/datum/key = parent == I ? I : WEAKREF(parent)
-				if(!key)
-					continue
-				var/children = children_of[key]
-				if(chosen_parents.len && children > fewest_children)
-					continue
-				if(!adopted && !length(I.BloodParentsOf(H.dna.species, key == I ? null : key)))
-					continue
-				//Fewer children start a new list of chosen parents. A tie joins it.
-				if(!chosen_parents.len || children < fewest_children)
-					chosen_parents.Cut()
-					fewest_children = children
-				chosen_parents[key] = I
-		if(chosen_parents.len)
-			break
-
-	if(!chosen_parents.len)
-		return
-	//tiebreak.
-	var/chosen_parent = pick(chosen_parents)
-	var/datum/heritage/chosen_house = chosen_parents[chosen_parent]
-	if(chosen_parent != chosen_house)
-		H.family_parent = chosen_parent
-	chosen_house.AddToHouse(H, adopted ? FAMILY_ADOPTED : FAMILY_PROGENY)
+			//tiebreak.
+			var/chosen_parent = pick(chosen_parents)
+			var/datum/heritage/chosen_house = chosen_parents[chosen_parent]
+			if(chosen_parent != chosen_house)
+				H.family_parent = chosen_parent
+			chosen_house.AddToHouse(H, status)
+			return
 
 /*
 Places a full player and their spouse, if they have one.
@@ -232,59 +227,51 @@ of a grandparent house. Otherwise they claim a house of their own.
 	if(!H.family_datum && H.dna.species.type != /datum/species/aasimar)
 		testing("FAMTREE_NEWFAM")
 		new_house = new /datum/heritage(H)
-		new_house.top_generation = UnitGeneration(H)
+		//G1 with an Old member, or else the oldest generation both of them can head, so a unit with an Adult heads G2.
+		new_house.top_generation = has_old ? 1 : max(FAMILY_HIGHEST_GENERATION(H.age), FAMILY_HIGHEST_GENERATION(partner_age))
 		families += new_house
 	if(partner_age == AGE_ADULT || (partner_age == AGE_MIDDLEAGED && (has_old || !new_house)))
 		AssignToHouse(partner)
 	if(partner)
-		H.MarryTo(partner)
-
-/*
-The generation a Full unit heads, from the ages of its Full members: G1 with an Old member, or else the oldest generation
-both of them can head (see FAMILY_HIGHEST_GENERATION), so a unit with an Adult heads G2. A Newlywed spouse never has blood children, so doesn't count.
-*/
-/datum/controller/subsystem/familytree/proc/UnitGeneration(mob/living/carbon/human/anchor)
-	var/mob/living/carbon/human/partner = anchor.spouse_mob
-	var/partner_age = partner?.familytree_pref == FAMILY_FULL ? partner.age : null
-	if(anchor.age == AGE_OLD || partner_age == AGE_OLD)
-		return 1
-	return max(FAMILY_HIGHEST_GENERATION(anchor.age), FAMILY_HIGHEST_GENERATION(partner_age))
+		H.MarryTo(partner, TRUE)
 
 /*
 For marrying two people together based on spousename.
 Newlyweds marry newlyweds and full players marry full players,
 unless a newlywed and a full player chose each other in setspouse
+Same-sex couples also have to choose each other, newlyweds and full players alike.
 Players who forbid cross species marriage can only match with their own.
+Leftover is for full players who couldn't get the one they named at roundstart: they draw from the other full players still single.
+Late joiners only marry someone who chose them back, or as newlyweds who both named nobody, within FAMILY_SPOUSE_WAIT.
 */
-/datum/controller/subsystem/familytree/proc/MatchSpouse(mob/living/carbon/human/H, list/viable_spouses)
+/datum/controller/subsystem/familytree/proc/MatchSpouse(mob/living/carbon/human/H, leftover = FALSE)
 	var/list/lovers = list()
 	//Everyone in viable_spouses is unmarried, mapped to the name they spawned with.
 	for(var/mob/living/carbon/human/L in viable_spouses)
-		//Thats you dude. Full couples are a man and a woman: the blood rules and the royal pairing assume a Father and a Mother.
-		if(L == H || (H.familytree_pref == FAMILY_FULL && L.familytree_pref == FAMILY_FULL && H.gender == L.gender))
+		//Thats you dude, or they died waiting.
+		if(L == H || L.stat == DEAD)
 			continue
-		var/named = H.setspouse == viable_spouses[L]
+		//The queue is gone after roundstart, so H joined late and this one may have waited too long.
+		if(!family_queue && world.time > L.mob_timers["spouse_wait"] + FAMILY_SPOUSE_WAIT)
+			continue
+		var/named = cmptext(H.setspouse, viable_spouses[L])
 		//True love! They chose you and chose love them!
-		if(named && L.setspouse == viable_spouses[H])
+		if(named && cmptext(L.setspouse, viable_spouses[H]))
 			lovers = list(L)
 			break
-		//A newlywed and a full player only marry if they chose each other.
-		if(H.familytree_pref != L.familytree_pref)
+		//Newlyweds who named someone else stay out of it, Full players can still be drawn by one who named nobody. Late joiners who named somebody only marry if they were named back.
+		if((!leftover && ((L.setspouse && (named || L.familytree_pref == FAMILY_NEWLYWED)) || (H.setspouse && !named))) || H.gender == L.gender || H.familytree_pref != L.familytree_pref || (!family_queue && (named || H.familytree_pref == FAMILY_FULL)))
 			continue
 		//Someone who forbids cross species marriage only marries another species by a pick of their own.
-		var/cross_species = H.dna.species.type != L.dna.species.type
-		if(H.setspouse)
-			if(named && !L.setspouse && (!cross_species || L.cross_species_marriage))
-				lovers += L
-		//Newlyweds waiting for someone else stay out of it, Full players can still be drawn, and a pair across species needs both to allow it.
-		else if(!(L.setspouse && L.familytree_pref == FAMILY_NEWLYWED) && (!cross_species || (H.cross_species_marriage && L.cross_species_marriage)))
+		if(H.dna.species.type == L.dna.species.type || (L.cross_species_marriage && (named || H.cross_species_marriage)))
+			//The one they named still comes first.
+			if(leftover && named)
+				lovers = list(L)
+				break
 			lovers += L
 	//Success YOUR MARRIED!!!
 	if(lovers.len)
-		var/mob/living/carbon/human/lover = pick(lovers)
-		viable_spouses -= lover
-		viable_spouses -= H
-		H.MarryTo(lover)
+		H.MarryTo(pick(lovers), TRUE)
 
 /*
 Assings people as uncles and aunts: a sibling of the
@@ -318,3 +305,12 @@ akward and convoluted coding.
 	//Every house in families was claimed and named, so none is skipped.
 	for(var/datum/heritage/I in list(ruling_family) + families)
 		. += I.FormatFamilyList()
+
+/*
+Whether parent is a blood parent of child, or a blood ancestor that many steps up. Both are weakrefs, so it still works past someone whose body is gone.
+Decided when the child joined their house (see AddToHouse), or the parent did (see MarryTo).
+*/
+/datum/controller/subsystem/familytree/proc/IsBloodParent(datum/weakref/parent, datum/weakref/child, steps = 1)
+	for(var/datum/weakref/blood in blood_parents[child])
+		if(steps == 1 ? blood == parent : IsBloodParent(parent, blood, steps - 1))
+			return TRUE

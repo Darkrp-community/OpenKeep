@@ -139,12 +139,13 @@
 /mob/living/carbon/human/proc/IsWedded()
 	return !!spouse_mob
 
-//Instead of putting the spouse variable everywhere its all funneled through this proc.
-/mob/living/carbon/human/proc/MarryTo(mob/living/carbon/human/spouse)
+//Instead of putting the spouse variable everywhere its all funneled through this proc. Arranged means matched from their setup, not wed at an altar.
+/mob/living/carbon/human/proc/MarryTo(mob/living/carbon/human/spouse, arranged = FALSE)
 	if(!ishuman(spouse))
 		return
 	spouse_mob = spouse
 	spouse.spouse_mob = src
+	SSfamilytree.viable_spouses -= list(src, spouse)
 	//Everyone's ancestors are worked out again from here on.
 	SSfamilytree.ancestors.Cut()
 	// Household = Married house / Family = Blood related
@@ -152,28 +153,33 @@
 	var/mob/living/carbon/human/newcomer = host == src ? spouse : src
 	var/datum/heritage/house = host.household_datum || host.family_datum
 	if(house && !house.family[newcomer])
-		//In round marriages will always be 'step'. No adult blood children are showing up the same day as their marriage...
-		if(!SSfamilytree.family_queue)
+		//In round marriages will always be 'step', unless arranged. No adult blood children are showing up the same day as their marriage...
+		if(!SSfamilytree.family_queue && !arranged)
 			newcomer.familytree_pref = FAMILY_NEWLYWED
 		var/host_head = house.family[host] == FAMILY_FATHER || house.family[host] == FAMILY_MOTHER
 		house.JoinByMarriage(newcomer, host_head ? (newcomer.gender == MALE ? FAMILY_FATHER : FAMILY_MOTHER) : FAMILY_INLAW)
+		//A late Full spouse is also a blood parent of their partner's children already here, where age and species allow.
+		if(house.CanBeBloodParent(newcomer))
+			for(var/mob/living/carbon/human/child in house.family)
+				if(SSfamilytree.IsBloodParent(WEAKREF(host), WEAKREF(child)))
+					SSfamilytree.blood_parents[WEAKREF(child)] |= house.BloodParentsOf(child.dna.species, child.family_parent)
 	if(!SSfamilytree.family_queue)
 		for(var/mob/living/carbon/human/H in ReturnRelatives() | spouse.ReturnRelatives() | list(src, spouse))
 			H.ShowFamilyUI()
 
 /*
-* Everyone this person has a relation to, mapped to the examine text this person sees for them.
+* Everyone this person has a relation to, mapped to the icon this person sees on them.
 * Relations always go both ways, so these are also everyone who sees a relation to this person,
 * and so everyone whose icons change when this person joins a house or marries.
 * Every family member is checked: through married-in parents and spouses, a relative can be several houses away.
 */
 /mob/living/carbon/human/proc/ReturnRelatives()
 	. = list()
-	//Someone in two houses is only worked out once.
-	var/list/members = list()
 	for(var/datum/heritage/house in list(SSfamilytree.ruling_family) + SSfamilytree.families)
-		members |= house.family
-	for(var/mob/living/carbon/human/relative in members)
-		var/relation = relative.ReturnRelation(src)
-		if(relation)
-			.[relative] = relation
+		for(var/mob/living/carbon/human/relative in house.family)
+			//Someone in two houses is only worked out in their house by blood.
+			if(relative.family_datum != house && relative.family_datum?.family[relative])
+				continue
+			var/state = relative.ReturnRelation(src, TRUE)
+			if(state)
+				.[relative] = state

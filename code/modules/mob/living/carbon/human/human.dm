@@ -141,14 +141,19 @@
 	STOP_PROCESSING(SShumannpc, src)
 	QDEL_NULL(physiology)
 	GLOB.human_list -= src
+	SSfamilytree.viable_spouses -= src
 	if(family_datum || household_datum || spouse_mob)
 		SSfamilytree.ancestors.Cut()
 		for(var/datum/heritage/house in list(family_datum, household_datum))
 			house.family -= src
-		for(var/image/I in FamilyImages())
+		for(var/state in relation_icons)
+			var/image/I = relation_icons[state]
 			I.loc = null
 		if(spouse_mob?.spouse_mob == src)
 			spouse_mob.spouse_mob = null
+			//Their children keep the spouse they leave as a parent.
+			if(family_datum && weak_reference)
+				family_datum.widowed[weak_reference] = WEAKREF(spouse_mob)
 	return ..()
 
 /mob/living/carbon/human/Stat()

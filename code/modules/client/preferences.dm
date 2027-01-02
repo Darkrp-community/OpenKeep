@@ -2039,7 +2039,7 @@ Slots: [job.spawn_positions]</span>
 				if("setspouse")
 					var/newspouse = input(user, "Input the name of another player:","Rememberin your spouse") as text|null
 					if(newspouse)
-						setspouse = newspouse
+						setspouse = reject_bad_name(newspouse) || trim(newspouse)
 					else
 						setspouse = null
 				//Nearly identical to setspouse, but True/Flase flag instead of string

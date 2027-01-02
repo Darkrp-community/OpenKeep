@@ -110,9 +110,8 @@
 	//I dont know how to do UI huds so this will have to do for now.
 	var/family_UI = TRUE
 	var/mob/living/carbon/human/spouse_mob
-	//Relation icon state -> this person's family icon in that state, made when first shown. See RelationIcon.
+	//Icon state -> this person's family icon in that state, or their spouse marker, made when first shown. See RelationIcon.
 	var/list/relation_icons
-	var/image/spouse_indicator
 	var/setspouse
 	//Never ask the Human supremecist the species of his wife.
 	var/cross_species_marriage = TRUE

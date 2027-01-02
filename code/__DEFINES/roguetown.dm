@@ -32,6 +32,9 @@ GLOBAL_LIST_INIT(wolf_suffixes, list("Fang", "Claw", "Stalker", "Prowler", "Roar
 #define FAMILY_SIBLING "Parents Sibling"
 #define FAMILY_INLAW "In Law"
 
+//allows latejoin marriage matching within 10 minutes of joining.
+#define FAMILY_SPOUSE_WAIT (10 MINUTES)
+
 /*
 * The generations each age can hold in a house. G1 grandparents, G2 parents, G3 adult children.
 * The highest is the 'oldest' generation they can be a blood parent from. an Adult can't be a blood grandparent.

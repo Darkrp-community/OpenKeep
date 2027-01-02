@@ -17,8 +17,8 @@ same heritage datum.
 	var/list/family = list()
 	//The generation of the heads: 1 when they are grandparents, 2 when they are parents and their children can have none. This lets all ages marry eachother and see correct relations
 	var/top_generation = 1
-	//Child's weakref -> weakrefs of their blood parents, decided once when the child joins. Adopted children have no entry. Weakrefs outlast deleted bodies.
-	var/list/blood_parents = list()
+	//Deleted member's weakref -> weakref of the spouse they left, who stays a parent to their children.
+	var/list/widowed = list()
 
 /datum/heritage/New(mob/living/carbon/human/progenator)
 	if(progenator)
@@ -27,7 +27,7 @@ same heritage datum.
 // Names the house after its first head, who belongs to it by blood.
 
 /datum/heritage/proc/ClaimHouse(mob/living/carbon/human/person)
-	housename = SurnameFormatting(person)
+	housename = trim(person.SurnameFormatting())
 	claimer_species = person.dna.species.type
 	AddToHouse(person, person.gender == MALE ? FAMILY_FATHER : FAMILY_MOTHER)
 
@@ -42,11 +42,11 @@ same heritage datum.
 	if(family[person])
 		testing("FAMTREE_ERROR:add2")
 		return
-	//A child's blood parents are decided once, marriages don't change it. A child with none is adopted.
+	//A child's blood parents are decided here. Only a late Full spouse changes it, see MarryTo. A child with none is adopted.
 	if(status == FAMILY_PROGENY)
 		var/list/blood = BloodParentsOf(person.dna.species, person.family_parent)
 		if(blood.len)
-			blood_parents[WEAKREF(person)] = blood
+			SSfamilytree.blood_parents[WEAKREF(person)] = blood
 		else
 			status = FAMILY_ADOPTED
 	//True parentage intruge WIP
@@ -56,33 +56,33 @@ same heritage datum.
 	//		person.MixDNA(parents[1], parents.len > 1 ? parents[2] : null, override = TRUE)
 	family[person] = status
 	var/head = status == FAMILY_FATHER || status == FAMILY_MOTHER
-
-// Now part of a family
-
-	if(person.spouse_mob && (status == FAMILY_INLAW || (head && heads.len)))
-		person.household_datum = src
-	else
-		person.family_datum = src
 	if(head)
 		heads += WEAKREF(person)
 	//Everyone's ancestors are worked out from here
 	SSfamilytree.ancestors.Cut()
-	//Pairs the Lord+Consort, the only heads who join unmarried after another head. Same-sex royals share one role and stay unmarried.
-	if(head && !person.spouse_mob && heads.len == 2)
+
+// Now part of a family
+
+	//Whoever joins by marriage already has their household from JoinByMarriage, which tells them. MarryTo shows it.
+	if(person.household_datum == src)
+		return
+	person.family_datum = src
+	//Pairs the Lord+Consort, the only heads who join by blood after another head. Same-sex royals share one role and stay unmarried.
+	if(head && heads.len == 2)
 		var/datum/weakref/first_ref = heads[1]
 		var/mob/living/carbon/human/first = first_ref.resolve()
 		if(first && !first.spouse_mob && family[first] != status)
 			first.MarryTo(person)
-	if(!SSfamilytree.family_queue && !person.spouse_mob)
+	if(!SSfamilytree.family_queue)
 		person.TellFamily()
 		person.ShowFamilyUI()
 		for(var/mob/living/carbon/human/H in person.ReturnRelatives())
 			if(H.client && H.family_UI)
-				H.client.images += person.RelationIcon(person.ReturnRelation(H))
+				H.client.images += person.RelationIcon(person.ReturnRelation(H, TRUE))
 
-// Returns relation based on looker > Lookee's family and household datums by degrees
+// Returns relation based on looker > Lookee's family and household datums by degrees. With icon it returns the state of their family icon instead of the text, so the icon always matches examine.
 
-/mob/living/carbon/human/proc/ReturnRelation(mob/living/carbon/human/looker)
+/mob/living/carbon/human/proc/ReturnRelation(mob/living/carbon/human/looker, icon = FALSE)
 	if(looker == src || !(family_datum || household_datum) || !(looker.family_datum || looker.household_datum))
 		return
 
@@ -127,11 +127,9 @@ same heritage datum.
 		//A spouse is never measured against their own partner.
 		if(QDELETED(me) || QDELETED(them) || me == them)
 			continue
-		var/list/my_up = me.Ancestors()[1]
-		var/list/their_up = them.Ancestors()[1]
-		for(var/node in my_up)
-			if(isnull(their_up[node]))
-				continue
+		var/list/my_up = SSfamilytree.ancestors[me] || me.Ancestors()
+		var/list/their_up = SSfamilytree.ancestors[them] || them.Ancestors()
+		for(var/node in my_up & their_up)
 			var/rank = rank_of[my_up[node] + 1][their_up[node] + 1]
 			//Meeting at a parent instead of a parent group: the parent is a step-parent to one of them.
 			if(rank == 3 && ismob(node))
@@ -141,75 +139,52 @@ same heritage datum.
 			best = min(best, rank)
 	if(best == 16)
 		return
-	var/list/words = relation_words[best]
-	if((best == 2 || best == 6 || best == 11) && !Ancestors()[2][looker])
-		words = list("adopted [words[1]]", "adopted [words[2]]", "adopted [words[3]]")
+	var/relation = relation_words[best][gender == MALE ? 1 : (gender == FEMALE ? 2 : 3)]
+	//In-laws and kin share the in-law icon. Anyone else is related, unless they joined their house as an adopted child.
+	var/state = best > 11 ? "inlaw" : (family_datum?.family[src] == FAMILY_ADOPTED ? "adopted" : "related")
+	if((best == 2 || best == 6 || best == 11) && !SSfamilytree.IsBloodParent(WEAKREF(looker), WEAKREF(src), SSfamilytree.ancestors[src][looker]))
+		relation = "adopted [relation]"
+		state = "adopted"
 		//A royal child who is blood to neither royal parent, but shares this parent's species, is this parent's child from outside the marriage.
 		if(best == 2 && family_datum == SSfamilytree.ruling_family && family_datum.family[src] == FAMILY_ADOPTED && looker.dna.species.type == dna.species.type)
-			words = list("bastard", "bastard", "bastard")
-	return span_nicegreen("<B>It's my [words[gender == MALE ? 1 : (gender == FEMALE ? 2 : 3)]].</B>")
+			relation = "bastard"
+			state = "bastard"
+	return icon ? state : span_nicegreen("<B>It's my [relation].</B>")
 
 /*
-Everyone and every parent group this person descends from, to three generations up. Returns two lists: the steps up to each,
-and those reached by blood at every step, at their fewest steps. Worked out once and kept until families change, see SSfamilytree.ancestors.
-A parent group stands for a set of parents and is never a mob: a house for its heads' children, a family parent's weakref for their
-children, and a head's weakref for that head's own parents, who aren't in the round.
-A deleted body is dropped from its houses and its spouse (see the human Destroy), and weakrefs to it stop resolving, so no walk meets one.
+Works out everyone and every parent group this person descends from, to three generations up, with the steps up to each. SSfamilytree.ancestors keeps it until a family changes.
+A parent group stands for a set of parents and is never a mob: a family parent's weakref for their children, a house for its heads' children,
+and a head's weakref for that head's own parents, who aren't in the round and whose other children are the aunts and uncles.
+Each person looks up the groups above them in their own house, so those are found even when a parent's body is gone.
 */
 /mob/living/carbon/human/proc/Ancestors()
-	. = SSfamilytree.ancestors[src]
-	if(. || QDELETED(src))
-		return
 	var/list/up = list()
 	up[src] = 0
-	var/list/blood = list()
-	blood[src] = TRUE
-	var/list/generation = list(src)
-	var/list/later = list()
 	for(var/steps in 1 to 3)
-		var/list/next_generation = later
-		later = list()
-		for(var/mob/living/carbon/human/H in generation)
+		//Nearest first, so the first way to someone is also the shortest.
+		for(var/mob/living/carbon/human/H in up)
 			var/datum/heritage/house = H.family_datum
-			var/role = house ? house.family[H] : null
-			var/datum/group
-			var/list/parents
-			var/parent_steps = steps
-			if(role == FAMILY_FATHER || role == FAMILY_MOTHER)
-				group = WEAKREF(H)
-			//An aunt or uncle shares the claimer's parents.
-			else if(role == FAMILY_SIBLING && house.heads.len)
-				group = house.heads[1]
-			else if(role == FAMILY_PROGENY || role == FAMILY_ADOPTED)
-				group = H.family_parent || house
-				parents = house.ParentsOf(H.family_parent)
-				if(!parents.len && H.family_parent)
-					parents = house.ParentsOf()
-					parent_steps++
-					if(parent_steps <= 3 && (isnull(up[house]) || up[house] > parent_steps))
-						up[house] = parent_steps
-				if((!H.family_parent || parent_steps > steps) && parent_steps < 3)
-					for(var/datum/weakref/head_ref in house.heads)
-						if(!head_ref.resolve() && (isnull(up[head_ref]) || up[head_ref] > parent_steps + 1))
-							up[head_ref] = parent_steps + 1
-			if(group && (isnull(up[group]) || up[group] > steps))
-				up[group] = steps
-			if(parent_steps > 3)
+			if(!house)
 				continue
-			for(var/mob/living/carbon/human/parent in parents)
-				//The fewest steps win, whichever way they are found first.
-				if(isnull(up[parent]) || up[parent] > parent_steps)
-					up[parent] = parent_steps
-					if(parent_steps == steps)
-						next_generation += parent
-					else
-						later += parent
-				//By blood when every step is: past a family parent whose body is gone, from the child to that parent and from that parent to the head.
-				if(up[parent] == parent_steps && blood[H] && (parent_steps == steps ? house.IsBloodParent(parent, H) : (house.IsBloodParent(H.family_parent, H) && house.IsBloodParent(parent, H.family_parent))))
-					blood[parent] = TRUE
-		generation = next_generation
-	. = list(up, blood)
-	SSfamilytree.ancestors[src] = .
+			var/role = house.family[H]
+			//How far up their house this step lands. For a child: their family parent (0), the heads (1), the heads' own parents (2). For a head or their sibling, 1 is their own parents.
+			var/above = steps - up[H] - (H.family_parent ? 1 : 0)
+			var/list/found
+			if(role == FAMILY_PROGENY || role == FAMILY_ADOPTED)
+				switch(above)
+					if(0)
+						found = house.ParentsOf(H.family_parent) + H.family_parent
+					if(1)
+						found = house.ParentsOf() + house
+					if(2)
+						found = house.heads
+			else if(role && above == 1)
+				found = list(role == FAMILY_SIBLING ? house.heads[1] : WEAKREF(H))
+			for(var/node in found)
+				if(isnull(up[node]))
+					up[node] = steps
+	SSfamilytree.ancestors[src] = up
+	return up
 
 /*
 Takes a spouse into this house by marriage, (Household datum) in MarryTo.
@@ -219,6 +194,7 @@ They keep their house by blood (Family datum).
 	var/datum/heritage/old_house = outsider.family_datum
 	if(old_house && expel)
 		old_house.ExpelFromHouse(outsider)
+	outsider.household_datum = src
 	AddToHouse(outsider, status)
 	to_chat(outsider, "Youve been accepted into the [housename] household.")
 
@@ -249,12 +225,13 @@ ListAllFamlies verb.
 /*
 The parents of a child of this house: their family parent and that parent's spouse, or else the heads and the heads' spouses.
 A head's spouse is normally the other head. They only add someone when a head married into another house at the altar, and that spouse is a step-parent.
-Empty when the family parent's body is gone.
+When the family parent's body is gone, the spouse they left stands in for them. Empty if there is none.
 */
 /datum/heritage/proc/ParentsOf(datum/weakref/family_parent)
 	. = list()
 	for(var/datum/weakref/parent_ref in family_parent ? list(family_parent) : heads)
-		var/mob/living/carbon/human/parent = parent_ref.resolve()
+		var/datum/weakref/widow_ref = widowed[parent_ref]
+		var/mob/living/carbon/human/parent = parent_ref.resolve() || widow_ref?.resolve()
 		if(parent)
 			. |= parent
 			if(!QDELETED(parent.spouse_mob))
@@ -283,18 +260,6 @@ Whether someone can be a blood parent in this house at all, to any child. 'N0ewl
 	if((family[parent] == FAMILY_FATHER || family[parent] == FAMILY_MOTHER) && top_generation < FAMILY_HIGHEST_GENERATION(parent.age))
 		return FALSE
 	return TRUE
-
-/*
-Whether parent is a blood parent of child, as decided when the child joined this house (see AddToHouse).
-Either can be a mob, or the weakref of someone whose body is gone.
-*/
-/datum/heritage/proc/IsBloodParent(datum/parent, datum/child)
-	var/datum/weakref/parent_ref = istype(parent, /datum/weakref) ? parent : parent.weak_reference
-	var/datum/weakref/child_ref = istype(child, /datum/weakref) ? child : child.weak_reference
-	if(!parent_ref || !child_ref)
-		return FALSE
-	var/list/blood = blood_parents[child_ref]
-	return blood && (parent_ref in blood)
 
 /*
 Whether a child of child_type is blood to a parent of parent_type, raised with a partner of partner_type, by species alone.
@@ -329,11 +294,11 @@ TODO: add darkelves?
 	return !fertile && child_type == parent_type
 
 /*
-Taken from marriage alter. This formats a name into its surname
+Taken from marriage alter. This formats a name into its surname, with the space before it. Half-elves and aasimar can have none.
 */
-/datum/heritage/proc/SurnameFormatting(mob/living/carbon/human/person)
+/mob/living/carbon/human/proc/SurnameFormatting()
 	//At roundstart, the name they spawned with, before job titles like Sir or Dame were added.
-	var/spawn_name = SSfamilytree.family_queue?[person] || person.real_name
+	var/spawn_name = SSfamilytree.family_queue?[src] || real_name
 	var/index = findtext(spawn_name, " ")
 	/*
 	A name without a surname gets a random one. So does a title like
@@ -342,8 +307,8 @@ Taken from marriage alter. This formats a name into its surname
 	have his bride become "Sarah of wolves".
 	*/
 	if(!index || findtext(spawn_name, " of ") || findtext(spawn_name, " the "))
-		return trim(person.dna.species.random_surname())
-	return trim(copytext(spawn_name, index))
+		return dna.species.random_surname()
+	return copytext(spawn_name, index)
 
 /*
 Currently unused. Replaces the surname of someone with
@@ -380,42 +345,20 @@ just complicated it too much. -IP
 	client.images -= drawn
 	if(!family_UI)
 		return
+	//Everyone shows the icon for what examine calls them to this person. The spouse has a marker of their own. Relatives can be in any house.
 	if(spouse_mob)
-		//The marker is the spouse's own, so it stays on them whoever they marry.
-		if(!spouse_mob.spouse_indicator)
-			spouse_mob.spouse_indicator = image('icons/relations.dmi', spouse_mob, "spouse")
-			spouse_mob.UpdateFamilyIcons()
-		client.images += spouse_mob.spouse_indicator
-	//Relatives can be in any house. The spouse is not among them, they have the marker above.
-	//Each relative shows the icon for what examine calls them to this person, see RelationIcon.
+		client.images += spouse_mob.RelationIcon("spouse")
 	var/list/relatives = ReturnRelatives()
 	for(var/mob/living/carbon/human/H in relatives)
 		client.images += H.RelationIcon(relatives[H])
 
-/*
-* The family icon this person shows to someone who sees them as relation, the text from ReturnRelation, so the icon matches examine.
-* Bastards and adopted children have their own icons, and in-laws and kin share the in-law icon. Anyone else is related, unless they joined their house as an adopted child.
-* Each icon is made once and shared by everyone who sees it.
-*/
-/mob/living/carbon/human/proc/RelationIcon(relation)
-	var/state = (family_datum && family_datum.family[src] == FAMILY_ADOPTED) ? "adopted" : "related"
-	if(findtext(relation, "bastard"))
-		state = "bastard"
-	else if(findtext(relation, "adopted"))
-		state = "adopted"
-	else if(findtext(relation, " in law") || findtext(relation, "my kin."))
-		state = "inlaw"
+//This person's family icon in a state from ReturnRelation, or "spouse" for the marker. Each is made once and shared by everyone who sees it.
+/mob/living/carbon/human/proc/RelationIcon(state)
 	LAZYINITLIST(relation_icons)
 	if(!relation_icons[state])
 		relation_icons[state] = image('icons/relations.dmi', src, state)
 		UpdateFamilyIcons()
 	return relation_icons[state]
-
-//Every family image on this person: their relation icons and their spouse marker.
-/mob/living/carbon/human/proc/FamilyImages()
-	. = list(spouse_indicator)
-	for(var/state in relation_icons)
-		. += relation_icons[state]
 
 //Tells someone which house they belong to by blood, once they are placed.
 /mob/living/carbon/human/proc/TellFamily()
@@ -423,13 +366,14 @@ just complicated it too much. -IP
 		to_chat(src, span_notice("You are of the [family_datum.housename] household."))
 
 /*
-Called from Life when the visible name changes, and when this person's family icons or spouse marker are made.
+Called from Life when the visible name changes, and when one of this person's family icons is made.
 While their identity is hidden, by a mask or hood, a missing head or disfigurement, nobody sees
 their family icons or spouse marker, as examine hides their relations.
 */
 /mob/living/carbon/human/proc/UpdateFamilyIcons()
 	var/new_alpha = (name == "Unknown" || name == "Unknown Man" || name == "Unknown Woman") ? 0 : 255
-	for(var/image/I in FamilyImages())
+	for(var/state in relation_icons)
+		var/image/I = relation_icons[state]
 		I.alpha = new_alpha
 
 //Login wipes client.images, so redraw the family UI afterwards.
